@@ -42,6 +42,10 @@ Alternativa aprovada em 25/11/2026: navegação por serviço (Palestras, Mentori
 - Consultoria: diagnóstico, acompanhamento e treinamento (confirmados em 25/11/2026).
 - `scripts/inventario_antes.json` guarda URLs e âncoras anteriores; `check_site.py` falha se alguma deixar de responder.
 
-## Próxima revisão: agendamento e pagamento
+## Agendamento com pagamento (decisão de 02/12/2026)
 
-Integrar o agendamento ao Calendário do Google Workspace e definir como receber pagamentos, principalmente para Mentorias, Avaliação de Desempenho e Preparação de Entrevistas. Links definitivos, valores e meio de pagamento serão definidos nessa etapa. Até lá, os botões "Agendar" continuam levando à agenda atual (`calendar.app.google/P4hFoDGgfbcVtn9u8`), e o fluxo Quem você contrataria? → AGENDAR ENTREVISTA → Como funciona a simulação foi mantido.
+- Sessões individuais (mentoria executiva, preparação para entrevistas, avaliação de desempenho e negociação): 50 minutos, R$ 400,00 por sessão, pagos no agendamento. Mentoria de dirigentes continua sob consulta.
+- Agendamento pela página de agendamento do Google Agenda da conta `contato@sergiomissao.com.br`, com pagamento exigido na reserva via Stripe (cartão de crédito, Google Pay e Apple Pay). Pix fica para uma etapa posterior: o Google Agenda não oferece.
+- O aviso de novo agendamento para `contato@sergiomissao.com.br` é o e-mail que o próprio Google Agenda envia ao dono da agenda; o site não envia e-mail.
+- As regras de datas e horários ficam na configuração da agenda no Google, não no site. A agenda anterior (`calendar.app.google/P4hFoDGgfbcVtn9u8`) é de outra conta e não cobra; as mesmas regras precisam ser recriadas na conta `contato@`.
+- No gerador: todo botão "Agendar" leva a `/agendar/` (valor, duração, passo a passo e botão para a agenda). O link da agenda paga entra na constante `AGENDA_PAGA` de `scripts/build_site.py`. **Enquanto ela estiver vazia, `/agendar/` sai com o botão "a preencher" e `check_site.py` falha de propósito: não publicar no main antes de preencher.**
