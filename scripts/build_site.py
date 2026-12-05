@@ -641,6 +641,7 @@ QVC_CSS_EXTRA = '''
 .qvc-pager{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:8px 0 32px}
 .qvc-pager a{font-weight:600}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(max-width:700px){.header{position:static}.qvc-top{gap:10px}.qvc-nav{flex-wrap:nowrap;overflow-x:auto;width:100%;gap:18px;padding-bottom:6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.qvc-nav::-webkit-scrollbar{display:none}.qvc-nav a{white-space:nowrap;flex:none}.qvc-nav{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent);padding-right:28px}}
 @media(max-width:700px){.qvc-feature{grid-template-columns:1fr;gap:16px;padding:8px}.qvc-grid{gap:10px}}
 @media(prefers-reduced-motion:reduce){.qvc-grid img{transition:none}}
 '''
