@@ -117,7 +117,7 @@ def header_html(path=''):
     cur = current_section(path)
     menu = ''.join(f'<a href="/{slug}/"'+(' aria-current="page"' if cur==slug else '')+f'>{name}</a>' for slug,name in NAV)
     return (f'<a class="skip" href="#conteudo">Pular para o conteúdo</a><header class="site-header"><div class="wrap topbar">'
-            f'<a class="brand" href="/" aria-label="Sérgio Missão, página inicial"><img class="logo" src="/logo-sm.png" alt="" width="40" height="40"><span>Sérgio Missão<small>Palestrante, mentor e consultor</small></span></a>'
+            f'<a class="brand" href="/" aria-label="Sérgio Missão, página inicial"><img class="logo" src="/logo-sm.png" alt="" width="70" height="38"><span>Sérgio Missão<small>Palestrante, mentor e consultor</small></span></a>'
             f'<nav id="nav" aria-label="Principal">{menu}</nav>'
             f'<a class="button header-cta" href="/contato/">{CTA_LABEL}</a>'
             f'<button id="menu-button" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span class="mtxt">Menu </span><span aria-hidden="true">☰</span></button></div></header>')
@@ -138,12 +138,11 @@ def page(path, title, desc, body, og='foto-palco.jpg', theme='', noindex=False, 
         schema = {'@context':'https://schema.org','@type':'Person','name':'Sérgio Missão','jobTitle':'Palestrante, mentor e consultor','url':BASE,'image':BASE+'/foto-palco.jpg','sameAs':['https://www.linkedin.com/in/missao','https://www.instagram.com/sergio.missao']}
     robots = '<meta name="robots" content="noindex">' if noindex else ''
     markup = (f'<!doctype html>\n<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
-              f'<title>{E(title)} | Sérgio Missão</title><meta name="description" content="{E(desc)}">{robots}<link rel="canonical" href="{url}"><link rel="icon" href="/logo-sm.png">'
+              f'<title>{E(title)} | Sérgio Missão</title><meta name="description" content="{E(desc)}">{robots}<link rel="canonical" href="{url}"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="icon" type="image/png" sizes="512x512" href="/favicon-512.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">'
               f'<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="Sérgio Missão">'
               f'<meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{url}">'
               f'<meta property="og:image" content="{BASE}/{og}"><meta property="og:image:alt" content="{E(og_alt or title)}"><meta name="twitter:card" content="summary_large_image">'
-              f'<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
-              f'<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">'
+              f'<link rel="preload" href="/assets/fonts/missao-regular.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/missao-bold.woff2" as="font" type="font/woff2" crossorigin>'
               f'<link rel="stylesheet" href="/assets/site.css"><script defer src="/assets/site.js"></script><script type="application/ld+json">{json.dumps(schema,ensure_ascii=False)}</script></head>'
               f'<body{(" class=\"theme-"+theme+"\"") if theme else ""}>\n{header_html(path)}\n<main id="conteudo">{body}</main>{footer_html()}</body></html>')
     write((path+'/' if path else '')+'index.html', markup)
@@ -650,7 +649,7 @@ assert qvc_rounds, 'Nenhuma rodada encontrada'
 QVC_WA = wa_text('Olá! Vi a série Quem você contrataria? e gostaria de me preparar e simular uma entrevista com você.')
 
 def qvc_header(crumbs_html):
-    return ('<header class="header"><div class="wrap qvc-top"><a class="brand" href="/"><img class="logo" src="/logo-sm.png" alt="" width="38" height="32"><span>Sérgio Missão</span><span class="tag">#NaMissão</span></a>'
+    return ('<header class="header"><div class="wrap qvc-top"><a class="brand" href="/"><img class="logo" src="/logo-sm.png" alt="" width="59" height="32"><span>Sérgio Missão</span><span class="tag">#NaMissão</span></a>'
             '<nav class="qvc-nav" aria-label="Principal">' + ''.join(f'<a href="/{s}/"' + (' aria-current="page"' if s == 'conteudos' else '') + f'>{n}</a>' for s, n in NAV)
             + '<a class="qvc-cta" href="/contato/">' + E(CTA_LABEL) + '</a></nav></div><nav class="wrap qvc-crumb" aria-label="Você está em">' + crumbs_html + '</nav></header>')
 
@@ -683,7 +682,7 @@ def qvc_doc(path, title, desc, og, main_html, crumbs_html, script=''):
     head = re.sub(r'(<meta property="og:description" content=")[^"]*', lambda m: m.group(1) + E(desc), head)
     head = re.sub(r'(<meta property="og:url" content=")[^"]*', lambda m: m.group(1) + url, head)
     head = re.sub(r'(<meta property="og:image" content=")[^"]*', lambda m: m.group(1) + BASE + og, head)
-    head = head.replace('href="../logo-sm.png"', 'href="/logo-sm.png"')
+    head = head.replace('href="../', 'href="/')
     doc = (head + '<style>' + QVC_CSS_EXTRA + '</style></head><body><a class="skip" href="#conteudo">Pular para o conteúdo</a>\n'
            + qvc_header(crumbs_html) + '\n<main id="conteudo">' + main_html + '</main>\n' + QVC_FOOTER
            + '<script>document.getElementById("ano").textContent=new Date().getFullYear();' + script + '</script></body></html>')
