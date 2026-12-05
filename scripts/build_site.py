@@ -615,7 +615,17 @@ QVC_SRC = (OUT/'data/quem-voce-contrataria.html').read_text(encoding='utf-8')
 QVC_HEAD = QVC_SRC.split('</head>')[0]
 QVC_CSS_EXTRA = '''
 .qvc-top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}.qvc-nav{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}.qvc-nav a{text-decoration:none;font-size:.92rem;color:inherit;padding:6px 0}.qvc-nav a[aria-current]{text-decoration:underline;text-decoration-thickness:2px}.qvc-nav .qvc-cta{background:#A9512A;color:#fff;border-radius:32px;padding:8px 16px;font-weight:600}.qvc-crumb{display:block!important;font-size:.85rem;margin-top:8px}.qvc-crumb>*{display:inline}.qvc-crumb a{color:inherit}.qvc-foot{display:flex;flex-wrap:wrap;gap:8px 20px}
-.qvc-section{padding:40px 0 8px}
+.qvc-section{padding-top:40px;padding-bottom:8px}
+.qvc-sub{color:var(--muted,#4F5B73);max-width:46rem;margin:.4rem 0 0}
+.qvc-paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px}
+.qvc-path{background:var(--surface,#fff);border:1px solid var(--line,#DCE1EA);border-top:4px solid var(--amber,#C98A1B);border-radius:14px;padding:22px;display:flex;flex-direction:column}
+.qvc-path h3{font-size:1.3rem;margin:.2rem 0 .6rem}.qvc-path p{margin:0 0 1rem}
+.qvc-path-act{margin-top:auto;display:flex;flex-direction:column;align-items:flex-start;gap:.7rem}
+.qvc-path .btn-primary{background:var(--btn-bg);color:var(--btn-fg)}
+.intro .actions{display:flex;flex-wrap:wrap;gap:.8rem 1rem;margin-top:1.6rem}
+.qvc-feature-t{font-size:clamp(1.5rem,3vw,2.1rem);margin:.3rem 0 .6rem}.qvc-h3{font-size:1.35rem;margin-top:10px}
+#rodadas{scroll-margin-top:90px}
+@media(max-width:900px){.qvc-paths{grid-template-columns:1fr}}
 .qvc-feature{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px;align-items:center;text-decoration:none;color:inherit;border-radius:18px;padding:18px;border:2px solid transparent}
 .qvc-feature:hover,.qvc-feature:focus-visible{border-color:currentColor}
 .qvc-feature img{width:100%;max-width:460px;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:14px}
@@ -691,14 +701,33 @@ def qvc_doc(path, title, desc, og, main_html, crumbs_html, script=''):
 
 newest = qvc_rounds[-1]
 others = list(reversed(qvc_rounds[:-1]))
-gallery = ('<section class="intro" aria-labelledby="titulo"><div class="wrap"><div class="intro-box"><p class="eyebrow">Série no LinkedIn</p><h1 id="titulo">Quem você contrataria?</h1>'
-           '<div class="intro-text">' + qvc_intro_text + '</div></div></div></section>'
-           '<section class="wrap qvc-section" aria-labelledby="novo-t"><a class="qvc-feature" href="/quem-voce-contrataria/' + newest['slug'] + '/">'
+QVC_WA_ENTREVISTADOR = wa_text('Olá! Vi a série Quem você contrataria? e quero me preparar para entrevistar e escolher candidatos.')
+QVC_WA_AVALIACAO = wa_text('Olá! Vi a série Quem você contrataria? e quero me preparar para uma avaliação de desempenho.')
+qvc_paths = [
+    ('Vai ser entrevistado?', 'Para candidatos',
+     'Analisar a vaga como quem decide, escolher os projetos e resultados que respondem ao que a empresa procura e falar das suas fortalezas e dos seus pontos de melhoria com clareza. Termina com simulação e feedback.',
+     [(AGENDA, 'Agendar a preparação', True), ('/como-funciona-simulacao-entrevista/', 'Como funciona a simulação', False)]),
+    ('Vai entrevistar alguém?', 'Para gestores e recrutadores',
+     'Definir o que a vaga realmente exige, preparar as perguntas e comparar candidatos pelos critérios certos, sem se deixar levar pela primeira impressão. É o exercício da série aplicado à sua vaga.',
+     [(QVC_WA_ENTREVISTADOR, 'Conversar sobre a minha vaga', True), ('/decisor-por-um-dia/', 'Conhecer o método Decisor por um Dia', False)]),
+    ('Tem avaliação de desempenho?', 'Para avaliador e avaliado',
+     'Chegar com entregas e evidências organizadas, receber e dar feedback sem defensiva e sair da conversa com próximos passos combinados.',
+     [(QVC_WA_AVALIACAO, 'Preparar a minha avaliação', True), ('/mentoria/#avaliacao', 'Ver como funciona', False)]),
+]
+def qvc_path_card(t, who, txt, links):
+    acts = ''.join('<a class="' + ('btn btn-primary' if prim else 'qvc-more') + '" href="' + E(u) + '"' + (' target="_blank" rel="noopener"' if u.startswith('http') else '') + '>' + E(l) + '</a>' for u, l, prim in links)
+    return '<article class="qvc-path"><p class="eyebrow">' + E(who) + '</p><h3>' + E(t) + '</h3><p>' + E(txt) + '</p><div class="qvc-path-act">' + acts + '</div></article>'
+gallery = ('<section class="intro" aria-labelledby="titulo"><div class="wrap"><div class="intro-box"><p class="eyebrow">Série no LinkedIn · Preparação para entrevistas</p><h1 id="titulo">Quem você contrataria?</h1>'
+           '<div class="intro-text">' + qvc_intro_text + '<p><b>Na sua próxima entrevista, quem vai ser analisado é você.</b> O mesmo olhar que pesa talentos e riscos dos personagens vai pesar os seus. Com preparação, você mostra a sua melhor versão: o que você entrega, onde ainda está crescendo e por que é a escolha certa para a vaga.</p></div>'
+           '<div class="actions"><a class="btn btn-light" href="' + AGENDA + '" target="_blank" rel="noopener">Agendar uma preparação</a><a class="btn btn-outline-light" href="#rodadas">Ver as rodadas da série</a></div></div></div></section>'
+           '<section class="wrap qvc-section" aria-labelledby="lados-t"><h2 id="lados-t">Prepare-se dos dois lados da mesa</h2><p class="qvc-sub">Entrevista de emprego, processo interno, seleção para a sua equipe ou avaliação de desempenho: em todas, alguém decide a partir do que vê e ouve.</p>'
+           '<div class="qvc-paths">' + ''.join(qvc_path_card(*c) for c in qvc_paths) + '</div></section>'
+           '<section class="wrap qvc-section" id="rodadas" aria-labelledby="novo-t"><h2 class="qvc-h2">As rodadas da série</h2><p class="qvc-sub">Escolha uma rodada, analise os candidatos e decida quem fica com a vaga.</p><a class="qvc-feature" href="/quem-voce-contrataria/' + newest['slug'] + '/">'
            '<img src="' + newest['img'] + '" alt="' + E(newest['alt']) + '" width="900" height="900">'
-           '<div><p><span class="qvc-novo">Novo</span><span class="eyebrow">Rodada ' + f"{newest['num']:02d}" + '</span></p><h2 id="novo-t">Vaga: ' + E(newest['cargo']) + '</h2>'
+           '<div><p><span class="qvc-novo">Novo</span><span class="eyebrow">Rodada ' + f"{newest['num']:02d}" + '</span></p><h3 id="novo-t" class="qvc-feature-t">Vaga: ' + E(newest['cargo']) + '</h3>'
            + ('<p>' + E(newest['hook']) + '</p>' if newest['hook'] else '')
            + '<p>Analise os candidatos e decida qual é o melhor perfil para a vaga. Todos têm talento, todos têm riscos: o que pesa mais para esta posição?</p><p class="qvc-more">Ver a rodada e escolher o candidato →</p></div></a></section>'
-           '<section class="wrap qvc-section" aria-labelledby="todas-t"><h2 id="todas-t">Rodadas anteriores</h2><ul class="qvc-grid">'
+           '<section class="wrap qvc-section" aria-labelledby="todas-t"><h3 id="todas-t" class="qvc-h3">Rodadas anteriores</h3><ul class="qvc-grid">'
            + ''.join('<li><a href="/quem-voce-contrataria/' + r['slug'] + '/" aria-label="Rodada ' + f"{r['num']:02d}" + ': ' + E(r['cargo']) + '"><img src="' + r['img'] + '" alt="" width="300" height="300" loading="lazy"></a></li>' for r in others)
            + '</ul></section>' + qvc_prepare())
 slugs_js = json.dumps([r['slug'] for r in qvc_rounds])
