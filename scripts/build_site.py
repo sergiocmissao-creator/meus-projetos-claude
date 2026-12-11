@@ -49,8 +49,8 @@ try:  # gera o QR Code em SVG; sem a biblioteca, mantém o arquivo já existente
     qrcode.make(PIX_50, image_factory=qrcode.image.svg.SvgPathFillImage, box_size=10, border=2).save(str(OUT/'img/pix-sessao-50.svg'))
 except ImportError:
     pass
-AGENDA_50_PIX = ''  # agenda de 50 min SEM Stripe, para quem paga por Pix: preencher quando existir
-AGENDA_15 = ''  # conversa inicial de 15 min: preencher quando a agenda existir
+AGENDA_50_PIX = 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ1keBiaYtRyuRBuf76HkwsHeHRcTNBWFpeHziNqVzQolV3d4jkZ0srAidkMvz63TDDme1cICLgn'  # agenda de 50 min SEM Stripe, para quem paga por Pix: preencher quando existir
+AGENDA_15 = 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ2lK6d2fXd6nt-rnNxRc5NU70pUle0Vi8ovuJGdjMtFQy7DcI8zKdWE5eqWank7tqZ7nvG3GfJM'  # conversa inicial de 15 min: preencher quando a agenda existir
 EMAIL = 'mailto:contato@sergiomissao.com.br'
 BURNEI = 'https://burnei.com.br'
 LIVRO = 'BURNEI! E agora?'
@@ -444,19 +444,20 @@ def pagamento_50():
             '<details class="msg-choice pag-choice"><summary class="button">Escolher a forma de pagamento</summary><span class="msg-options" role="group" aria-label="Forma de pagamento">'
             '<a class="button" href="#pix">Pix</a>'
             + link(AGENDA_50,'Cartão de crédito','button secondary',ext=True) + '</span></details>'
-            '<p class="pag-nota">No cartão, você escolhe o horário e paga na mesma página. No Pix, você paga pelo QR Code e depois escolhe o horário.</p>')
+            '<p class="pag-nota">No cartão, você escolhe o horário e paga na mesma página. No Pix, você escolhe o horário e depois paga pelo QR Code.</p>')
 
 def bloco_pix():
-    passo2 = (link(AGENDA_50_PIX,'Escolher o horário','button',ext=True) if AGENDA_50_PIX
-              else msg_choice('o agendamento da sessão de 50 minutos (paguei por Pix)','Enviar o comprovante e combinar o horário'))
+    horario = (link(AGENDA_50_PIX,'1. Escolher o horário','button',ext=True) if AGENDA_50_PIX else '')
+    comprovante = msg_choice('o comprovante do Pix da sessão de 50 minutos','Enviar o comprovante', cls='button secondary')
     return ('<section class="section" id="pix"><div class="wrap"><h2>Pagar a sessão por Pix</h2><div class="pix-grid">'
             '<img class="pix-qr" src="/img/pix-sessao-50.svg" alt="QR Code Pix de R$ 445,00 para a sessão de 50 minutos" width="260" height="260">'
-            '<div><p class="preco"><strong>R$ 445,00</strong> · sessão de 50 minutos</p>'
-            '<ol class="steps"><li><strong>Pague</strong><span>Abra o app do seu banco, escolha Pix e leia o QR Code, ou use o Pix copia e cola abaixo.</span></li>'
-            '<li><strong>Agende</strong><span>Envie o comprovante e escolha o horário.</span></li></ol>'
+            '<div><p class="preco"><strong>R$ 445,00</strong> · sessão de 50 minutos</p>'+('<div class="actions">'+horario+'</div>' if horario else '')+
+            '<ol class="steps"><li><strong>Escolha o horário</strong><span>Reserve na agenda da sessão com pagamento por Pix. Quem reserva primeiro fica com o horário.</span></li>'
+            '<li><strong>Pague pelo Pix</strong><span>Leia o QR Code no app do seu banco ou use o Pix copia e cola abaixo, até 24h antes da sessão.</span></li>'
+            '<li><strong>Envie o comprovante</strong><span>Para contato@sergiomissao.com.br ou pelo WhatsApp. Sem pagamento até 24h antes, o horário é liberado.</span></li></ol>'
             '<label class="pix-label" for="pix-cc">Pix copia e cola</label>'
             '<textarea id="pix-cc" class="pix-cc" readonly rows="3">'+E(PIX_50)+'</textarea>'
-            '<div class="actions"><button type="button" class="button secondary" data-copy="pix-cc">Copiar código Pix</button>'+passo2+'</div>'
+            '<div class="actions"><button type="button" class="button secondary" data-copy="pix-cc">Copiar código Pix</button>'+comprovante+'</div>'
             '<p class="pix">Chave aleatória: <code>'+E(PIX)+'</code></p></div></div></div></section>')
 
 # Agendamento: página de escolha; o horário é marcado na página do Google, em nova aba (dez/2026)
