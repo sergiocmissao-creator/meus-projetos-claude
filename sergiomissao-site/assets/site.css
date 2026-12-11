@@ -280,3 +280,4 @@ figure.ilus figcaption{position:absolute;right:10px;bottom:10px;padding:3px 10px
 .agenda-embed iframe{display:block;width:100%;min-height:600px;background:#fff;border-radius:12px}
 @media(max-width:700px){.agenda-embed iframe{min-height:760px}}
 .agenda-alt{margin-top:.8rem;font-size:.95rem}
+.preco{font-size:1.25rem;margin:.2rem 0 .6rem}
