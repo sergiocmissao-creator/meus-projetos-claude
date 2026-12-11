@@ -446,6 +446,18 @@ def pagamento_50():
             + link(AGENDA_50,'Cartão de crédito','button secondary',ext=True) + '</span></details>'
             '<p class="pag-nota">No cartão, você escolhe o horário e paga na mesma página. No Pix, você escolhe o horário e depois paga pelo QR Code.</p>')
 
+def bloco_espera():
+    f = form('lista-de-espera', [
+        field('nome','Nome',True),
+        field('retorno','E-mail ou WhatsApp',True,hint='Usado só para avisar quando abrir um horário.'),
+        field('interesse','Você procura',kind='select',options=['Conversa inicial (15 min, sem custo)','Sessão de 50 minutos','Qualquer uma das duas']),
+        field('preferencia','Dias e horários que funcionam para você',hint='Ex.: terças e quintas depois das 18h.'),
+    ], 'Quero ser avisado', 'Seus dados servem só para este aviso.')
+    return ('<section class="section" id="lista-de-espera"><div class="wrap"><div class="form-grid"><div>'
+            '<h2>Não encontrou um horário?</h2>'
+            '<p class="reading">Se o dia que você queria está sem vaga, ou se a agenda estiver toda reservada, deixe seu contato. '
+            'Você recebe um aviso assim que surgir uma desistência ou abrir um novo horário.</p></div>'+f+'</div></div></section>')
+
 def bloco_pix():
     horario = (link(AGENDA_50_PIX,'1. Escolher o horário','button',ext=True) if AGENDA_50_PIX else '')
     comprovante = msg_choice('o comprovante do Pix da sessão de 50 minutos','Enviar o comprovante', cls='button secondary')
@@ -470,7 +482,7 @@ body=hero('Agendamento','Escolha o tipo de conversa.','Comece pela conversa inic
 body+=('<section class="section"><div class="wrap"><div class="grid two">'
        + sessao_card('15 minutos','Conversa inicial','Sem custo','Para entender o seu momento, tirar dúvidas e ver se a mentoria ou a preparação fazem sentido para você.',acao15)
        + sessao_card('50 minutos','Sessão de mentoria ou preparação','R$ 445,00','Mentoria executiva, preparação para entrevista, avaliação de desempenho ou negociação, a partir da sua situação real. ',pagamento_50())
-       + '</div><p class="reading">Ficou com alguma dúvida antes de agendar?</p><div class="actions">'+msg_choice('um agendamento')+'</div></div></section>' + bloco_pix())
+       + '</div><p class="reading espera-link">Sem horário no dia que você queria? '+link('#lista-de-espera','Entre na lista de espera e seja avisado quando abrir vaga →')+'</p><p class="reading">Ficou com alguma dúvida antes de agendar?</p><div class="actions">'+msg_choice('um agendamento')+'</div></div></section>' + bloco_espera() + bloco_pix())
 page('agendar','Agendar um horário','Agende uma conversa inicial de 15 minutos sem custo ou uma sessão de 50 minutos (R$ 445,00) com Sérgio Missão.',body)
 
 page('obrigado','Mensagem enviada','Confirmação de envio de mensagem pelo site.',hero('Mensagem enviada','Obrigado. Sua mensagem chegou.','A resposta vai para o e-mail ou telefone informado. Se for urgente, use o WhatsApp.',cta('a mensagem que acabei de enviar pelo site','Falar pelo WhatsApp')+link('/','Voltar ao início','button secondary')),noindex=True)

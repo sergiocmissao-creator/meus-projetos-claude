@@ -290,3 +290,4 @@ figure.ilus figcaption{position:absolute;right:10px;bottom:10px;padding:3px 10px
 .pix-cc{width:100%;font:inherit;font-size:.85rem;padding:.6rem;border:1px solid var(--line);border-radius:8px;resize:none;word-break:break-all;background:#fff}
 @media(max-width:700px){.pix-grid{grid-template-columns:1fr}.pix-qr{margin:0 auto}}
 #pix{display:none;scroll-margin-top:90px}#pix:target{display:block}
+.espera-link{margin-top:1.4rem}#lista-de-espera{scroll-margin-top:90px}
