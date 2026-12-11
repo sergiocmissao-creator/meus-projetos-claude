@@ -23,6 +23,33 @@ WA_NUMBER = '5511916556521'
 AGENDA = '/agendar/'  # página de escolha: conversa inicial ou sessão (dez/2026)
 AGENDA_50 = 'https://calendar.app.google/fySRLxRJPkQRfTRTA'  # sessão de 50 min, R$ 445,00
 PIX = 'af97f0c6-adb4-438e-a994-2406b0f6172d'  # chave Pix aleatória (dez/2026)
+
+def _emv(id_, val):
+    return id_ + f'{len(val):02d}' + val
+
+def _crc16(payload):
+    crc = 0xFFFF
+    for b in payload.encode('utf-8'):
+        crc ^= b << 8
+        for _ in range(8):
+            crc = ((crc << 1) ^ 0x1021) if crc & 0x8000 else (crc << 1)
+            crc &= 0xFFFF
+    return f'{crc:04X}'
+
+def pix_copia_cola(chave, valor, nome='SERGIO MISSAO', cidade='SAO PAULO', txid='SESSAO50'):
+    """BR Code estático do Pix (padrão EMV do Banco Central), com valor fixo."""
+    p = (_emv('00','01') + _emv('26', _emv('00','br.gov.bcb.pix') + _emv('01',chave))
+         + _emv('52','0000') + _emv('53','986') + _emv('54',valor) + _emv('58','BR')
+         + _emv('59',nome[:25]) + _emv('60',cidade[:15]) + _emv('62', _emv('05',txid)) + '6304')
+    return p + _crc16(p)
+
+PIX_50 = pix_copia_cola(PIX, '445.00')
+try:  # gera o QR Code em SVG; sem a biblioteca, mantém o arquivo já existente
+    import qrcode, qrcode.image.svg
+    qrcode.make(PIX_50, image_factory=qrcode.image.svg.SvgPathFillImage, box_size=10, border=2).save(str(OUT/'img/pix-sessao-50.svg'))
+except ImportError:
+    pass
+AGENDA_50_PIX = ''  # agenda de 50 min SEM Stripe, para quem paga por Pix: preencher quando existir
 AGENDA_15 = ''  # conversa inicial de 15 min: preencher quando a agenda existir
 EMAIL = 'mailto:contato@sergiomissao.com.br'
 BURNEI = 'https://burnei.com.br'
@@ -412,6 +439,26 @@ body+=section('Prefere escrever?','<div class="form-grid"><div><p class="reading
 body+=section('Contato direto','<div class="grid two"><div><h3>WhatsApp e e-mail</h3><p>'+link(wa('uma necessidade profissional'),'+55 11 91655-6521')+'</p><p>'+link('mailto:contato@sergiomissao.com.br','contato@sergiomissao.com.br')+'</p></div><div><h3>Agendamento</h3><p>Use a agenda para consultar os horários oferecidos.</p>'+link(AGENDA,'Consultar agenda →')+'</div></div>')
 body+=section('Dúvidas frequentes',faq([('Como são definidos os valores?','Serviços corporativos recebem proposta conforme objetivo, público e escopo. Mentoria e preparação individual: sessão de 50 minutos por R$ 445,00, com conversa inicial de 15 minutos sem custo.'),('Como escolher a palestra?','Conte o objetivo do evento e o perfil do público. A conversa inicial ajuda a relacionar a necessidade ao portfólio. As fichas das palestras trazem tema, público e duração.'),('Qual a diferença entre mentoria e consultoria?','A mentoria trabalha com uma pessoa e suas decisões. A consultoria trabalha com a organização quando um problema se repete entre pessoas ou áreas.'),('Qual a diferença entre mentoria e preparação individual?','A mentoria acompanha desafios ao longo do tempo. A preparação se concentra em uma situação específica, como entrevista ou avaliação de desempenho.')]),'duvidas')
 page('contato','Contato e propostas','Solicite uma proposta de palestra, mentoria, consultoria, treinamento ou programa para cooperativas.',body)
+def pagamento_50():
+    return ('<p class="pag-t"><strong>Como prefere pagar?</strong></p>'
+            '<details class="msg-choice pag-choice"><summary class="button">Escolher a forma de pagamento</summary><span class="msg-options" role="group" aria-label="Forma de pagamento">'
+            '<a class="button" href="#pix">Pix</a>'
+            + link(AGENDA_50,'Cartão de crédito','button secondary',ext=True) + '</span></details>'
+            '<p class="pag-nota">No cartão, você escolhe o horário e paga na mesma página. No Pix, você paga pelo QR Code e depois escolhe o horário.</p>')
+
+def bloco_pix():
+    passo2 = (link(AGENDA_50_PIX,'Escolher o horário','button',ext=True) if AGENDA_50_PIX
+              else msg_choice('o agendamento da sessão de 50 minutos (paguei por Pix)','Enviar o comprovante e combinar o horário'))
+    return ('<section class="section" id="pix"><div class="wrap"><h2>Pagar a sessão por Pix</h2><div class="pix-grid">'
+            '<img class="pix-qr" src="/img/pix-sessao-50.svg" alt="QR Code Pix de R$ 445,00 para a sessão de 50 minutos" width="260" height="260">'
+            '<div><p class="preco"><strong>R$ 445,00</strong> · sessão de 50 minutos</p>'
+            '<ol class="steps"><li><strong>Pague</strong><span>Abra o app do seu banco, escolha Pix e leia o QR Code, ou use o Pix copia e cola abaixo.</span></li>'
+            '<li><strong>Agende</strong><span>Envie o comprovante e escolha o horário.</span></li></ol>'
+            '<label class="pix-label" for="pix-cc">Pix copia e cola</label>'
+            '<textarea id="pix-cc" class="pix-cc" readonly rows="3">'+E(PIX_50)+'</textarea>'
+            '<div class="actions"><button type="button" class="button secondary" data-copy="pix-cc">Copiar código Pix</button>'+passo2+'</div>'
+            '<p class="pix">Chave aleatória: <code>'+E(PIX)+'</code></p></div></div></div></section>')
+
 # Agendamento: página de escolha; o horário é marcado na página do Google, em nova aba (dez/2026)
 def sessao_card(eyebrow, nome, preco, txt, acao, destaque=False, pix=False):
     pix_html = ('<p class="pix">Pagamento por Pix antes da sessão. Chave aleatória: <code>'+E(PIX)+'</code></p>') if pix else ''
@@ -421,8 +468,8 @@ acao15 = (link(AGENDA_15,'Ver horários','button',ext=True) if AGENDA_15 else ms
 body=hero('Agendamento','Escolha o tipo de conversa.','Comece pela conversa inicial sem custo ou agende direto a sua sessão. Os horários abrem na agenda do Google.',crumb=crumbs([('/','Início'),(None,'Agendar')]))
 body+=('<section class="section"><div class="wrap"><div class="grid two">'
        + sessao_card('15 minutos','Conversa inicial','Sem custo','Para entender o seu momento, tirar dúvidas e ver se a mentoria ou a preparação fazem sentido para você.',acao15)
-       + sessao_card('50 minutos','Sessão de mentoria ou preparação','R$ 445,00','Mentoria executiva, preparação para entrevista, avaliação de desempenho ou negociação, a partir da sua situação real. ',link(AGENDA_50,'Ver horários','button',ext=True),pix=True)
-       + '</div><p class="reading">Ficou com alguma dúvida antes de agendar?</p><div class="actions">'+msg_choice('um agendamento')+'</div></div></section>')
+       + sessao_card('50 minutos','Sessão de mentoria ou preparação','R$ 445,00','Mentoria executiva, preparação para entrevista, avaliação de desempenho ou negociação, a partir da sua situação real. ',pagamento_50())
+       + '</div><p class="reading">Ficou com alguma dúvida antes de agendar?</p><div class="actions">'+msg_choice('um agendamento')+'</div></div></section>' + bloco_pix())
 page('agendar','Agendar um horário','Agende uma conversa inicial de 15 minutos sem custo ou uma sessão de 50 minutos (R$ 445,00) com Sérgio Missão.',body)
 
 page('obrigado','Mensagem enviada','Confirmação de envio de mensagem pelo site.',hero('Mensagem enviada','Obrigado. Sua mensagem chegou.','A resposta vai para o e-mail ou telefone informado. Se for urgente, use o WhatsApp.',cta('a mensagem que acabei de enviar pelo site','Falar pelo WhatsApp')+link('/','Voltar ao início','button secondary')),noindex=True)

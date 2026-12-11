@@ -282,3 +282,11 @@ figure.ilus figcaption{position:absolute;right:10px;bottom:10px;padding:3px 10px
 .agenda-alt{margin-top:.8rem;font-size:.95rem}
 .preco{font-size:1.25rem;margin:.2rem 0 .6rem}
 .pix{font-size:.95rem}.pix code{word-break:break-all;font-size:.9rem;background:#EAF0F8;padding:2px 6px;border-radius:6px}
+/* Pagamento da sessão (dez/2026) */
+.pag-t{margin:.4rem 0 0}.pag-nota{font-size:.92rem;margin-top:.8rem;color:var(--muted,#4F5B73)}
+.pix-grid{display:grid;grid-template-columns:260px minmax(0,1fr);gap:32px;align-items:start}
+.pix-qr{width:260px;height:260px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px}
+.pix-label{display:block;font-weight:600;margin-top:1rem}
+.pix-cc{width:100%;font:inherit;font-size:.85rem;padding:.6rem;border:1px solid var(--line);border-radius:8px;resize:none;word-break:break-all;background:#fff}
+@media(max-width:700px){.pix-grid{grid-template-columns:1fr}.pix-qr{margin:0 auto}}
+#pix{display:none;scroll-margin-top:90px}#pix:target{display:block}

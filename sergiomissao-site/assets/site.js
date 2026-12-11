@@ -72,3 +72,6 @@
 
 /* Botão "Enviar mensagem": ao abrir, leva o foco para a opção WhatsApp (dez/2026) */
 document.addEventListener('toggle',function(e){var d=e.target;if(d&&d.classList&&d.classList.contains('msg-choice')&&d.open){var a=d.querySelector('.msg-options a');if(a)a.focus();}},true);
+
+/* Botão "Copiar código Pix" (dez/2026) */
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-copy]');if(!b)return;var t=document.getElementById(b.getAttribute('data-copy'));if(!t)return;var done=function(){var o=b.textContent;b.textContent='Código copiado';setTimeout(function(){b.textContent=o;},2500);};if(navigator.clipboard){navigator.clipboard.writeText(t.value).then(done,function(){t.select();document.execCommand('copy');done();});}else{t.select();document.execCommand('copy');done();}});
