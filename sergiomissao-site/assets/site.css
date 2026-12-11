@@ -281,3 +281,4 @@ figure.ilus figcaption{position:absolute;right:10px;bottom:10px;padding:3px 10px
 @media(max-width:700px){.agenda-embed iframe{min-height:760px}}
 .agenda-alt{margin-top:.8rem;font-size:.95rem}
 .preco{font-size:1.25rem;margin:.2rem 0 .6rem}
+.pix{font-size:.95rem}.pix code{word-break:break-all;font-size:.9rem;background:#EAF0F8;padding:2px 6px;border-radius:6px}

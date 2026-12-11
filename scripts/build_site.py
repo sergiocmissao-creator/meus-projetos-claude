@@ -22,6 +22,7 @@ noindex_pages = set()
 WA_NUMBER = '5511916556521'
 AGENDA = '/agendar/'  # página de escolha: conversa inicial ou sessão (dez/2026)
 AGENDA_50 = 'https://calendar.app.google/fySRLxRJPkQRfTRTA'  # sessão de 50 min, R$ 445,00
+PIX = 'af97f0c6-adb4-438e-a994-2406b0f6172d'  # chave Pix aleatória (dez/2026)
 AGENDA_15 = ''  # conversa inicial de 15 min: preencher quando a agenda existir
 EMAIL = 'mailto:contato@sergiomissao.com.br'
 BURNEI = 'https://burnei.com.br'
@@ -412,14 +413,15 @@ body+=section('Contato direto','<div class="grid two"><div><h3>WhatsApp e e-mail
 body+=section('Dúvidas frequentes',faq([('Como são definidos os valores?','Serviços corporativos recebem proposta conforme objetivo, público e escopo. Mentoria e preparação individual: sessão de 50 minutos por R$ 445,00, com conversa inicial de 15 minutos sem custo.'),('Como escolher a palestra?','Conte o objetivo do evento e o perfil do público. A conversa inicial ajuda a relacionar a necessidade ao portfólio. As fichas das palestras trazem tema, público e duração.'),('Qual a diferença entre mentoria e consultoria?','A mentoria trabalha com uma pessoa e suas decisões. A consultoria trabalha com a organização quando um problema se repete entre pessoas ou áreas.'),('Qual a diferença entre mentoria e preparação individual?','A mentoria acompanha desafios ao longo do tempo. A preparação se concentra em uma situação específica, como entrevista ou avaliação de desempenho.')]),'duvidas')
 page('contato','Contato e propostas','Solicite uma proposta de palestra, mentoria, consultoria, treinamento ou programa para cooperativas.',body)
 # Agendamento: página de escolha; o horário é marcado na página do Google, em nova aba (dez/2026)
-def sessao_card(eyebrow, nome, preco, txt, acao, destaque=False):
+def sessao_card(eyebrow, nome, preco, txt, acao, destaque=False, pix=False):
+    pix_html = ('<p class="pix">Pagamento por Pix antes da sessão. Chave aleatória: <code>'+E(PIX)+'</code></p>') if pix else ''
     return ('<article class="card'+(' card-destaque' if destaque else '')+'"><p class="eyebrow">'+E(eyebrow)+'</p><h2 class="h3">'+E(nome)+'</h2>'
-            '<p class="preco"><strong>'+E(preco)+'</strong></p><p>'+E(txt)+'</p><div class="actions">'+acao+'</div></article>')
+            '<p class="preco"><strong>'+E(preco)+'</strong></p><p>'+E(txt)+'</p>'+pix_html+'<div class="actions">'+acao+'</div></article>')
 acao15 = (link(AGENDA_15,'Ver horários','button',ext=True) if AGENDA_15 else msg_choice('uma conversa inicial de 15 minutos','Combinar a conversa'))
 body=hero('Agendamento','Escolha o tipo de conversa.','Comece pela conversa inicial sem custo ou agende direto a sua sessão. Os horários abrem na agenda do Google.',crumb=crumbs([('/','Início'),(None,'Agendar')]))
 body+=('<section class="section"><div class="wrap"><div class="grid two">'
        + sessao_card('15 minutos','Conversa inicial','Sem custo','Para entender o seu momento, tirar dúvidas e ver se a mentoria ou a preparação fazem sentido para você.',acao15)
-       + sessao_card('50 minutos','Sessão de mentoria ou preparação','R$ 445,00','Mentoria executiva, preparação para entrevista, avaliação de desempenho ou negociação, a partir da sua situação real. Pagamento por Pix antes da sessão: os dados vão na confirmação.',link(AGENDA_50,'Ver horários','button',ext=True))
+       + sessao_card('50 minutos','Sessão de mentoria ou preparação','R$ 445,00','Mentoria executiva, preparação para entrevista, avaliação de desempenho ou negociação, a partir da sua situação real. ',link(AGENDA_50,'Ver horários','button',ext=True),pix=True)
        + '</div><p class="reading">Ficou com alguma dúvida antes de agendar?</p><div class="actions">'+msg_choice('um agendamento')+'</div></div></section>')
 page('agendar','Agendar um horário','Agende uma conversa inicial de 15 minutos sem custo ou uma sessão de 50 minutos (R$ 445,00) com Sérgio Missão.',body)
 
