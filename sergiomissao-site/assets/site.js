@@ -69,3 +69,6 @@
   const io = new IntersectionObserver(entries => entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { rootMargin: '0px 0px -8% 0px' });
   els.forEach(el => io.observe(el));
 })();
+
+/* Botão "Enviar mensagem": ao abrir, leva o foco para a opção WhatsApp (dez/2026) */
+document.addEventListener('toggle',function(e){var d=e.target;if(d&&d.classList&&d.classList.contains('msg-choice')&&d.open){var a=d.querySelector('.msg-options a');if(a)a.focus();}},true);

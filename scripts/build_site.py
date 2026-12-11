@@ -20,7 +20,9 @@ pages = {}          # path -> title (entram no sitemap)
 noindex_pages = set()
 
 WA_NUMBER = '5511916556521'
-AGENDA = 'https://calendar.app.google/P4hFoDGgfbcVtn9u8'
+AGENDA = '/agendar/'  # página do site com a agenda Google embutida (dez/2026)
+AGENDA_GOOGLE = 'https://calendar.app.google/P4hFoDGgfbcVtn9u8'
+AGENDA_EMBED = 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ01W12i1p5l5xZ6_9zK8Em651UhYZh1FXCACtyedwrjabrUF0wZtYfb3HMoqmAIZwRcypL0uMvZ?gv=true'
 EMAIL = 'mailto:contato@sergiomissao.com.br'
 BURNEI = 'https://burnei.com.br'
 LIVRO = 'BURNEI! E agora?'
@@ -39,10 +41,20 @@ def wa(service):
 def cta(service, label='Solicitar proposta'):
     return '<a class="button" href="'+E(wa(service))+'">'+E(label)+'</a>'
 
+def msg_choice(service, label='Enviar mensagem', cls='button', opt_cls=('button', 'button secondary'), wa_url=None):
+    """Botão de mensagem que se abre em dois: WhatsApp e e-mail (dez/2026). Funciona sem JavaScript."""
+    wa_url = wa_url or wa(service)
+    mail = (EMAIL + '?subject=' + quote('Contato pelo site: ' + service)
+            + '&body=' + quote('Olá! Gostaria de conversar sobre ' + service + '. Vim pelo site sergiomissao.com.br.'))
+    return ('<details class="msg-choice"><summary class="' + cls + '">' + E(label) + '</summary>'
+            '<span class="msg-options" role="group" aria-label="Enviar mensagem por">'
+            '<a class="' + opt_cls[0] + '" href="' + E(wa_url) + '" target="_blank" rel="noopener">WhatsApp</a>'
+            '<a class="' + opt_cls[1] + '" href="' + E(mail) + '">E-mail</a></span></details>')
+
 def pair(service, msg_label='Enviar mensagem', book_label='Agendar'):
-    """Dois botões: mensagem por WhatsApp e agendamento (agenda com datas pré-definidas)."""
-    return ('<a class="button" href="'+E(wa(service))+'">'+E(msg_label)+'</a>'
-            '<a class="button secondary" href="'+AGENDA+'" target="_blank" rel="noopener">'+E(book_label)+'</a>')
+    """Dois botões: mensagem (abre WhatsApp ou e-mail) e agendamento (agenda Google embutida em /agendar/)."""
+    return (msg_choice(service, msg_label)
+            + '<a class="button secondary" href="'+AGENDA+'">'+E(book_label)+'</a>')
 
 def talk_pair(service):
     """Palestras: mensagem por WhatsApp ou e-mail."""
@@ -344,7 +356,7 @@ body += section('Quem costuma procurar','<div class="grid two"><div><p class="re
 body+=section('Mentoria executiva','<div class="grid two"><div><h3>Para quem faz sentido</h3><p>Profissionais que assumiram uma equipe, ganharam novas responsabilidades, estão diante de uma decisão de carreira ou precisam organizar os próximos passos.</p><p>O acompanhamento trabalha desafios ao longo do tempo. Frequência, formato e valores são alinhados no contato inicial.</p></div><div><h3>O que podemos trabalhar</h3>'+ul(['Liderança e gestão de pessoas','Comunicação e relacionamento profissional','Decisões e desafios da carreira','Preparação para novas responsabilidades','Prioridades e próximos passos'])+'</div></div><div class="actions">'+pair('disponibilidade e valores da mentoria executiva')+'</div>','mentoria')
 body+=section('Mentoria de dirigentes','<div class="grid two"><div><p class="reading">'+E(dirigentes_txt)+'</p><p>Para quem chega ao cargo vindo do quadro social ou do núcleo, o trabalho ajuda a separar representação, decisão e gestão.</p></div><div><h3>O que costuma entrar</h3>'+ul(['Papel do conselho e da diretoria','Relação com associados, núcleos e colaboradores','Decisões difíceis e como comunicá-las','Preparação para assembleias e reuniões de conselho','Sucessão e preparação de quem vem depois'])+'</div></div><div class="actions">'+cta('a mentoria de dirigentes para cooperativas','Consultar disponibilidade e valores')+link('/cooperativismo/programas/#mentoria-de-dirigentes','Ver no núcleo de Cooperativismo →')+'</div>','dirigentes')
 body+=section('Preparação para entrevistas','<p class="reading">Organização da trajetória para entrevistas de emprego, processos internos e posições de liderança. Inclui simulação de entrevista, com Sérgio no papel de entrevistador, feedback e nova rodada de prática.</p><div class="grid two"><div><h3>Antes da conversa</h3>'+ul(['Compreender a vaga e suas exigências','Escolher experiências relevantes','Estruturar respostas com exemplos reais'])+'</div><div><h3>Durante a preparação</h3>'+ul(['Responder em voz alta e receber feedback','Trabalhar clareza, objetividade e postura','Preparar perguntas para o entrevistador'])+'</div></div><div class="actions">'+cta('disponibilidade e valores da preparação para entrevistas','Consultar disponibilidade e valores')+link('/como-funciona-simulacao-entrevista/','Como funciona a simulação de entrevista →')+'</div><a class="card serie-card" href="/quem-voce-contrataria/">'+image('img/series/quem-voce-contrataria-mesa.jpg','Mesa de reunião vazia com o título Quem você contrataria?','serie-thumb')+'<div><p class="eyebrow">Do outro lado da mesa</p><h3>Quem você contrataria?</h3><p>Candidatos famosos, uma vaga só. Teste seu olhar de recrutador →</p></div></a>','entrevistas')
-body+=section('Vá preparado para a sua avaliação de desempenho','<div class="grid two"><div><p class="reading">A avaliação de desempenho é o momento de mostrar o que você entregou e de combinar os próximos passos. Quem chega com as ideias organizadas apresenta resultados com segurança, recebe feedback sem se defender e sai com expectativas claras. A avaliação continua sendo conduzida pela empresa e pelo gestor.</p></div><div><h3>Como funciona</h3>'+ol([('Pontos importantes','Identificar o que a empresa e o gestor vão observar e o que mais pesa no seu caso.'),('Entregas e evidências','Organizar resultados, projetos e exemplos concretos do período.'),('Autoavaliação','Preparar o que dizer sobre pontos fortes e pontos de desenvolvimento.'),('Simulação','Ensaiar a conversa, incluindo como receber feedback e fazer perguntas sobre os próximos passos.')])+'</div></div><div class="actions"><a class="button" href="'+AGENDA+'" target="_blank" rel="noopener">Agende um horário</a>'+link(wa('disponibilidade e valores da preparação para avaliação de desempenho'),'Enviar mensagem','button secondary')+link('/decisor-por-um-dia/#avaliacao','Ver o método aplicado à avaliação →')+'</div>','avaliacao')
+body+=section('Vá preparado para a sua avaliação de desempenho','<div class="grid two"><div><p class="reading">A avaliação de desempenho é o momento de mostrar o que você entregou e de combinar os próximos passos. Quem chega com as ideias organizadas apresenta resultados com segurança, recebe feedback sem se defender e sai com expectativas claras. A avaliação continua sendo conduzida pela empresa e pelo gestor.</p></div><div><h3>Como funciona</h3>'+ol([('Pontos importantes','Identificar o que a empresa e o gestor vão observar e o que mais pesa no seu caso.'),('Entregas e evidências','Organizar resultados, projetos e exemplos concretos do período.'),('Autoavaliação','Preparar o que dizer sobre pontos fortes e pontos de desenvolvimento.'),('Simulação','Ensaiar a conversa, incluindo como receber feedback e fazer perguntas sobre os próximos passos.')])+'</div></div><div class="actions"><a class="button" href="'+AGENDA+'">Agende um horário</a>'+msg_choice('disponibilidade e valores da preparação para avaliação de desempenho', cls='button secondary', opt_cls=('button','button secondary'))+link('/decisor-por-um-dia/#avaliacao','Ver o método aplicado à avaliação →')+'</div>','avaliacao')
 body+=section('Preparação para negociação','<p class="reading">Sessões para preparar negociações de salário, promoção, escopo e condições de trabalho, além de acordos com clientes e áreas parceiras. O trabalho organiza objetivos, argumentos, limites e alternativas, e inclui simulação da conversa com feedback.</p>'+ul(['Objetivos, limites e alternativas de cada lado','Interesses da outra parte e valor da proposta','Argumentos apoiados em evidências','Respostas às objeções mais prováveis','Próximos passos após a conversa'])+'<div class="actions">'+cta('disponibilidade e valores da preparação para negociação','Consultar disponibilidade e valores')+link('/decisor-por-um-dia/#negociacao','Ver o método aplicado à negociação →')+'</div>','negociacao')
 body+=section('Como começa e como se define o trabalho',ol([('Primeiro contato','Mensagem pelo WhatsApp ou horário na agenda. Basta contar o objetivo em poucas linhas.'),('Conversa inicial','Entendimento da situação, do prazo e do que precisa estar diferente ao final.'),('Definição','Formato, número de sessões, frequência e valores são combinados antes de começar.'),('Sessões','Encontros com preparação, prática e feedback. Na preparação pontual, o trabalho termina com a conversa real.')]))
 body+=section('Mentoria ou consultoria?','<div class="grid two"><div class="card"><h3>Mentoria</h3><p>O foco é uma pessoa: suas decisões, conversas e próximos passos.</p></div><div class="card"><h3>Consultoria</h3><p>O foco é a organização ou a equipe: um problema que se repete entre pessoas e áreas.</p>'+link('/consultoria/','Conhecer a consultoria →')+'</div></div>')
@@ -396,9 +408,19 @@ offers=[('Palestra Burnout Sem Lados','a palestra Burnout Sem Lados','Solicitar 
 body=hero('Contato comercial','Vamos conversar sobre o que você precisa.','Escolha o assunto para abrir o WhatsApp com a mensagem já identificada, ou escreva pelo formulário.')
 body+=section('Escolha o assunto da conversa','<div class="grid three">'+''.join('<article class="card"><h3>'+E(t)+'</h3>'+cta(s,l)+'</article>' for t,s,l in offers)+'<article class="card"><h3>Livro '+E(LIVRO)+'</h3><p>Lançamento e novidades em '+livro_link('burnei.com.br')+'.</p>'+cta('o livro '+LIVRO,'Perguntar sobre o livro')+'</article></div>')
 body+=section('Prefere escrever?','<div class="form-grid"><div><p class="reading">Se ainda não sabe qual serviço pedir, descreva a situação. A resposta indica o caminho e os próximos passos.</p></div>'+contato_form()+'</div>','formulario')
-body+=section('Contato direto','<div class="grid two"><div><h3>WhatsApp e e-mail</h3><p>'+link(wa('uma necessidade profissional'),'+55 11 91655-6521')+'</p><p>'+link('mailto:contato@sergiomissao.com.br','contato@sergiomissao.com.br')+'</p></div><div><h3>Agendamento</h3><p>Use a agenda para consultar os horários oferecidos.</p>'+link(AGENDA,'Consultar agenda →',ext=True)+'</div></div>')
+body+=section('Contato direto','<div class="grid two"><div><h3>WhatsApp e e-mail</h3><p>'+link(wa('uma necessidade profissional'),'+55 11 91655-6521')+'</p><p>'+link('mailto:contato@sergiomissao.com.br','contato@sergiomissao.com.br')+'</p></div><div><h3>Agendamento</h3><p>Use a agenda para consultar os horários oferecidos.</p>'+link(AGENDA,'Consultar agenda →')+'</div></div>')
 body+=section('Dúvidas frequentes',faq([('Como são definidos os valores?','Serviços corporativos recebem proposta conforme objetivo, público e escopo. Para mentoria e preparação individual, consulte disponibilidade e valores pelo contato comercial.'),('Como escolher a palestra?','Conte o objetivo do evento e o perfil do público. A conversa inicial ajuda a relacionar a necessidade ao portfólio. As fichas das palestras trazem tema, público e duração.'),('Qual a diferença entre mentoria e consultoria?','A mentoria trabalha com uma pessoa e suas decisões. A consultoria trabalha com a organização quando um problema se repete entre pessoas ou áreas.'),('Qual a diferença entre mentoria e preparação individual?','A mentoria acompanha desafios ao longo do tempo. A preparação se concentra em uma situação específica, como entrevista ou avaliação de desempenho.')]),'duvidas')
 page('contato','Contato e propostas','Solicite uma proposta de palestra, mentoria, consultoria, treinamento ou programa para cooperativas.',body)
+# Agendamento: agenda Google embutida no próprio site (dez/2026)
+body=hero('Agendamento','Escolha o melhor horário.','Os horários abaixo são os disponíveis na agenda. Ao confirmar, você recebe o convite por e-mail.',crumb=crumbs([('/','Início'),(None,'Agendar')]))
+body+=('<section class="section agenda-embed"><div class="wrap">'
+       '<!-- Google Calendar Appointment Scheduling begin -->'
+       '<iframe src="'+E(AGENDA_EMBED)+'" title="Agenda de Sérgio Missão" style="border: 0" width="100%" height="600" frameborder="0" loading="lazy"></iframe>'
+       '<!-- end Google Calendar Appointment Scheduling -->'
+       '<p class="agenda-alt">A agenda não carregou? '+link(AGENDA_GOOGLE,'Abrir a agenda no Google →',ext=True)+'</p>'
+       '<p class="reading">Ficou com alguma dúvida antes de agendar?</p><div class="actions">'+msg_choice('um agendamento')+'</div>'
+       '</div></section>')
+page('agendar','Agendar um horário','Escolha um horário disponível na agenda de Sérgio Missão para mentoria, preparação para entrevistas, avaliação de desempenho ou negociação.',body)
 page('obrigado','Mensagem enviada','Confirmação de envio de mensagem pelo site.',hero('Mensagem enviada','Obrigado. Sua mensagem chegou.','A resposta vai para o e-mail ou telefone informado. Se for urgente, use o WhatsApp.',cta('a mensagem que acabei de enviar pelo site','Falar pelo WhatsApp')+link('/','Voltar ao início','button secondary')),noindex=True)
 
 # ---------------------------------------------------------------- cooperativismo
@@ -614,6 +636,7 @@ page('posts','Posts de Sérgio Missão','Textos publicados por Sérgio Missão s
 QVC_SRC = (OUT/'data/quem-voce-contrataria.html').read_text(encoding='utf-8')
 QVC_HEAD = QVC_SRC.split('</head>')[0]
 QVC_CSS_EXTRA = '''
+.msg-choice{display:inline-flex;flex-wrap:wrap;gap:.8rem 1rem}.msg-choice>summary{list-style:none;cursor:pointer}.msg-choice>summary::-webkit-details-marker{display:none}.msg-choice[open]>summary{display:none}.msg-options{display:flex;flex-wrap:wrap;gap:.8rem 1rem}
 .qvc-top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}.qvc-nav{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}.qvc-nav a{text-decoration:none;font-size:.92rem;color:inherit;padding:6px 0}.qvc-nav a[aria-current]{text-decoration:underline;text-decoration-thickness:2px}.qvc-nav .qvc-cta{background:#A9512A;color:#fff;border-radius:32px;padding:8px 16px;font-weight:600}.qvc-crumb{display:block!important;font-size:.85rem;margin-top:8px}.qvc-crumb>*{display:inline}.qvc-crumb a{color:inherit}.qvc-foot{display:flex;flex-wrap:wrap;gap:8px 20px}
 .qvc-section{padding-top:40px;padding-bottom:8px}
 .qvc-sub{color:var(--muted,#4F5B73);max-width:46rem;margin:.4rem 0 0}
@@ -678,9 +701,9 @@ def qvc_prepare(heading_tag='h2'):
             '<li><b>Sua trajetória:</b> escolher as experiências, os projetos e os resultados que respondem a esses pontos.</li>'
             '<li><b>Simulação:</b> entrevista com Sérgio no papel de entrevistador.</li>'
             '<li><b>Feedback e nova rodada:</b> ajustar respostas, postura e perguntas, e praticar de novo.</li></ol></div>'
-            '<div class="actions"><a class="btn btn-light" href="' + AGENDA + '" target="_blank" rel="noopener">Agende um horário</a>'
+            '<div class="actions"><a class="btn btn-light" href="' + AGENDA + '">Agende um horário</a>'
             '<a class="btn btn-outline-light" href="/como-funciona-simulacao-entrevista/">Como funciona a simulação</a>'
-            '<a class="btn btn-outline-light" id="wa-sim" href="' + E(QVC_WA) + '" target="_blank" rel="noopener">Enviar mensagem</a></div>'
+            + msg_choice('a preparação para entrevista', cls='btn btn-outline-light', opt_cls=('btn btn-light', 'btn btn-outline-light'), wa_url=QVC_WA).replace('<details class="msg-choice"', '<details class="msg-choice" id="wa-sim"', 1) + '</div>'
             '</div></div></section>')
 
 def qvc_doc(path, title, desc, og, main_html, crumbs_html, script=''):
@@ -720,7 +743,7 @@ def qvc_path_card(t, who, txt, links):
     return '<article class="qvc-path"><p class="eyebrow">' + E(who) + '</p><h3>' + E(t) + '</h3><p>' + E(txt) + '</p><div class="qvc-path-act">' + acts + '</div></article>'
 gallery = ('<section class="intro" aria-labelledby="titulo"><div class="wrap"><div class="intro-box"><p class="eyebrow">Série no LinkedIn · Preparação para entrevistas</p><h1 id="titulo">Quem você contrataria?</h1>'
            '<div class="intro-text">' + qvc_intro_text + '<p><b>Na sua próxima entrevista, quem vai ser analisado é você.</b> O mesmo olhar que pesa talentos e riscos dos personagens vai pesar os seus. Com preparação, você mostra a sua melhor versão: o que você entrega, onde ainda está crescendo e por que é a escolha certa para a vaga.</p></div>'
-           '<div class="actions"><a class="btn btn-light" href="' + AGENDA + '" target="_blank" rel="noopener">Agendar uma preparação</a><a class="btn btn-outline-light" href="#rodadas">Ver as rodadas da série</a></div></div></div></section>'
+           '<div class="actions"><a class="btn btn-light" href="' + AGENDA + '">Agendar uma preparação</a><a class="btn btn-outline-light" href="#rodadas">Ver as rodadas da série</a></div></div></div></section>'
            '<section class="wrap qvc-section" aria-labelledby="lados-t"><h2 id="lados-t">Prepare-se dos dois lados da mesa</h2><p class="qvc-sub">Entrevista de emprego, processo interno, seleção para a sua equipe ou avaliação de desempenho: em todas, alguém decide a partir do que vê e ouve.</p>'
            '<div class="qvc-paths">' + ''.join(qvc_path_card(*c) for c in qvc_paths) + '</div></section>'
            '<section class="wrap qvc-section" id="rodadas" aria-labelledby="novo-t"><h2 class="qvc-h2">As rodadas da série</h2><p class="qvc-sub">Escolha uma rodada, analise os candidatos e decida quem fica com a vaga.</p><a class="qvc-feature" href="/quem-voce-contrataria/' + newest['slug'] + '/">'

@@ -271,3 +271,12 @@ figure.ilus figcaption{position:absolute;right:10px;bottom:10px;padding:3px 10px
   .ficha::before{content:'sergiomissao.com.br';display:block;font-size:10pt;color:#555;margin-bottom:6px}
   a{text-decoration:none}
 }
+
+/* Botão "Enviar mensagem" que se abre em WhatsApp e e-mail (dez/2026) */
+.msg-choice{display:inline-flex;flex-wrap:wrap;gap:.8rem 1rem}.msg-choice>summary{list-style:none;cursor:pointer}.msg-choice>summary::-webkit-details-marker{display:none}.msg-choice[open]>summary{display:none}.msg-options{display:flex;flex-wrap:wrap;gap:.8rem 1rem}
+.msg-choice,.faq .msg-choice{border:0;padding:0;margin:0}.msg-choice[open]>summary{margin:0}
+@media(max-width:700px){.actions .msg-choice{display:block;width:100%}.actions .msg-options{display:flex;flex-direction:column;width:100%}.msg-choice>summary,.msg-options>a{width:100%}}
+/* Agenda Google embutida */
+.agenda-embed iframe{display:block;width:100%;min-height:600px;background:#fff;border-radius:12px}
+@media(max-width:700px){.agenda-embed iframe{min-height:760px}}
+.agenda-alt{margin-top:.8rem;font-size:.95rem}
