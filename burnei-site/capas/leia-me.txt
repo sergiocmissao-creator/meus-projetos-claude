@@ -1,0 +1,3 @@
+Coloque aqui as capas oficiais (JPG, proporção 2:3), somente depois de confirmar a permissão de uso:
+da-um-tempo.jpg | burnout-tem-lei.jpg | burnout-nagoski.jpg | a-cura-do-burnout.jpg | a-epidemia-do-burnout.jpg
+Enquanto o arquivo não existir, a página mostra uma capa tipográfica no lugar, sem deformar o layout.
