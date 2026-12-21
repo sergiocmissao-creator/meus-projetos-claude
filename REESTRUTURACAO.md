@@ -60,3 +60,4 @@ Regra: cada site (sergiomissao.com.br, burnei.com.br, missaocoop.com.br) tem sem
 - Links externos levam UTM (`utm_source=sergiomissao.com.br&utm_medium=carrossel-home&utm_campaign=destaques`) para medir os cliques no Burnei e na MissãoCoop.
 - As imagens da MissãoCoop vêm do próprio missaocoop.com.br; se não carregarem, o slide mostra o nome do site no lugar.
 - Troca automática a cada 7 s, parada ao passar o mouse, com foco, com a aba oculta ou pelo botão de pausa; com "reduzir movimento" ligado, não troca sozinho.
+- Cada slide mostra, no canto superior direito, o selo do site de origem, todos no mesmo tamanho: `img/logos/sergiomissao.png` (montanhas brancas sobre azul; no slide de produto, `sergiomissao-claro.png`, azul sobre branco), `img/logos/burnei.png` e `img/logos/missaocoop.png` (decisão de 21/12/2026).

@@ -332,3 +332,7 @@ figure.ilus figcaption{position:absolute;right:10px;bottom:10px;padding:3px 10px
 @media(max-width:900px){.hs-link{grid-template-columns:1fr;grid-template-rows:auto 1fr;min-height:0}.hs-media{order:-1;aspect-ratio:16/9;min-height:0}.hs-contain{aspect-ratio:16/10}.hs-mark{aspect-ratio:auto;min-height:72px;border-left:0;border-bottom:1px solid rgba(255,255,255,.14)}.hs-text{padding:22px 22px 26px}.hs-desc{-webkit-line-clamp:3}}
 @media(max-width:600px){.home-slider{padding-top:12px}.home-slider .wrap{width:calc(100% - 32px)}.hs-titulo{font-size:1.45rem}.hs-cta{align-self:stretch;justify-content:center}}
 @media(prefers-reduced-motion:reduce){.js .hs-track,.hs-media img{transition:none}.hs-slide.is-active .hs-cover img{transform:none}}
+/* Selo do site de origem: mesmo tamanho para os três logos, no canto superior direito do slide. */
+.hs-link{position:relative}
+.hs-logo{position:absolute;top:16px;right:16px;z-index:2;width:52px;height:52px;border-radius:12px;object-fit:cover;box-shadow:0 4px 14px -4px rgba(0,0,0,.45);border:1.5px solid rgba(255,255,255,.7)}
+@media(max-width:600px){.hs-logo{width:44px;height:44px;top:12px;right:12px;border-radius:10px}}

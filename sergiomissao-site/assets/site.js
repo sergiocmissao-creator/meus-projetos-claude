@@ -110,7 +110,7 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
       ? `<span class="hs-media hs-${esc(d.ajuste)}"><img src="${esc(d.imagem)}" alt="${esc(d.imagemAlt)}" loading="lazy" decoding="async"></span>`
       : `<span class="hs-media hs-mark" aria-hidden="true">${esc(NOME[d.site])}</span>`;
     randomSlot.className = `hs-slide hs-${d.site}${d.imagem ? '' : ' hs-noimg'}`;
-    randomSlot.innerHTML = `<a class="hs-link" href="${esc(d.link)}"${ext}><span class="hs-text"><span class="hs-site">${esc(NOME[d.site])}</span><span class="hs-rotulo">${esc(d.rotulo)}</span><span class="hs-titulo">${esc(d.titulo)}</span><span class="hs-desc">${esc(d.texto)}</span><span class="hs-cta">${esc(d.cta)}${d.ext ? ' <span class="sr-only">(abre em nova aba)</span>' : ''} <span aria-hidden="true">→</span></span></span>${media}</a>`;
+    randomSlot.innerHTML = `<a class="hs-link" href="${esc(d.link)}"${ext}><img class="hs-logo" src="/img/logos/${esc(d.site)}.png" alt="" width="52" height="52" decoding="async"><span class="hs-text"><span class="hs-site">${esc(NOME[d.site])}</span><span class="hs-rotulo">${esc(d.rotulo)}</span><span class="hs-titulo">${esc(d.titulo)}</span><span class="hs-desc">${esc(d.texto)}</span><span class="hs-cta">${esc(d.cta)}${d.ext ? ' <span class="sr-only">(abre em nova aba)</span>' : ''} <span aria-hidden="true">→</span></span></span>${media}</a>`;
     guardImages(randomSlot);
     const n = slides.indexOf(randomSlot);
     if (dots[n]) dots[n].setAttribute('aria-label', `Destaque ${n + 1}: ${d.titulo}`);

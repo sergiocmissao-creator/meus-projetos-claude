@@ -900,6 +900,7 @@ def slide_html(d, n, total, slot):
     img = ('<span class="hs-media hs-'+E(d['ajuste'])+'"><img src="'+E(d['imagem'])+'" alt="'+E(d['imagemAlt'])+'" loading="'+('eager' if n == 1 else 'lazy')+'" decoding="async"'+(' fetchpriority="high"' if n == 1 else '')+'></span>') if d['imagem'] else '<span class="hs-media hs-mark" aria-hidden="true">'+E(SITE_NOME[d['site']])+'</span>'
     return ('<div class="hs-slide hs-'+E(d['site'])+('' if d['imagem'] else ' hs-noimg')+'" role="group" aria-roledescription="slide" aria-label="'+str(n)+' de '+str(total)+'" data-slot="'+slot+'"'+('' if n == 1 else ' aria-hidden="true"')+'>'
             '<a class="hs-link" href="'+E(d['link'])+'"'+ext+(' tabindex="-1"' if n != 1 else '')+'>'
+            '<img class="hs-logo" src="/img/logos/'+('sergiomissao-claro' if slot == 'produto' else E(d['site']))+'.png" alt="" width="52" height="52" decoding="async">'
             '<span class="hs-text"><span class="hs-site">'+E(SITE_NOME[d['site']])+'</span><span class="hs-rotulo">'+E(d['rotulo'])+'</span>'
             '<span class="hs-titulo">'+E(d['titulo'])+'</span><span class="hs-desc">'+E(d['texto'])+'</span>'
             '<span class="hs-cta">'+E(d['cta'])+(' <span class="sr-only">(abre em nova aba)</span>' if d['ext'] else '')+' <span aria-hidden="true">→</span></span></span>'+img+'</a></div>')
