@@ -45,3 +45,18 @@ Alternativa aprovada em 25/11/2026: navegação por serviço (Palestras, Mentori
 ## Próxima revisão: agendamento e pagamento
 
 Integrar o agendamento ao Calendário do Google Workspace e definir como receber pagamentos, principalmente para Mentorias, Avaliação de Desempenho e Preparação de Entrevistas. Links definitivos, valores e meio de pagamento serão definidos nessa etapa. Até lá, os botões "Agendar" continuam levando à agenda atual (`calendar.app.google/P4hFoDGgfbcVtn9u8`), e o fluxo Quem você contrataria? → AGENDAR ENTREVISTA → Como funciona a simulação foi mantido.
+
+## Carrossel de destaques da página inicial (21/12/2026)
+
+Regra: cada site (sergiomissao.com.br, burnei.com.br, missaocoop.com.br) tem sempre 1 destaque vigente, trocado a cada nova publicação. A home de sergiomissao.com.br abre com um carrossel de 5 slides, em volta contínua (do 5 volta ao 1), e o slide inteiro é clicável e leva à página específica:
+
+1. Edição mais recente de O Lado B da Liderança: automática, sai do `editorial.json` (o Site Upd mantém atualizada).
+2. Destaque do Burnei (`destaques.json` → `burnei`).
+3. Item sorteado de um dos 3 sites (`destaques.json` → `aleatorio`, mais o post e a rodada de Quem você contrataria? mais recentes, acrescentados pelo gerador). O site alterna a cada visita e a cada volta do carrossel; sem JavaScript, alterna a cada publicação.
+4. Oferta de produto de sergiomissao.com.br (`destaques.json` → `produto`; hoje a sessão de 50 min por R$ 445,00, com link para /agendar/).
+5. Destaque da MissãoCoop (`destaques.json` → `missaocoop`; produto ou notícia).
+
+- Fonte: `sergiomissao-site/data/destaques.json`. Para trocar um destaque, editar o item e rodar `python3 scripts/build_site.py`.
+- Links externos levam UTM (`utm_source=sergiomissao.com.br&utm_medium=carrossel-home&utm_campaign=destaques`) para medir os cliques no Burnei e na MissãoCoop.
+- As imagens da MissãoCoop vêm do próprio missaocoop.com.br; se não carregarem, o slide mostra o nome do site no lugar.
+- Troca automática a cada 7 s, parada ao passar o mouse, com foco, com a aba oculta ou pelo botão de pausa; com "reduzir movimento" ligado, não troca sozinho.

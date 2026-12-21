@@ -75,3 +75,103 @@ document.addEventListener('toggle',function(e){var d=e.target;if(d&&d.classList&
 
 /* Botão "Copiar código Pix" (dez/2026) */
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-copy]');if(!b)return;var t=document.getElementById(b.getAttribute('data-copy'));if(!t)return;var done=function(){var o=b.textContent;b.textContent='Código copiado';setTimeout(function(){b.textContent=o;},2500);};if(navigator.clipboard){navigator.clipboard.writeText(t.value).then(done,function(){t.select();document.execCommand('copy');done();});}else{t.select();document.execCommand('copy');done();}});
+
+// Carrossel de destaques da página inicial (dez/2026): 5 slides em volta contínua,
+// troca a cada 7 s (parada no mouse, no foco, com a aba oculta ou pelo botão; sem troca automática com movimento reduzido).
+// O slide 3 sorteia um item de um dos três sites, alternando o site a cada visita e a cada volta completa.
+(() => {
+  'use strict';
+  const root = document.querySelector('.home-slider');
+  const track = document.getElementById('hs-track');
+  if (!root || !track) return;
+  const slides = [...track.children];
+  const dots = [...root.querySelectorAll('.hs-dot')];
+  const pauseBtn = root.querySelector('.hs-pause');
+  const SITES = ['sergiomissao', 'burnei', 'missaocoop'];
+  const NOME = { sergiomissao: 'sergiomissao.com.br', burnei: 'burnei.com.br', missaocoop: 'missaocoop.com.br' };
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let pool = [];
+  try { pool = JSON.parse(document.getElementById('hs-pool').textContent); } catch (e) { pool = []; }
+  const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+  let siteIdx = 0;
+  try { const n = parseInt(localStorage.getItem('hs-visita') || '0', 10) || 0; siteIdx = n % 3; localStorage.setItem('hs-visita', String(n + 1)); } catch (e) { siteIdx = Math.floor(Math.random() * 3); }
+  const randomSlot = slides.find(s => s.dataset.slot === 'aleatorio');
+  let lastPick = null;
+  function fillRandom() {
+    if (!randomSlot || !pool.length) return;
+    let opts = [];
+    for (let k = 0; k < 3 && !opts.length; k++) { opts = pool.filter(p => p.site === SITES[(siteIdx + k) % 3]); }
+    if (opts.length > 1 && lastPick) opts = opts.filter(p => p !== lastPick);
+    const d = opts[Math.floor(Math.random() * opts.length)];
+    lastPick = d;
+    const ext = d.ext ? ' target="_blank" rel="noopener"' : '';
+    const media = d.imagem
+      ? `<span class="hs-media hs-${esc(d.ajuste)}"><img src="${esc(d.imagem)}" alt="${esc(d.imagemAlt)}" loading="lazy" decoding="async"></span>`
+      : `<span class="hs-media hs-mark" aria-hidden="true">${esc(NOME[d.site])}</span>`;
+    randomSlot.className = `hs-slide hs-${d.site}${d.imagem ? '' : ' hs-noimg'}`;
+    randomSlot.innerHTML = `<a class="hs-link" href="${esc(d.link)}"${ext}><span class="hs-text"><span class="hs-site">${esc(NOME[d.site])}</span><span class="hs-rotulo">${esc(d.rotulo)}</span><span class="hs-titulo">${esc(d.titulo)}</span><span class="hs-desc">${esc(d.texto)}</span><span class="hs-cta">${esc(d.cta)}${d.ext ? ' <span class="sr-only">(abre em nova aba)</span>' : ''} <span aria-hidden="true">→</span></span></span>${media}</a>`;
+    guardImages(randomSlot);
+    const n = slides.indexOf(randomSlot);
+    if (dots[n]) dots[n].setAttribute('aria-label', `Destaque ${n + 1}: ${d.titulo}`);
+  }
+  // Imagem que não carregar (ex.: site parceiro fora do ar) vira o selo com o nome do site.
+  function guardImages(scope) {
+    scope.querySelectorAll('.hs-media img').forEach(img => {
+      const swap = () => { const m = img.parentElement; const slide = m.closest('.hs-slide'); m.className = 'hs-media hs-mark'; m.setAttribute('aria-hidden', 'true'); m.textContent = slide.querySelector('.hs-site')?.textContent || ''; slide.classList.add('hs-noimg'); };
+      if (img.complete && img.naturalWidth === 0 && img.getAttribute('src')) swap(); else img.addEventListener('error', swap, { once: true });
+    });
+  }
+  fillRandom();
+  guardImages(track);
+
+  let i = 0, timer = null, userPaused = false, hover = false;
+  function go(n, manual) {
+    const next = (n + slides.length) % slides.length;
+    if (i === slides.length - 1 && next === 0) { siteIdx = (siteIdx + 1) % 3; fillRandom(); }
+    i = next;
+    track.style.transform = `translateX(${-100 * i}%)`;
+    slides.forEach((s, k) => {
+      const on = k === i;
+      s.classList.toggle('is-active', on);
+      s.setAttribute('aria-hidden', String(!on));
+      s.querySelectorAll('a').forEach(a => on ? a.removeAttribute('tabindex') : a.setAttribute('tabindex', '-1'));
+    });
+    dots.forEach((d, k) => k === i ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current'));
+    track.setAttribute('aria-live', manual ? 'polite' : 'off');
+  }
+  function stop() { clearInterval(timer); timer = null; }
+  function start() { stop(); if (!reduce && !userPaused && !hover && !document.hidden) timer = setInterval(() => go(i + 1), 7000); }
+
+  root.querySelector('.hs-prev')?.addEventListener('click', () => { go(i - 1, true); start(); });
+  root.querySelector('.hs-next')?.addEventListener('click', () => { go(i + 1, true); start(); });
+  dots.forEach((d, k) => d.addEventListener('click', () => { go(k, true); start(); }));
+  pauseBtn?.addEventListener('click', () => {
+    userPaused = !userPaused;
+    pauseBtn.setAttribute('aria-pressed', String(userPaused));
+    pauseBtn.setAttribute('aria-label', userPaused ? 'Retomar a troca automática' : 'Pausar a troca automática');
+    pauseBtn.textContent = userPaused ? '▶' : '❚❚';
+    userPaused ? stop() : start();
+  });
+  if (reduce && pauseBtn) pauseBtn.hidden = true;
+  root.addEventListener('mouseenter', () => { hover = true; stop(); });
+  root.addEventListener('mouseleave', () => { hover = false; start(); });
+  root.addEventListener('focusin', () => { hover = true; stop(); });
+  root.addEventListener('focusout', e => { if (!root.contains(e.relatedTarget)) { hover = false; start(); } });
+  root.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') { go(i + 1, true); e.preventDefault(); }
+    if (e.key === 'ArrowLeft') { go(i - 1, true); e.preventDefault(); }
+  });
+  document.addEventListener('visibilitychange', () => document.hidden ? stop() : start());
+  let x0 = null, y0 = null, moved = false;
+  track.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; moved = false; stop(); }, { passive: true });
+  track.addEventListener('touchend', e => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { moved = true; go(i + (dx < 0 ? 1 : -1), true); }
+    x0 = null; start();
+  });
+  track.addEventListener('click', e => { if (moved) { e.preventDefault(); moved = false; } }, true);
+  go(0);
+  start();
+})();

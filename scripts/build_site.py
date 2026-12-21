@@ -870,8 +870,72 @@ body += section('Por onde começar',quick,'formatos')
 body += section('Todos os conteúdos',filters+'<ul class="c-list" id="lista">'+''.join(item_html(i) for i in dated+undated)+'</ul>','todos')
 page('conteudos','Conteúdos de Sérgio Missão','Artigos, posts, a série Quem você contrataria? e o método Decisor por um Dia, com busca por tema e formato.',body,og='img/series/o-lado-b-da-lideranca.jpg')
 
+# ---------------------------------------------------------------- carrossel da home (dez/2026)
+# Ordem fixa: 1 Lado B mais recente (automático) · 2 destaque do Burnei · 3 sorteio entre os 3 sites
+# (alterna o site a cada visita e a cada volta) · 4 produto de sergiomissao.com.br · 5 destaque da MissãoCoop.
+# Fonte dos slides 2 a 5: sergiomissao-site/data/destaques.json.
+DESTAQUES = json.loads((OUT / 'data/destaques.json').read_text())
+SITE_NOME = {'sergiomissao':'sergiomissao.com.br','burnei':'burnei.com.br','missaocoop':'missaocoop.com.br'}
+UTM = 'utm_source=sergiomissao.com.br&utm_medium=carrossel-home&utm_campaign=destaques'
+
+def slide_url(u):
+    if u.startswith('http') and 'sergiomissao.com.br' not in u:
+        base, _, frag = u.partition('#')
+        return base + ('&' if '?' in base else '?') + UTM + ('#' + frag if frag else '')
+    return u
+
+def slide_img(d):
+    src = d.get('imagem') or ''
+    if not src: return ''
+    if not src.startswith('http'): src = '/' + src.lstrip('/')
+    return src
+
+def slide_data(d):
+    return {'site': d['site'], 'rotulo': d['rotulo'], 'titulo': d['titulo'], 'texto': d['texto'], 'cta': d['cta'],
+            'link': slide_url(d['link']), 'ext': d['link'].startswith('http') and 'sergiomissao.com.br' not in d['link'],
+            'imagem': slide_img(d), 'imagemAlt': d.get('imagemAlt', ''), 'ajuste': d.get('ajuste', 'cover')}
+
+def slide_html(d, n, total, slot):
+    ext = ' target="_blank" rel="noopener"' if d['ext'] else ''
+    img = ('<span class="hs-media hs-'+E(d['ajuste'])+'"><img src="'+E(d['imagem'])+'" alt="'+E(d['imagemAlt'])+'" loading="'+('eager' if n == 1 else 'lazy')+'" decoding="async"'+(' fetchpriority="high"' if n == 1 else '')+'></span>') if d['imagem'] else '<span class="hs-media hs-mark" aria-hidden="true">'+E(SITE_NOME[d['site']])+'</span>'
+    return ('<div class="hs-slide hs-'+E(d['site'])+('' if d['imagem'] else ' hs-noimg')+'" role="group" aria-roledescription="slide" aria-label="'+str(n)+' de '+str(total)+'" data-slot="'+slot+'"'+('' if n == 1 else ' aria-hidden="true"')+'>'
+            '<a class="hs-link" href="'+E(d['link'])+'"'+ext+(' tabindex="-1"' if n != 1 else '')+'>'
+            '<span class="hs-text"><span class="hs-site">'+E(SITE_NOME[d['site']])+'</span><span class="hs-rotulo">'+E(d['rotulo'])+'</span>'
+            '<span class="hs-titulo">'+E(d['titulo'])+'</span><span class="hs-desc">'+E(d['texto'])+'</span>'
+            '<span class="hs-cta">'+E(d['cta'])+(' <span class="sr-only">(abre em nova aba)</span>' if d['ext'] else '')+' <span aria-hidden="true">→</span></span></span>'+img+'</a></div>')
+
+ladob = sorted([a for a in articles if a.get('tipo') == 'O Lado B da Liderança'], key=lambda a: a['data'], reverse=True)[0]
+slide1 = {'site':'sergiomissao','rotulo':'O Lado B da Liderança · Nova edição · '+datebr(ladob['data']),'titulo':ladob['titulo'],'texto':ladob['resumo'],
+          'cta':'Ler a edição completa','link':'/artigos/'+ladob['slug']+'/','imagem':ladob.get('imagem') or 'img/series/o-lado-b-da-lideranca.jpg',
+          'imagemAlt':ladob.get('imagemAlt') or 'O Lado B da Liderança','ajuste':'contain'}
+pool = list(DESTAQUES['aleatorio'])
+ultimo_post = sorted(posts, key=lambda p: p['data'], reverse=True)[0]
+pool.append({'site':'sergiomissao','rotulo':'Post · '+datebr(ultimo_post['data']),'titulo':ultimo_post['titulo'],
+             'texto':re.split(r'\n\s*\n', ultimo_post['texto'].strip())[0][:220],'cta':'Ler o post','link':'/posts/#'+ultimo_post['_id'],
+             'imagem':ultimo_post.get('imagem',''),'imagemAlt':ultimo_post.get('imagemAlt',''),'ajuste':'cover'})
+r = qvc_rounds[-1]
+pool.append({'site':'sergiomissao','rotulo':'Série Quem você contrataria? · Rodada '+f"{r['num']:02d}",'titulo':'Vaga: '+r['cargo'],
+             'texto':(r['hook']+' ' if r['hook'] else '')+'Escolha o seu candidato e defenda a escolha.','cta':'Ver os candidatos',
+             'link':'/quem-voce-contrataria/'+r['slug']+'/','imagem':r['img'].lstrip('/'),'imagemAlt':r['alt'],'ajuste':'contain'})
+pool = [slide_data(p) for p in pool]
+SITES_ORDEM = ['sergiomissao','burnei','missaocoop']
+from datetime import date as _date
+_sem_js = SITES_ORDEM[_date.today().toordinal() % 3]          # sem JavaScript: alterna a cada publicação do site
+slide3 = [p for p in pool if p['site'] == _sem_js][0]
+slides = [(slide_data(slide1),'ladob'),(slide_data(DESTAQUES['burnei']),'burnei'),(slide3,'aleatorio'),(slide_data(DESTAQUES['produto']),'produto'),(slide_data(DESTAQUES['missaocoop']),'missaocoop')]
+carousel = ('<section class="home-slider" aria-roledescription="carrossel" aria-label="Destaques"><div class="wrap">'
+            '<div class="hs-viewport"><div class="hs-track" id="hs-track" aria-live="off">'
+            + ''.join(slide_html(d, i, len(slides), slot) for i, (d, slot) in enumerate(slides, 1)) +
+            '</div></div><div class="hs-controls" hidden>'
+            '<button type="button" class="hs-btn hs-prev" aria-label="Destaque anterior">‹</button>'
+            '<div class="hs-dots" role="group" aria-label="Escolher destaque">'
+            + ''.join('<button type="button" class="hs-dot" aria-label="Destaque '+str(i)+': '+E(d['titulo'])+'"'+(' aria-current="true"' if i == 1 else '')+'></button>' for i, (d, _s) in enumerate(slides, 1)) +
+            '</div><button type="button" class="hs-btn hs-next" aria-label="Próximo destaque">›</button>'
+            '<button type="button" class="hs-btn hs-pause" aria-label="Pausar a troca automática" aria-pressed="false">❚❚</button></div></div>'
+            '<script type="application/json" id="hs-pool">'+json.dumps(pool, ensure_ascii=False).replace('</','<\\/')+'</script></section>')
+
 # ---------------------------------------------------------------- home
-body = ('<section class="home-hero"><div class="wrap hero-grid"><div><h1>Sérgio Missão <span>Palestrante, mentor e consultor</span></h1>'
+body = carousel + ('<section class="home-hero"><div class="wrap hero-grid"><div><h1>Sérgio Missão <span>Palestrante, mentor e consultor</span></h1>'
         '<p class="lead">De uma convenção de vendas a uma reunião de conselho, o trabalho começa pela conversa que precisa acontecer. Conheça as palestras, a mentoria executiva e os projetos de consultoria.</p>'
         '<div class="actions">'+link('/palestras/','Escolher uma palestra','button')+link('/contato/','Conversar sobre minha demanda','button secondary')+'</div>'
         '<p class="quick">'+link('/mentoria/','Mentoria →')+link('/consultoria/','Consultoria →')+link('/cooperativismo/','Cooperativismo →')+'</p></div>'

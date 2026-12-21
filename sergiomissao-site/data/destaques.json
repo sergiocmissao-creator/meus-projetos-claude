@@ -1,0 +1,126 @@
+{
+  "_leia": "Carrossel da página inicial. Slide 1 sai sozinho do editorial.json (edição mais recente do Lado B). Slide 2 = burnei, slide 4 = produto, slide 5 = missaocoop: um destaque por site, trocado a cada nova publicação. Slide 3 sorteia um item de 'aleatorio', alternando o site a cada visita e a cada volta do carrossel; o gerador acrescenta sozinho o post mais recente e a rodada mais recente de Quem você contrataria?. Campos: rotulo, titulo, texto, cta, link, imagem (caminho do site ou URL completa), imagemAlt, ajuste ('cover' ou 'contain'). Sem imagem, o slide usa o layout só de texto.",
+  "burnei": {
+    "site": "burnei",
+    "rotulo": "Livro · Pré-venda aberta",
+    "titulo": "BURNEI! E agora?",
+    "texto": "Quando o trabalho adoece, por onde recomeçar? O relato de quem passou quase trinta anos sendo elogiado pela dedicação e não percebeu quando ela começou a cobrar a conta. Garanta o seu com preço especial antes do lançamento.",
+    "cta": "Garantir na pré-venda",
+    "link": "https://burnei.com.br/o-livro/",
+    "imagem": "ilus/burnei-capa.jpg",
+    "imagemAlt": "Capa do livro BURNEI! E agora?",
+    "ajuste": "contain"
+  },
+  "produto": {
+    "site": "sergiomissao",
+    "rotulo": "Mentoria e preparação · Agenda aberta",
+    "titulo": "Tem uma conversa decisiva pela frente?",
+    "texto": "Entrevista, avaliação de desempenho, negociação ou uma decisão difícil como líder. Sessão individual de 50 minutos por R$ 445,00, a partir da sua situação real. Para começar, conversa inicial de 15 minutos sem custo.",
+    "cta": "Escolher meu horário",
+    "link": "/agendar/",
+    "imagem": "foto-retrato.jpg",
+    "imagemAlt": "Sérgio Missão, de blazer bege e camisa branca",
+    "ajuste": "cover"
+  },
+  "missaocoop": {
+    "site": "missaocoop",
+    "rotulo": "MissãoCoop · Primeira turma em formação",
+    "titulo": "Representar: formação de coordenadores de núcleo e delegados",
+    "texto": "Escuta, comunicação, governança e mobilização para quem representa os associados. As vagas da primeira turma estão sendo formadas agora.",
+    "cta": "Quero participar da primeira turma",
+    "link": "https://missaocoop.com.br/solucoes/representar/",
+    "imagem": "https://missaocoop.com.br/assets/img/prod-representar-1024.webp",
+    "imagemAlt": "Imagem conceitual da formação Representar",
+    "ajuste": "cover"
+  },
+  "aleatorio": [
+    {
+      "site": "sergiomissao",
+      "rotulo": "Palestra",
+      "titulo": "Burnout Sem Lados",
+      "texto": "Empresa e empregado na mesma conversa sobre pressão, limites e responsabilidade. Para convenções, SIPAT e encontros de liderança.",
+      "cta": "Ver a palestra",
+      "link": "/palestras/burnout-sem-lados/",
+      "imagem": "img/palestras/burnout-sem-lados.jpg",
+      "imagemAlt": "Imagem da palestra Burnout Sem Lados",
+      "ajuste": "cover"
+    },
+    {
+      "site": "sergiomissao",
+      "rotulo": "Método",
+      "titulo": "Decisor por um Dia",
+      "texto": "Entrevista, avaliação de desempenho ou negociação: prepare-se pensando como quem decide, com critérios, perguntas e respostas definidos antes da conversa.",
+      "cta": "Conhecer o método",
+      "link": "/decisor-por-um-dia/",
+      "imagem": "",
+      "imagemAlt": "",
+      "ajuste": "cover"
+    },
+    {
+      "site": "burnei",
+      "rotulo": "Livro · Primeiro capítulo",
+      "titulo": "Leia o primeiro capítulo de BURNEI! E agora?",
+      "texto": "Antes do almoço, o corpo decidiu o que a cabeça vinha adiando havia anos. Era uma segunda-feira comum.",
+      "cta": "Ler o primeiro capítulo",
+      "link": "https://burnei.com.br/trecho/",
+      "imagem": "ilus/burnei-capa.jpg",
+      "imagemAlt": "Capa do livro BURNEI! E agora?",
+      "ajuste": "contain"
+    },
+    {
+      "site": "burnei",
+      "rotulo": "Burnei · NR-1 na prática",
+      "titulo": "Riscos psicossociais agora fazem parte da NR-1",
+      "texto": "Desde 26 de maio de 2026, os fatores de risco psicossociais entram no gerenciamento de riscos ocupacionais. O que isso muda para trabalhadores, empresas e lideranças.",
+      "cta": "Entender a NR-1",
+      "link": "https://burnei.com.br/nr-1/",
+      "imagem": "",
+      "imagemAlt": "",
+      "ajuste": "cover"
+    },
+    {
+      "site": "burnei",
+      "rotulo": "Burnei · Guia",
+      "titulo": "Entenda o burnout",
+      "texto": "O que é, os sinais, as diferenças e quando procurar ajuda, com fontes oficiais.",
+      "cta": "Acessar o guia",
+      "link": "https://burnei.com.br/entenda-o-burnout/",
+      "imagem": "",
+      "imagemAlt": "",
+      "ajuste": "cover"
+    },
+    {
+      "site": "missaocoop",
+      "rotulo": "MissãoCoop · Em breve",
+      "titulo": "Coop Experience: aprender cooperativismo vivendo",
+      "texto": "Missões técnicas, intercâmbios e vivências comunitárias com roteiro pedagógico e aplicação depois da experiência.",
+      "cta": "Quero ser avisado",
+      "link": "https://missaocoop.com.br/solucoes/coop-experience/",
+      "imagem": "https://missaocoop.com.br/assets/img/prod-coop-experience-1024.webp",
+      "imagemAlt": "Imagem conceitual da Coop Experience",
+      "ajuste": "cover"
+    },
+    {
+      "site": "missaocoop",
+      "rotulo": "MissãoCoop · Consultoria",
+      "titulo": "Criar Raízes: chegar a novos territórios com vínculo verdadeiro",
+      "texto": "Diagnóstico local, formação de lideranças e ações com a comunidade em um projeto-piloto de 90 dias.",
+      "cta": "Planejar um piloto",
+      "link": "https://missaocoop.com.br/solucoes/criar-raizes/",
+      "imagem": "https://missaocoop.com.br/assets/img/prod-criar-raizes-1024.webp",
+      "imagemAlt": "Imagem conceitual do projeto Criar Raízes",
+      "ajuste": "cover"
+    },
+    {
+      "site": "missaocoop",
+      "rotulo": "MissãoCoop · Inteligência",
+      "titulo": "Cooperativismo brasileiro chega a 29 milhões de cooperados",
+      "texto": "O AnuárioCoop 2026 do Sistema OCB registra 4.400 cooperativas e 613 mil empregos diretos, com data-base em 31/12/2025.",
+      "cta": "Ver os números",
+      "link": "https://missaocoop.com.br/inteligencia/",
+      "imagem": "",
+      "imagemAlt": "",
+      "ajuste": "cover"
+    }
+  ]
+}

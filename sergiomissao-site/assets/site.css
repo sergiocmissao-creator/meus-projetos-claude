@@ -291,3 +291,44 @@ figure.ilus figcaption{position:absolute;right:10px;bottom:10px;padding:3px 10px
 @media(max-width:700px){.pix-grid{grid-template-columns:1fr}.pix-qr{margin:0 auto}}
 #pix{display:none;scroll-margin-top:90px}#pix:target{display:block}
 .espera-link{margin-top:1.4rem}#lista-de-espera{scroll-margin-top:90px}
+
+/* Carrossel de destaques da página inicial (dez/2026).
+   Um slide por site: sergiomissao (navy), burnei (preto e laranja), produto (creme), missaocoop (azul e amarelo). */
+.home-slider{padding:22px 0 8px}
+.hs-viewport{overflow:hidden;border-radius:calc(var(--radius) + 4px);box-shadow:0 14px 40px -24px rgba(19,33,58,.55)}
+.hs-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.hs-track::-webkit-scrollbar{display:none}
+.js .hs-track{overflow:visible;transition:transform .6s cubic-bezier(.22,.7,.2,1)}
+.hs-slide{flex:0 0 100%;scroll-snap-align:start;--hs-bg:#13213A;--hs-ink:#fff;--hs-soft:#C9D3E6;--hs-cta:#A9512A;--hs-cta-ink:#fff;--hs-tag:#F2B632}
+.hs-burnei{--hs-bg:#1B1A18;--hs-ink:#F5EEE4;--hs-soft:#D8CDBE;--hs-cta:#B8430F;--hs-cta-ink:#fff;--hs-tag:#FF8A57}
+.hs-missaocoop{--hs-bg:#102B53;--hs-ink:#fff;--hs-soft:#C7D6EE;--hs-cta:#F2B632;--hs-cta-ink:#13213A;--hs-tag:#F2B632}
+.hs-slide[data-slot="produto"]{--hs-bg:#FBF6EC;--hs-ink:#13213A;--hs-soft:#4F5B73;--hs-cta:#A9512A;--hs-cta-ink:#fff;--hs-tag:#8A5A0B}
+.hs-link{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);min-height:400px;height:100%;background:var(--hs-bg);color:var(--hs-ink);text-decoration:none}
+.hs-text{display:flex;flex-direction:column;justify-content:center;gap:.55rem;padding:clamp(28px,4.4vw,56px)}
+.hs-site{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--hs-soft);opacity:.85}
+.hs-rotulo{font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--hs-tag)}
+.hs-titulo{font-family:'Missao','Avenir Next',sans-serif;font-weight:700;font-size:clamp(1.6rem,3.1vw,2.55rem);line-height:1.1;letter-spacing:-.02em;text-wrap:balance;max-width:24ch}
+.hs-desc{color:var(--hs-soft);font-size:1.02rem;max-width:52ch;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.hs-cta{align-self:flex-start;margin-top:.7rem;display:inline-flex;align-items:center;gap:.4rem;min-height:48px;padding:.7rem 1.35rem;border-radius:32px;background:var(--hs-cta);color:var(--hs-cta-ink);font-weight:700}
+.hs-link:hover .hs-cta,.hs-link:focus-visible .hs-cta{filter:brightness(1.1);text-decoration:underline}
+.hs-link:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+.hs-media{position:relative;display:block;overflow:hidden;min-height:100%}
+.hs-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 6s ease}
+.hs-contain{background:radial-gradient(circle at 50% 45%,rgba(255,255,255,.14),transparent 70%)}
+.hs-contain img{object-fit:contain;padding:22px;filter:drop-shadow(0 14px 22px rgba(0,0,0,.45))}
+.hs-slide.is-active .hs-cover img{transform:scale(1.04)}
+.hs-mark{display:flex;align-items:center;justify-content:center;padding:28px;font-family:'Missao','Avenir Next',sans-serif;font-weight:700;font-size:clamp(1.3rem,2.6vw,2rem);color:var(--hs-tag);border-left:1px solid rgba(255,255,255,.14);background:repeating-linear-gradient(135deg,transparent 0 22px,rgba(255,255,255,.04) 22px 44px)}
+.hs-controls{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:14px}
+.js .hs-controls[hidden]{display:flex}
+.hs-btn{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--surface);color:var(--brand);font-size:1.4rem;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.hs-btn:hover{border-color:var(--brand)}
+.hs-pause{font-size:.8rem;letter-spacing:-.1em}
+.hs-pause[aria-pressed="true"]{background:var(--brand);color:#fff;border-color:var(--brand)}
+.hs-dots{display:flex;gap:4px}
+.hs-dot{width:28px;height:44px;border:0;background:none;cursor:pointer;position:relative;padding:0}
+.hs-dot::after{content:"";position:absolute;left:4px;right:4px;top:50%;height:4px;margin-top:-2px;border-radius:4px;background:var(--line);transition:background .3s}
+.hs-dot[aria-current="true"]::after{background:var(--accent)}
+.home-slider+.home-hero{padding-top:34px}
+@media(max-width:900px){.hs-link{grid-template-columns:1fr;grid-template-rows:auto 1fr;min-height:0}.hs-media{order:-1;aspect-ratio:16/9;min-height:0}.hs-contain{aspect-ratio:16/10}.hs-mark{aspect-ratio:auto;min-height:72px;border-left:0;border-bottom:1px solid rgba(255,255,255,.14)}.hs-text{padding:22px 22px 26px}.hs-desc{-webkit-line-clamp:3}}
+@media(max-width:600px){.home-slider{padding-top:12px}.home-slider .wrap{width:calc(100% - 32px)}.hs-titulo{font-size:1.45rem}.hs-cta{align-self:stretch;justify-content:center}}
+@media(prefers-reduced-motion:reduce){.js .hs-track,.hs-media img{transition:none}.hs-slide.is-active .hs-cover img{transform:none}}
