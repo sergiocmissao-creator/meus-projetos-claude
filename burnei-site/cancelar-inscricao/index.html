@@ -39,7 +39,7 @@
 <div class="wrap page-head narrow"><h1>Cancelar <span>inscrição</span></h1>
 <p class="lead">Informe o e-mail cadastrado. Ele será retirado da lista de avisos e da newsletter. Os e-mails enviados também trazem um link de descadastro.</p></div>
 <section class="first"><div class="wrap narrow">
-<form action='/obrigado/' aria-label='Cancelar inscrição' class='box' method='POST' name='cancelar-inscricao'><input type="hidden" name="form-name" value="cancelar-inscricao"><p class="hp"><label>Não preencha este campo <input name="empresa" tabindex="-1" autocomplete="off"></label></p>
+<form action='/obrigado/' aria-label='Cancelar inscrição' class='box' method='POST' name='cancelar-inscricao' data-netlify="true" netlify-honeypot="empresa"><input type="hidden" name="form-name" value="cancelar-inscricao"><p class="hp"><label>Não preencha este campo <input name="empresa" tabindex="-1" autocomplete="off"></label></p>
 <div class="field"><label for="c-email">E-mail</label><input id="c-email" type="email" name="email" autocomplete="email" required></div>
 <div class="field"><label for="c-lista">De qual lista?</label><select id="c-lista" name="lista"><option>Todas</option><option>Aviso de lançamento</option><option>Newsletter</option></select></div>
 <button class="btn" type="submit">Cancelar inscrição</button></form></div></section>
