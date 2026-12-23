@@ -77,7 +77,7 @@ document.addEventListener('toggle',function(e){var d=e.target;if(d&&d.classList&
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-copy]');if(!b)return;var t=document.getElementById(b.getAttribute('data-copy'));if(!t)return;var done=function(){var o=b.textContent;b.textContent='Código copiado';setTimeout(function(){b.textContent=o;},2500);};if(navigator.clipboard){navigator.clipboard.writeText(t.value).then(done,function(){t.select();document.execCommand('copy');done();});}else{t.select();document.execCommand('copy');done();}});
 
 // Carrossel de destaques da página inicial (dez/2026): 5 slides em volta contínua,
-// troca a cada 7 s (parada no mouse, no foco, com a aba oculta ou pelo botão; sem troca automática com movimento reduzido).
+// troca a cada 5 s, sempre para a frente: do último slide segue para o primeiro sem voltar pelos outros (parada no mouse, no foco, com a aba oculta ou pelo botão; sem troca automática com movimento reduzido).
 // O slide 3 sorteia um item de um dos três sites, alternando o site a cada visita e a cada volta completa.
 (() => {
   'use strict';
@@ -126,11 +126,39 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
   guardImages(track);
 
   let i = 0, timer = null, userPaused = false, hover = false;
+  const N = slides.length;
+  // cópia do primeiro slide no fim da trilha: permite a volta contínua (último → primeiro) sem rebobinar
+  const clone = slides[0].cloneNode(true);
+  clone.removeAttribute('id'); clone.setAttribute('aria-hidden', 'true'); clone.setAttribute('inert', '');
+  clone.querySelectorAll('a').forEach(a => a.setAttribute('tabindex', '-1'));
+  track.appendChild(clone);
+  function setX(k, anim) {
+    if (!anim) track.style.transition = 'none';
+    track.style.transform = `translateX(${-100 * k}%)`;
+    if (!anim) { void track.offsetWidth; track.style.transition = ''; }
+  }
   function go(n, manual) {
-    const next = (n + slides.length) % slides.length;
-    if (i === slides.length - 1 && next === 0) { siteIdx = (siteIdx + 1) % 3; fillRandom(); }
+    const next = (n + N) % N;
+    const fwdWrap = !reduce && i === N - 1 && n === N;
+    const backWrap = !reduce && i === 0 && n === -1;
+    if (i === N - 1 && next === 0) { siteIdx = (siteIdx + 1) % 3; fillRandom(); }
     i = next;
-    track.style.transform = `translateX(${-100 * i}%)`;
+    if (fwdWrap) {
+      clone.classList.add('is-active');
+      setX(N, true);
+      let ok = false;
+      const done = e => {
+        if (ok || (e && (e.target !== track || e.propertyName !== 'transform'))) return;
+        ok = true; track.removeEventListener('transitionend', done);
+        clone.classList.remove('is-active'); setX(0, false);
+      };
+      track.addEventListener('transitionend', done);
+      setTimeout(done, 900);
+    } else if (backWrap) {
+      setX(N, false); setX(N - 1, true);
+    } else {
+      setX(i, true);
+    }
     slides.forEach((s, k) => {
       const on = k === i;
       s.classList.toggle('is-active', on);
@@ -141,7 +169,7 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
     track.setAttribute('aria-live', manual ? 'polite' : 'off');
   }
   function stop() { clearInterval(timer); timer = null; }
-  function start() { stop(); if (!reduce && !userPaused && !hover && !document.hidden) timer = setInterval(() => go(i + 1), 7000); }
+  function start() { stop(); if (!reduce && !userPaused && !hover && !document.hidden) timer = setInterval(() => go(i + 1), 5000); }
 
   root.querySelector('.hs-prev')?.addEventListener('click', () => { go(i - 1, true); start(); });
   root.querySelector('.hs-next')?.addEventListener('click', () => { go(i + 1, true); start(); });
