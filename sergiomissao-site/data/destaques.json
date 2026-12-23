@@ -58,6 +58,17 @@
     },
     {
       "site": "burnei",
+      "rotulo": "Burnei · Atualização NR-1",
+      "titulo": "STF prorroga até março de 2027 a suspensão das sanções da NR-1",
+      "texto": "A suspensão de multas e outras penalidades ligadas aos riscos psicossociais foi estendida por mais 90 dias. A norma segue em vigor, e a obrigação de gerenciar esses riscos continua.",
+      "cta": "Ver as atualizações",
+      "link": "https://burnei.com.br/nr-1/#atualizacoes",
+      "imagem": "",
+      "imagemAlt": "",
+      "ajuste": "cover"
+    },
+    {
+      "site": "burnei",
       "rotulo": "Livro · Primeiro capítulo",
       "titulo": "Leia o primeiro capítulo de BURNEI! E agora?",
       "texto": "Antes do almoço, o corpo decidiu o que a cabeça vinha adiando havia anos. Era uma segunda-feira comum.",
