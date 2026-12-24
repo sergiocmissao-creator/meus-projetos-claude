@@ -11,7 +11,7 @@ A página /gratidao/ é criptografada no navegador (AES-GCM); para editar, descr
 ## Onde comprar (24/12/2026)
 - Bloco `.onde-comprar` (`.lojas-blocos`) na home (caixa "já pode ser seu") e na seção `#onde-comprar` de /o-livro/ (capa grande do livro à esquerda, lojas ao lado; no celular, abaixo). Selos de 44 px, todos iguais, só com o logo (Brasil) ou sigla e país (Europa), três por linha. Dois grupos:
   - **No Brasil** (reais): selos do mesmo tamanho, com logo e link direto do anúncio, nesta ordem: Mercado Livre (MLBU6393023866), Estante Virtual (/livro/burnei-U4I-1891-000) e Clube de Autores sempre por último (`?cart=true`).
-  - **Em Portugal e na Europa** (euros): Clube de Autores Portugal (clubedeautores.pt/livro/burnei), Club de Autores Espanha (clubdeautores.com/libro/burnei) e Literary Highways Alemanha (literaryhighways.com/de/buch/burnei).
+  - **Em Portugal** (euros): Clube de Autores Portugal (clubedeautores.pt/livro/burnei). Espanha e Alemanha ficam fora, por decisão do Sergio (24/12/2026).
 - Abaixo, linha discreta para empresas: o livro é a base da palestra Burnout Sem Lados e de treinamentos para lideranças (link /palestras/).
 - Só versão impressa por enquanto: não citar e-book até o Sergio pedir.
 - ISBN da edição à venda: 978-65-266-9663-7 (o antigo 978-65-02-51956-1 não tem anúncios).
