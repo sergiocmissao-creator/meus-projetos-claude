@@ -51,7 +51,7 @@ Integrar o agendamento ao Calendário do Google Workspace e definir como receber
 Regra: cada site (sergiomissao.com.br, burnei.com.br, missaocoop.com.br) tem sempre 1 destaque vigente, trocado a cada nova publicação. A home de sergiomissao.com.br abre com um carrossel de 7 slides, em volta contínua (do 7 segue para o 1), equilibrado entre os sites (3 de sergiomissao.com.br, 2 do Burnei, 2 da MissãoCoop) e sem dois slides do mesmo site lado a lado. O slide inteiro é clicável e leva à página específica (decisão de 24/12/2026):
 
 1. Edição mais recente de O Lado B da Liderança: automática, sai do `editorial.json` (o Site Upd mantém atualizada).
-2. Destaque do Burnei (`destaques.json` → `burnei`).
+2. Destaque do Burnei (`destaques.json` → `burnei`). Desde 24/12/2026: campanha do livro à venda, com a foto do autor segurando o livro, "Burnout tem dois lados. Este livro conta os dois.", link para burnei.com.br e rodapé "burnei.com.br" (campo opcional `rodape`). Fica até o Sergio pedir troca.
 3. Núcleo Forte, formação de coordenadores de núcleo e delegados (`destaques.json` → `coordenadores`).
 4. Sorteio da MissãoCoop: um item do site `missaocoop` em `destaques.json` → `aleatorio`, trocado a cada volta.
 5. Oferta de produto de sergiomissao.com.br (`destaques.json` → `produto`; hoje a sessão de 50 min por R$ 445,00, com link para /agendar/).

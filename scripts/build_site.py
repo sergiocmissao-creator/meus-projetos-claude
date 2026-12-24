@@ -893,7 +893,7 @@ def slide_img(d):
 def slide_data(d):
     return {'site': d['site'], 'rotulo': d['rotulo'], 'titulo': d['titulo'], 'texto': d['texto'], 'cta': d['cta'],
             'link': slide_url(d['link']), 'ext': d['link'].startswith('http') and 'sergiomissao.com.br' not in d['link'],
-            'imagem': slide_img(d), 'imagemAlt': d.get('imagemAlt', ''), 'ajuste': d.get('ajuste', 'cover')}
+            'imagem': slide_img(d), 'imagemAlt': d.get('imagemAlt', ''), 'ajuste': d.get('ajuste', 'cover'), 'rodape': d.get('rodape', '')}
 
 def slide_html(d, n, total, slot):
     ext = ' target="_blank" rel="noopener"' if d['ext'] else ''
@@ -903,7 +903,8 @@ def slide_html(d, n, total, slot):
             '<img class="hs-logo" src="/img/logos/'+('sergiomissao-claro' if slot == 'produto' else E(d['site']))+'.png" alt="" width="52" height="52" decoding="async">'
             '<span class="hs-text"><span class="hs-site">'+E(SITE_NOME[d['site']])+'</span><span class="hs-rotulo">'+E(d['rotulo'])+'</span>'
             '<span class="hs-titulo">'+E(d['titulo'])+'</span><span class="hs-desc">'+E(d['texto'])+'</span>'
-            '<span class="hs-cta">'+E(d['cta'])+(' <span class="sr-only">(abre em nova aba)</span>' if d['ext'] else '')+' <span aria-hidden="true">→</span></span></span>'+img+'</a></div>')
+            '<span class="hs-cta">'+E(d['cta'])+(' <span class="sr-only">(abre em nova aba)</span>' if d['ext'] else '')+' <span aria-hidden="true">→</span></span>'
+            +('<span class="hs-rodape">'+E(d['rodape'])+'</span>' if d.get('rodape') else '')+'</span>'+img+'</a></div>')
 
 ladob = sorted([a for a in articles if a.get('tipo') == 'O Lado B da Liderança'], key=lambda a: a['data'], reverse=True)[0]
 slide1 = {'site':'sergiomissao','rotulo':'O Lado B da Liderança · Nova edição · '+datebr(ladob['data']),'titulo':ladob['titulo'],'texto':ladob['resumo'],

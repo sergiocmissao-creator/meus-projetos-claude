@@ -13,3 +13,6 @@ A página /gratidao/ é criptografada no navegador (AES-GCM); para editar, descr
 - Lojas confirmadas: Clube de Autores (impresso, carrinho `?cart=true`; e-book na página do livro) e Mercado Livre (anúncio MLBU6393023866, ISBN 978-65-266-9663-7).
 - Quando o livro aparecer em outra loja (Amazon, Estante Virtual, Google Play, Kobo, Apple Books...), acrescentar um cartão igual nos dois blocos, com o logo da loja e o link direto do anúncio, e registrar aqui.
 - Grades: o número de colunas sempre divide a quantidade de cartões (script "Grades equilibradas" em `assets/site.js`); nunca deixar um cartão sozinho na última linha.
+
+## Faixa "Burnout tem dois lados" (24/12/2026)
+- Logo abaixo do topo da home (`section.dois-lados`): livro já à venda, relato dos dois lados (empresa e quem trabalha), neutro, sem acusar nem absolver ninguém; foto `assets/img/autor-com-o-livro.jpg`; botões para /o-livro/ e /palestras/ (palestra Burnout Sem Lados). A mesma campanha está no carrossel de sergiomissao.com.br (slide 2) e foi aprovada para o carrossel do missaocoop.com.br.

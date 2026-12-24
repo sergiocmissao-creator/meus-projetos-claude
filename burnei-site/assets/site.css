@@ -253,3 +253,15 @@ details.faq .src{font-size:13.5px;color:var(--muted);margin-top:10px}
 .prevenda-box .lojas{flex-basis:100%}
 @media(max-width:700px){.lojas{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:no-preference){.loja:hover{transform:translateY(-2px)}}
+
+/* Faixa "Burnout tem dois lados" (campanha do livro à venda, 24/12/2026) */
+.dois-lados{background:var(--ink);color:#F5EEE4}
+.dois-lados h2{color:#fff}
+.dois-lados h2 span{color:var(--care)}
+.dois-lados .kicker{color:var(--care)}
+.dois-lados .lead{color:#D9D3C7}
+.dois-lados .btn.ghost{color:#fff;border-color:#fff}
+.dl-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:40px;align-items:center}
+.dl-foto{margin:0}
+.dl-foto img{width:100%;height:auto;border-radius:16px;display:block}
+@media(max-width:860px){.dl-grid{grid-template-columns:minmax(0,1fr)}.dl-foto{order:-1}}
