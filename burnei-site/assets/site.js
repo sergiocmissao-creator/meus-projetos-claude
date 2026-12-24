@@ -27,7 +27,7 @@
 // o número de colunas sempre divide a quantidade de cartões visíveis (4 em linha, 2 + 2, 3 + 3...), sem cartão sozinho na última linha.
 // Sem divisão exata (5, 7...), usa a divisão com a última linha mais cheia, nunca com 1 cartão sozinho.
 (function () {
-  var SEL = '.grid.c2, .grid.c3, .grid.c4, .bn-grid';
+  var SEL = '.grid.c2, .grid.c3, .grid.c4, .bn-grid, .lojas';
   var grids = Array.prototype.slice.call(document.querySelectorAll(SEL));
   if (!grids.length) return;
   function cols(n, max, w) {

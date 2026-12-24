@@ -240,24 +240,25 @@ details.faq .src{font-size:13.5px;color:var(--muted);margin-top:10px}
 .g-card .reg{font-size:13px;color:#A8A196;margin-top:10px}
 .g-nota{font-size:13.5px;color:#A8A196;margin-top:22px}
 
-/* Onde comprar: selos das lojas, todos do mesmo tamanho, com link direto (24/12/2026). Clube de Autores sempre por último. */
-.lojas{display:flex;flex-wrap:wrap;gap:12px;width:100%}
-.loja{display:inline-flex;align-items:center;gap:12px;height:56px;padding:0 16px 0 12px;background:#fff;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
-.loja:hover{border-color:var(--orange)}
-.loja img{height:36px;width:112px;object-fit:contain}
-.loja-ml{background:#FFE600;border-color:#F2D800}
-.loja-cta{font-weight:700;font-size:15px;color:var(--orange-ink);white-space:nowrap}
-.loja-ml .loja-cta{color:#2D3277}
-.prevenda-box .onde-comprar{flex-basis:100%}
-.onde-comprar{display:grid;gap:18px}
-.lojas-tit{margin:0 0 8px;font-weight:700;font-size:15px;color:var(--ink)}
+/* Onde comprar: capa grande + selos pequenos das lojas (44 px, todos iguais), Brasil em reais e Europa em euros; Clube de Autores sempre por último no Brasil (24/12/2026) */
+.oc-grid{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:48px;align-items:center}
+.oc-capa{margin:0}
+.oc-capa img{width:100%;height:auto;display:block;border-radius:8px}
+.lojas-blocos{display:grid;gap:22px}
+.prevenda-box .lojas-blocos{flex-basis:100%}
+.lojas-tit{margin:0 0 10px;font-weight:700;font-size:15px;color:var(--ink)}
 .lojas-tit span{font-weight:400;color:var(--muted);margin-left:6px}
-.loja-eu{gap:10px}
-.loja-pais{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:var(--ink);color:#fff;font-weight:700;font-size:13px;letter-spacing:.5px}
-.loja-nome{display:flex;flex-direction:column;line-height:1.15;min-width:112px}
-.loja-nome small{font-size:12.5px;color:var(--muted)}
-.lojas-empresas{margin:0;font-size:15px;color:var(--muted)}
+.lojas{display:grid;grid-template-columns:repeat(3,minmax(0,148px));gap:10px}
+.loja{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 10px;background:#fff;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
+.loja:hover{border-color:var(--orange)}
+.loja img{height:26px;width:auto;max-width:104px;display:block;object-fit:contain}
+.loja-ml{background:#FFE600;border-color:#F2D800}
+.loja-eu{justify-content:flex-start}
+.loja-eu b{font-size:14px}
+.loja-sig{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;font-weight:700;font-size:11px;flex-shrink:0}
+.lojas-empresas{margin:2px 0 0;font-size:15px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
 .lojas-empresas a{color:var(--orange-ink);font-weight:600}
+@media(max-width:760px){.oc-grid{grid-template-columns:minmax(0,1fr);gap:28px}.oc-capa{max-width:240px;margin:0 auto}.lojas{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.loja-eu b{font-size:13px}.loja-sig{width:22px;height:22px;font-size:10px}}
 @media(prefers-reduced-motion:no-preference){.loja:hover{transform:translateY(-2px)}}
 
 /* Faixa "Burnout tem dois lados" (campanha do livro à venda, 24/12/2026) */
