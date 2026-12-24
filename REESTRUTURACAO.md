@@ -48,15 +48,16 @@ Integrar o agendamento ao Calendário do Google Workspace e definir como receber
 
 ## Carrossel de destaques da página inicial (21/12/2026)
 
-Regra: cada site (sergiomissao.com.br, burnei.com.br, missaocoop.com.br) tem sempre 1 destaque vigente, trocado a cada nova publicação. A home de sergiomissao.com.br abre com um carrossel de 7 slides, em volta contínua (do 7 segue para o 1), equilibrado entre os sites (3 de sergiomissao.com.br, 2 do Burnei, 2 da MissãoCoop) e sem dois slides do mesmo site lado a lado. O slide inteiro é clicável e leva à página específica (decisão de 24/12/2026):
+Regra (decisão de 24/12/2026): a home de sergiomissao.com.br abre com um carrossel de 6 slides em volta contínua (do 6 segue para o 1), 2 de cada site, sem dois do mesmo site lado a lado. Cada slide mostra só o logo do site no topo (sem o nome do site escrito) e leva à página do respectivo site:
 
-1. Edição mais recente de O Lado B da Liderança: automática, sai do `editorial.json` (o Site Upd mantém atualizada).
-2. Destaque do Burnei (`destaques.json` → `burnei`). Desde 24/12/2026: campanha do livro à venda, com a foto do autor segurando o livro, "Burnout tem dois lados. Este livro conta os dois.", link para burnei.com.br e rodapé "burnei.com.br" (campo opcional `rodape`). Fica até o Sergio pedir troca.
-3. Núcleo Forte, formação de coordenadores de núcleo e delegados (`destaques.json` → `coordenadores`).
-4. Sorteio da MissãoCoop: um item do site `missaocoop` em `destaques.json` → `aleatorio`, trocado a cada volta.
-5. Oferta de produto de sergiomissao.com.br (`destaques.json` → `produto`; hoje a sessão individual de 50 min, com link para /agendar/). Nenhum slide mostra valores de consultoria, mentoria, sessões ou palestras (decisão de 24/12/2026).
-6. Destaque da MissãoCoop (`destaques.json` → `missaocoop`; produto ou notícia).
-7. Sorteio do Burnei: um item do site `burnei` em `aleatorio`, trocado a cada volta. Sem JavaScript, os sorteios alternam a cada publicação.
+1. Livro BURNEI! E agora? à venda (`destaques.json` → `burnei`): campanha fixa "Burnout tem dois lados", foto do autor com o livro, rodapé burnei.com.br.
+2. Edição mais recente de O Lado B da Liderança: automática, sai do `editorial.json`.
+3. Legado Coop 2027 (`legado`, logo MissãoCoop) até 14/05/2027 (campo `ate`); depois disso o slide vira um sorteio da MissãoCoop. Link para legadocoop.com.br até a página missaocoop.com.br/legado-coop/ ir ao ar.
+4. Mentoria (`produto`): sessão individual de 50 min, link /agendar/, foto `images/cooperativismo/coop-cuida.jpg` (sem foto do Sergio). Fundo branco com contorno azul e título azul.
+5. Sorteio do Burnei: um item do site `burnei` em `aleatorio`, trocado a cada volta.
+6. Sorteio da MissãoCoop: um item do site `missaocoop` em `aleatorio` (inclui o destaque principal `missaocoop`), trocado a cada volta.
+
+Nenhum slide mostra valores. Slides de fundo claro sempre com contorno azul e texto em azul.
 
 - Fonte: `sergiomissao-site/data/destaques.json`. Para trocar um destaque, editar o item e rodar `python3 scripts/build_site.py`.
 - Links externos levam UTM (`utm_source=sergiomissao.com.br&utm_medium=carrossel-home&utm_campaign=destaques`) para medir os cliques no Burnei e na MissãoCoop.

@@ -78,7 +78,7 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
 
 // Carrossel de destaques da página inicial (dez/2026): 5 slides em volta contínua,
 // troca a cada 5 s, sempre para a frente: do último slide segue para o primeiro sem voltar pelos outros (parada no mouse, no foco, com a aba oculta ou pelo botão; sem troca automática com movimento reduzido).
-// 7 slides equilibrados entre os sites; os slides 4 (MissãoCoop) e 7 (burnei) sorteiam um item do próprio site a cada volta.
+// 6 slides, 2 de cada site; os slides 5 (burnei) e 6 (MissãoCoop) sorteiam um item do próprio site a cada volta.
 (() => {
   'use strict';
   const root = document.querySelector('.home-slider');
@@ -94,7 +94,7 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
   try { pool = JSON.parse(document.getElementById('hs-pool').textContent); } catch (e) { pool = []; }
   const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-  // Slides de sorteio (4 = MissãoCoop, 7 = burnei): cada um escolhe um item do próprio site, trocado a cada volta.
+  // Slides de sorteio (5 = burnei, 6 = MissãoCoop): cada um escolhe um item do próprio site, trocado a cada volta.
   const randomSlots = slides.filter(s => (s.dataset.slot || '').startsWith('aleatorio'));
   const lastPick = {};
   function fillRandom() {
@@ -111,7 +111,7 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
         : `<span class="hs-media hs-mark" aria-hidden="true">${esc(NOME[d.site])}</span>`;
       const active = slot.classList.contains('is-active');
       slot.className = `hs-slide hs-${d.site}${d.imagem ? '' : ' hs-noimg'}${active ? ' is-active' : ''}`;
-      slot.innerHTML = `<a class="hs-link" href="${esc(d.link)}"${ext}${active ? '' : ' tabindex="-1"'}><img class="hs-logo" src="/img/logos/${esc(d.site)}.png" alt="" width="52" height="52" decoding="async"><span class="hs-text"><span class="hs-site">${esc(NOME[d.site])}</span><span class="hs-rotulo">${esc(d.rotulo)}</span><span class="hs-titulo">${esc(d.titulo)}</span><span class="hs-desc">${esc(d.texto)}</span><span class="hs-cta">${esc(d.cta)}${d.ext ? ' <span class="sr-only">(abre em nova aba)</span>' : ''} <span aria-hidden="true">→</span></span></span>${media}</a>`;
+      slot.innerHTML = `<a class="hs-link" href="${esc(d.link)}"${ext}${active ? '' : ' tabindex="-1"'}><img class="hs-logo" src="/img/logos/${esc(d.site)}.png" alt="" width="52" height="52" decoding="async"><span class="hs-text"><span class="hs-rotulo">${esc(d.rotulo)}</span><span class="hs-titulo">${esc(d.titulo)}</span><span class="hs-desc">${esc(d.texto)}</span><span class="hs-cta">${esc(d.cta)}${d.ext ? ' <span class="sr-only">(abre em nova aba)</span>' : ''} <span aria-hidden="true">→</span></span></span>${media}</a>`;
       guardImages(slot);
       const n = slides.indexOf(slot);
       if (dots[n]) dots[n].setAttribute('aria-label', `Destaque ${n + 1}: ${d.titulo}`);
@@ -120,7 +120,7 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
   // Imagem que não carregar (ex.: site parceiro fora do ar) vira o selo com o nome do site.
   function guardImages(scope) {
     scope.querySelectorAll('.hs-media img').forEach(img => {
-      const swap = () => { if (!img.isConnected) return; const m = img.parentElement; const slide = m.closest('.hs-slide'); m.className = 'hs-media hs-mark'; m.setAttribute('aria-hidden', 'true'); m.textContent = slide.querySelector('.hs-site')?.textContent || ''; slide.classList.add('hs-noimg'); };
+      const swap = () => { if (!img.isConnected) return; const m = img.parentElement; const slide = m.closest('.hs-slide'); m.className = 'hs-media hs-mark'; m.setAttribute('aria-hidden', 'true'); m.textContent = NOME[(slide.className.match(/hs-(sergiomissao|burnei|missaocoop)/) || [])[1]] || ''; slide.classList.add('hs-noimg'); };
       if (img.complete && img.naturalWidth === 0 && img.getAttribute('src')) swap(); else img.addEventListener('error', swap, { once: true });
     });
   }

@@ -1,5 +1,5 @@
 {
-  "_leia": "Carrossel da página inicial, 7 slides em volta contínua (troca a cada 5 s), equilibrado entre os sites: 3 de sergiomissao.com.br, 2 do burnei e 2 da MissãoCoop. Ordem (sem dois slides do mesmo site lado a lado): 1 Lado B mais recente (automático, sai do editorial.json) · 2 'burnei' · 3 'coordenadores' (Núcleo Forte, formação de coordenadores de núcleo e delegados) · 4 sorteio da MissãoCoop · 5 'produto' · 6 'missaocoop' · 7 sorteio do burnei. Os sorteios (slides 4 e 7) escolhem um item de 'aleatorio' do site daquele slide, trocado a cada volta; itens de sergiomissao em 'aleatorio' ficam guardados mas não entram no carrossel. Slide 2 ('burnei'): campanha do livro à venda com a foto do autor segurando o livro (decisão do Sergio de 24/12/2026); só troque se ele pedir. Nunca mostrar valores (preços de consultoria, mentoria, sessões ou palestras) nos slides (decisão de 24/12/2026). Campos: rotulo, titulo, texto, cta, link, imagem (caminho do site ou URL completa), imagemAlt, ajuste ('cover' ou 'contain'), rodape (opcional: linha curta no pé do slide, ex.: 'burnei.com.br'). Sem imagem, o slide usa o layout só de texto.",
+  "_leia": "Carrossel da página inicial: 6 slides em volta contínua (troca a cada 5 s), 2 de cada site, cada um com o logo do site no topo (sem o nome do site escrito) e link para a página do respectivo site. Ordem (decisão do Sergio de 24/12/2026): 1 'burnei' (campanha fixa do livro à venda; só troque se o Sergio pedir) · 2 Lado B mais recente (automático, sai do editorial.json) · 3 'legado' (Legado Coop 2027, logo MissãoCoop; fica até 14/05/2027, campo 'ate'; quando a página missaocoop.com.br/legado-coop/ estiver no ar, troque o link para ela) · 4 'produto' (mentoria: sessão individual, link /agendar/, sem foto do Sergio) · 5 sorteio do burnei (itens 'burnei' de 'aleatorio', trocado a cada volta) · 6 sorteio da MissãoCoop (itens 'missaocoop' de 'aleatorio'). O item 'missaocoop' guarda o destaque principal do missaocoop.com.br e entra no sorteio do slide 6. Slides de fundo claro têm contorno azul e título em azul. Nunca mostrar valores (preços de consultoria, mentoria, sessões ou palestras) nos slides. Campos: rotulo, titulo, texto, cta, link, imagem (caminho do site ou URL completa), imagemAlt, ajuste ('cover' ou 'contain'), rodape (opcional), ate (opcional, AAAA-MM-DD: depois dessa data o slide sai). Sem imagem, o slide usa o layout só de texto.",
   "burnei": {
     "site": "burnei",
     "rotulo": "Livro já à venda · Palestra Burnout Sem Lados",
@@ -19,20 +19,21 @@
     "texto": "Entrevista, avaliação de desempenho, negociação ou uma decisão difícil como líder. Sessão individual de 50 minutos, a partir da sua situação real. Para começar, uma conversa inicial de 15 minutos.",
     "cta": "Escolher meu horário",
     "link": "/agendar/",
-    "imagem": "foto-retrato.jpg",
-    "imagemAlt": "Sérgio Missão, de blazer bege e camisa branca",
+    "imagem": "images/cooperativismo/coop-cuida.jpg",
+    "imagemAlt": "Duas pessoas conversam à mesa de um café, com o livro BURNEI! E agora? sobre a mesa",
     "ajuste": "cover"
   },
-  "coordenadores": {
-    "site": "sergiomissao",
-    "rotulo": "Cooperativismo · Programa",
-    "titulo": "Núcleo Forte: formação de coordenadores de núcleo e delegados",
-    "texto": "O coordenador de núcleo é a ponte entre o associado e a cooperativa. Formação e reciclagem de coordenadores de núcleo e delegados, em 3 a 4 encontros.",
-    "cta": "Conhecer o Núcleo Forte",
-    "link": "/cooperativismo/nucleo-forte/",
-    "imagem": "images/cooperativismo/coop-roda-conversa.jpg",
-    "imagemAlt": "Ilustração de roda de conversa entre associados de diferentes idades em um salão",
-    "ajuste": "cover"
+  "legado": {
+    "site": "missaocoop",
+    "rotulo": "Evento · Nova Petrópolis/RS",
+    "titulo": "Legado Coop 2027: três dias no Berço do Cooperativismo",
+    "texto": "Gestão, inovação e cooperativismo reunidos em Nova Petrópolis, com palestrantes de destaque nacional e um ambiente de intercooperação entre lideranças de todo o Brasil.",
+    "cta": "Conhecer o Legado Coop",
+    "link": "https://legadocoop.com.br/",
+    "imagem": "img/destaques/legado-coop.jpg",
+    "imagemAlt": "Logo do Legado Coop e a data: 12 a 14 de maio de 2027, Nova Petrópolis/RS",
+    "ajuste": "cover",
+    "ate": "2027-05-14"
   },
   "missaocoop": {
     "site": "missaocoop",
@@ -86,7 +87,7 @@
       "texto": "Antes do almoço, o corpo decidiu o que a cabeça vinha adiando havia anos. Era uma segunda-feira comum.",
       "cta": "Ler o primeiro capítulo",
       "link": "https://burnei.com.br/trecho/",
-      "imagem": "ilus/burnei-capa.jpg",
+      "imagem": "img/destaques/burnei-capa-atual.jpg",
       "imagemAlt": "Capa do livro BURNEI! E agora?",
       "ajuste": "contain"
     },
