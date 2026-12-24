@@ -20,3 +20,6 @@ A página /gratidao/ é criptografada no navegador (AES-GCM); para editar, descr
 
 ## Faixa "Burnout tem dois lados" (24/12/2026)
 - Logo abaixo do topo da home (`section.dois-lados`): livro já à venda, relato dos dois lados (empresa e quem trabalha), neutro, sem acusar nem absolver ninguém; foto `assets/img/autor-com-o-livro.jpg`; botões para /o-livro/ e /palestras/ (palestra Burnout Sem Lados). A mesma campanha está no carrossel de sergiomissao.com.br (slide 2) e foi aprovada para o carrossel do missaocoop.com.br.
+
+## Cache (24/12/2026)
+- A Netlify manda o navegador guardar /assets/* por 7 dias. Ao mudar `assets/site.css`, `assets/site.js` ou trocar uma imagem de /assets mantendo o nome, atualize o `?v=AAAAMMDD` das referências em todas as páginas (hoje `?v=20261224`).
