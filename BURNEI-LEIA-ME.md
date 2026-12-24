@@ -9,9 +9,13 @@ livro À VENDA (desde 24/12/2026; não usar mais "pré-venda"), botão principal
 A página /gratidao/ é criptografada no navegador (AES-GCM); para editar, descriptografar e recriptografar.
 
 ## Onde comprar (24/12/2026)
-- Bloco `.lojas` na home (caixa "já pode ser seu") e na seção `#onde-comprar` de /o-livro/: um cartão por loja, com o logo (`assets/lojas/`), o formato e o link direto para a compra.
-- Lojas confirmadas: Clube de Autores (impresso, carrinho `?cart=true`; e-book na página do livro) e Mercado Livre (anúncio MLBU6393023866, ISBN 978-65-266-9663-7).
-- Quando o livro aparecer em outra loja (Amazon, Estante Virtual, Google Play, Kobo, Apple Books...), acrescentar um cartão igual nos dois blocos, com o logo da loja e o link direto do anúncio, e registrar aqui.
+- Bloco `.onde-comprar` na home (caixa "já pode ser seu") e na seção `#onde-comprar` de /o-livro/, em dois grupos:
+  - **No Brasil** (reais): selos do mesmo tamanho, com logo e link direto do anúncio, nesta ordem: Mercado Livre (MLBU6393023866), Estante Virtual (/livro/burnei-U4I-1891-000) e Clube de Autores sempre por último (`?cart=true`).
+  - **Em Portugal e na Europa** (euros): Clube de Autores Portugal (clubedeautores.pt/livro/burnei), Club de Autores Espanha (clubdeautores.com/libro/burnei) e Literary Highways Alemanha (literaryhighways.com/de/buch/burnei).
+- Abaixo, linha discreta para empresas: o livro é a base da palestra Burnout Sem Lados e de treinamentos para lideranças (link /palestras/).
+- Só versão impressa por enquanto: não citar e-book até o Sergio pedir.
+- ISBN da edição à venda: 978-65-266-9663-7 (o antigo 978-65-02-51956-1 não tem anúncios).
+- Loja nova só entra com anúncio confirmado (título, autor ou ISBN conferidos na página): selo igual aos outros, no grupo do país, antes do Clube de Autores.
 - Grades: o número de colunas sempre divide a quantidade de cartões (script "Grades equilibradas" em `assets/site.js`); nunca deixar um cartão sozinho na última linha.
 
 ## Faixa "Burnout tem dois lados" (24/12/2026)
