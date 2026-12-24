@@ -48,13 +48,15 @@ Integrar o agendamento ao Calendário do Google Workspace e definir como receber
 
 ## Carrossel de destaques da página inicial (21/12/2026)
 
-Regra: cada site (sergiomissao.com.br, burnei.com.br, missaocoop.com.br) tem sempre 1 destaque vigente, trocado a cada nova publicação. A home de sergiomissao.com.br abre com um carrossel de 5 slides, em volta contínua (do 5 volta ao 1), e o slide inteiro é clicável e leva à página específica:
+Regra: cada site (sergiomissao.com.br, burnei.com.br, missaocoop.com.br) tem sempre 1 destaque vigente, trocado a cada nova publicação. A home de sergiomissao.com.br abre com um carrossel de 7 slides, em volta contínua (do 7 segue para o 1), equilibrado entre os sites (3 de sergiomissao.com.br, 2 do Burnei, 2 da MissãoCoop) e sem dois slides do mesmo site lado a lado. O slide inteiro é clicável e leva à página específica (decisão de 24/12/2026):
 
 1. Edição mais recente de O Lado B da Liderança: automática, sai do `editorial.json` (o Site Upd mantém atualizada).
 2. Destaque do Burnei (`destaques.json` → `burnei`).
-3. Item sorteado de um dos 3 sites (`destaques.json` → `aleatorio`, mais o post e a rodada de Quem você contrataria? mais recentes, acrescentados pelo gerador). O site alterna a cada visita e a cada volta do carrossel; sem JavaScript, alterna a cada publicação.
-4. Oferta de produto de sergiomissao.com.br (`destaques.json` → `produto`; hoje a sessão de 50 min por R$ 445,00, com link para /agendar/).
-5. Destaque da MissãoCoop (`destaques.json` → `missaocoop`; produto ou notícia).
+3. Núcleo Forte, formação de coordenadores de núcleo e delegados (`destaques.json` → `coordenadores`).
+4. Sorteio da MissãoCoop: um item do site `missaocoop` em `destaques.json` → `aleatorio`, trocado a cada volta.
+5. Oferta de produto de sergiomissao.com.br (`destaques.json` → `produto`; hoje a sessão de 50 min por R$ 445,00, com link para /agendar/).
+6. Destaque da MissãoCoop (`destaques.json` → `missaocoop`; produto ou notícia).
+7. Sorteio do Burnei: um item do site `burnei` em `aleatorio`, trocado a cada volta. Sem JavaScript, os sorteios alternam a cada publicação.
 
 - Fonte: `sergiomissao-site/data/destaques.json`. Para trocar um destaque, editar o item e rodar `python3 scripts/build_site.py`.
 - Links externos levam UTM (`utm_source=sergiomissao.com.br&utm_medium=carrossel-home&utm_campaign=destaques`) para medir os cliques no Burnei e na MissãoCoop.

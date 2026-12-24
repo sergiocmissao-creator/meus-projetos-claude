@@ -871,9 +871,9 @@ body += section('Todos os conteúdos',filters+'<ul class="c-list" id="lista">'+'
 page('conteudos','Conteúdos de Sérgio Missão','Artigos, posts, a série Quem você contrataria? e o método Decisor por um Dia, com busca por tema e formato.',body,og='img/series/o-lado-b-da-lideranca.jpg')
 
 # ---------------------------------------------------------------- carrossel da home (dez/2026)
-# Ordem fixa: 1 Lado B mais recente (automático) · 2 destaque do Burnei · 3 sorteio entre os 3 sites
-# (alterna o site a cada visita e a cada volta) · 4 produto de sergiomissao.com.br · 5 destaque da MissãoCoop.
-# Fonte dos slides 2 a 5: sergiomissao-site/data/destaques.json.
+# 7 slides equilibrados (3 sergiomissao, 2 burnei, 2 MissãoCoop), sem dois do mesmo site lado a lado: 1 Lado B mais recente
+# (automático) · 2 destaque do Burnei · 3 Núcleo Forte (coordenadores) · 4 sorteio da MissãoCoop · 5 produto de
+# sergiomissao.com.br · 6 destaque da MissãoCoop · 7 sorteio do Burnei. Os sorteios trocam a cada volta. Fonte dos slides 2 a 7: sergiomissao-site/data/destaques.json.
 DESTAQUES = json.loads((OUT / 'data/destaques.json').read_text())
 SITE_NOME = {'sergiomissao':'sergiomissao.com.br','burnei':'burnei.com.br','missaocoop':'missaocoop.com.br'}
 UTM = 'utm_source=sergiomissao.com.br&utm_medium=carrossel-home&utm_campaign=destaques'
@@ -898,7 +898,7 @@ def slide_data(d):
 def slide_html(d, n, total, slot):
     ext = ' target="_blank" rel="noopener"' if d['ext'] else ''
     img = ('<span class="hs-media hs-'+E(d['ajuste'])+'"><img src="'+E(d['imagem'])+'" alt="'+E(d['imagemAlt'])+'" loading="'+('eager' if n == 1 else 'lazy')+'" decoding="async"'+(' fetchpriority="high"' if n == 1 else '')+'></span>') if d['imagem'] else '<span class="hs-media hs-mark" aria-hidden="true">'+E(SITE_NOME[d['site']])+'</span>'
-    return ('<div class="hs-slide hs-'+E(d['site'])+('' if d['imagem'] else ' hs-noimg')+'" role="group" aria-roledescription="slide" aria-label="'+str(n)+' de '+str(total)+'" data-slot="'+slot+'"'+('' if n == 1 else ' aria-hidden="true"')+'>'
+    return ('<div class="hs-slide hs-'+E(d['site'])+('' if d['imagem'] else ' hs-noimg')+'" role="group" aria-roledescription="slide" aria-label="'+str(n)+' de '+str(total)+'" data-slot="'+slot+'"'+(' data-site="'+E(d['site'])+'"' if slot.startswith('aleatorio') else '')+('' if n == 1 else ' aria-hidden="true"')+'>'
             '<a class="hs-link" href="'+E(d['link'])+'"'+ext+(' tabindex="-1"' if n != 1 else '')+'>'
             '<img class="hs-logo" src="/img/logos/'+('sergiomissao-claro' if slot == 'produto' else E(d['site']))+'.png" alt="" width="52" height="52" decoding="async">'
             '<span class="hs-text"><span class="hs-site">'+E(SITE_NOME[d['site']])+'</span><span class="hs-rotulo">'+E(d['rotulo'])+'</span>'
@@ -918,12 +918,14 @@ r = qvc_rounds[-1]
 pool.append({'site':'sergiomissao','rotulo':'Série Quem você contrataria? · Rodada '+f"{r['num']:02d}",'titulo':'Vaga: '+r['cargo'],
              'texto':(r['hook']+' ' if r['hook'] else '')+'Escolha o seu candidato e defenda a escolha.','cta':'Ver os candidatos',
              'link':'/quem-voce-contrataria/'+r['slug']+'/','imagem':r['img'].lstrip('/'),'imagemAlt':r['alt'],'ajuste':'contain'})
-pool = [slide_data(p) for p in pool]
-SITES_ORDEM = ['sergiomissao','burnei','missaocoop']
+pool = [slide_data(p) for p in pool if p['site'] in ('burnei', 'missaocoop')]
 from datetime import date as _date
-_sem_js = SITES_ORDEM[_date.today().toordinal() % 3]          # sem JavaScript: alterna a cada publicação do site
-slide3 = [p for p in pool if p['site'] == _sem_js][0]
-slides = [(slide_data(slide1),'ladob'),(slide_data(DESTAQUES['burnei']),'burnei'),(slide3,'aleatorio'),(slide_data(DESTAQUES['produto']),'produto'),(slide_data(DESTAQUES['missaocoop']),'missaocoop')]
+def _sem_js(site):                                             # sem JavaScript: alterna o item a cada publicação do site
+    itens = [p for p in pool if p['site'] == site]
+    return itens[_date.today().toordinal() % len(itens)]
+slides = [(slide_data(slide1),'ladob'),(slide_data(DESTAQUES['burnei']),'burnei'),(slide_data(DESTAQUES['coordenadores']),'coordenadores'),
+          (_sem_js('missaocoop'),'aleatorio-missaocoop'),(slide_data(DESTAQUES['produto']),'produto'),
+          (slide_data(DESTAQUES['missaocoop']),'missaocoop'),(_sem_js('burnei'),'aleatorio-burnei')]
 carousel = ('<section class="home-slider" aria-roledescription="carrossel" aria-label="Destaques"><div class="wrap">'
             '<div class="hs-viewport"><div class="hs-track" id="hs-track" aria-live="off">'
             + ''.join(slide_html(d, i, len(slides), slot) for i, (d, slot) in enumerate(slides, 1)) +

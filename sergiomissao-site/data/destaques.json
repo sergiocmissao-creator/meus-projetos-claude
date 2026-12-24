@@ -1,5 +1,5 @@
 {
-  "_leia": "Carrossel da página inicial. Slide 1 sai sozinho do editorial.json (edição mais recente do Lado B). Slide 2 = burnei, slide 4 = produto, slide 5 = missaocoop: um destaque por site, trocado a cada nova publicação. Slide 3 sorteia um item de 'aleatorio', alternando o site a cada visita e a cada volta do carrossel; o gerador acrescenta sozinho o post mais recente e a rodada mais recente de Quem você contrataria?. Campos: rotulo, titulo, texto, cta, link, imagem (caminho do site ou URL completa), imagemAlt, ajuste ('cover' ou 'contain'). Sem imagem, o slide usa o layout só de texto.",
+  "_leia": "Carrossel da página inicial, 7 slides em volta contínua (troca a cada 5 s), equilibrado entre os sites: 3 de sergiomissao.com.br, 2 do burnei e 2 da MissãoCoop. Ordem (sem dois slides do mesmo site lado a lado): 1 Lado B mais recente (automático, sai do editorial.json) · 2 'burnei' · 3 'coordenadores' (Núcleo Forte, formação de coordenadores de núcleo e delegados) · 4 sorteio da MissãoCoop · 5 'produto' · 6 'missaocoop' · 7 sorteio do burnei. Os sorteios (slides 4 e 7) escolhem um item de 'aleatorio' do site daquele slide, trocado a cada volta; itens de sergiomissao em 'aleatorio' ficam guardados mas não entram no carrossel. Campos: rotulo, titulo, texto, cta, link, imagem (caminho do site ou URL completa), imagemAlt, ajuste ('cover' ou 'contain'). Sem imagem, o slide usa o layout só de texto.",
   "burnei": {
     "site": "burnei",
     "rotulo": "Livro · Pré-venda aberta",
@@ -20,6 +20,17 @@
     "link": "/agendar/",
     "imagem": "foto-retrato.jpg",
     "imagemAlt": "Sérgio Missão, de blazer bege e camisa branca",
+    "ajuste": "cover"
+  },
+  "coordenadores": {
+    "site": "sergiomissao",
+    "rotulo": "Cooperativismo · Programa",
+    "titulo": "Núcleo Forte: formação de coordenadores de núcleo e delegados",
+    "texto": "O coordenador de núcleo é a ponte entre o associado e a cooperativa. Formação e reciclagem de coordenadores de núcleo e delegados, em 3 a 4 encontros.",
+    "cta": "Conhecer o Núcleo Forte",
+    "link": "/cooperativismo/nucleo-forte/",
+    "imagem": "images/cooperativismo/coop-roda-conversa.jpg",
+    "imagemAlt": "Ilustração de roda de conversa entre associados de diferentes idades em um salão",
     "ajuste": "cover"
   },
   "missaocoop": {
