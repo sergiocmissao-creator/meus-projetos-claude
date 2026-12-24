@@ -63,3 +63,7 @@ Regra: cada site (sergiomissao.com.br, burnei.com.br, missaocoop.com.br) tem sem
 - As imagens da MissãoCoop vêm do próprio missaocoop.com.br; se não carregarem, o slide mostra o nome do site no lugar.
 - Troca automática a cada 5 s, sempre para a frente (do último slide segue direto para o primeiro, sem rebobinar), parada ao passar o mouse, com foco, com a aba oculta ou pelo botão de pausa; com "reduzir movimento" ligado, não troca sozinho.
 - Cada slide mostra, no canto superior direito, o selo do site de origem, todos no mesmo tamanho: `img/logos/sergiomissao.png` (montanhas brancas sobre azul; no slide de produto, `sergiomissao-claro.png`, azul sobre branco), `img/logos/burnei.png` e `img/logos/missaocoop.png` (decisão de 21/12/2026).
+
+## Grades equilibradas (24/12/2026)
+
+Padrão para sergiomissao.com.br, burnei.com.br e missaocoop.com.br: em qualquer grade de cartões, o número de colunas divide a quantidade de cartões visíveis (4 em linha, 2 + 2, 3 + 3...). Nunca fica um cartão sozinho na última linha. O script "Grades equilibradas" no fim de `assets/site.js` ajusta as colunas conforme a largura da tela (grades `.grid.two`, `.grid.three`, `.grid.four`, `.chairs`, `.flow`). Novas grades devem entrar na lista `SEL` do script.

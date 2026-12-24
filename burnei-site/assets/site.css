@@ -239,3 +239,17 @@ details.faq .src{font-size:13.5px;color:var(--muted);margin-top:10px}
 .g-card a{color:#F5EEE4}
 .g-card .reg{font-size:13px;color:#A8A196;margin-top:10px}
 .g-nota{font-size:13.5px;color:#A8A196;margin-top:22px}
+
+/* Onde comprar: lojas com logo e link direto (24/12/2026) */
+.lojas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;width:100%}
+.loja{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
+.loja:hover{border-color:var(--orange)}
+.loja-logo{display:flex;align-items:center;justify-content:center;height:96px;padding:14px 20px;background:#fff;border-bottom:1px solid var(--line)}
+.loja-ml .loja-logo{background:#FFE600}
+.loja-logo img{max-height:64px;width:auto}
+.loja-txt{display:flex;flex-direction:column;gap:2px;padding:14px 18px 4px}
+.loja-txt span{color:var(--muted);font-size:15px}
+.loja-cta{padding:6px 18px 16px;font-weight:700;color:var(--orange-ink)}
+.prevenda-box .lojas{flex-basis:100%}
+@media(max-width:700px){.lojas{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){.loja:hover{transform:translateY(-2px)}}

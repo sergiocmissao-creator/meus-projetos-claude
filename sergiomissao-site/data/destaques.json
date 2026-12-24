@@ -2,11 +2,11 @@
   "_leia": "Carrossel da página inicial, 7 slides em volta contínua (troca a cada 5 s), equilibrado entre os sites: 3 de sergiomissao.com.br, 2 do burnei e 2 da MissãoCoop. Ordem (sem dois slides do mesmo site lado a lado): 1 Lado B mais recente (automático, sai do editorial.json) · 2 'burnei' · 3 'coordenadores' (Núcleo Forte, formação de coordenadores de núcleo e delegados) · 4 sorteio da MissãoCoop · 5 'produto' · 6 'missaocoop' · 7 sorteio do burnei. Os sorteios (slides 4 e 7) escolhem um item de 'aleatorio' do site daquele slide, trocado a cada volta; itens de sergiomissao em 'aleatorio' ficam guardados mas não entram no carrossel. Campos: rotulo, titulo, texto, cta, link, imagem (caminho do site ou URL completa), imagemAlt, ajuste ('cover' ou 'contain'). Sem imagem, o slide usa o layout só de texto.",
   "burnei": {
     "site": "burnei",
-    "rotulo": "Livro · Pré-venda aberta",
+    "rotulo": "Livro · À venda",
     "titulo": "BURNEI! E agora?",
-    "texto": "Quando o trabalho adoece, por onde recomeçar? O relato de quem passou quase trinta anos sendo elogiado pela dedicação e não percebeu quando ela começou a cobrar a conta. Garanta o seu com preço especial antes do lançamento.",
-    "cta": "Garantir na pré-venda",
-    "link": "https://burnei.com.br/o-livro/",
+    "texto": "Quando o trabalho adoece, por onde recomeçar? O relato de quem passou quase trinta anos sendo elogiado pela dedicação e não percebeu quando ela começou a cobrar a conta. Já à venda, em versão impressa e e-book.",
+    "cta": "Comprar o livro",
+    "link": "https://burnei.com.br/o-livro/#onde-comprar",
     "imagem": "ilus/burnei-capa.jpg",
     "imagemAlt": "Capa do livro BURNEI! E agora?",
     "ajuste": "contain"
