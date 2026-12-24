@@ -1,5 +1,5 @@
 {
-  "_leia": "Carrossel da página inicial, 7 slides em volta contínua (troca a cada 5 s), equilibrado entre os sites: 3 de sergiomissao.com.br, 2 do burnei e 2 da MissãoCoop. Ordem (sem dois slides do mesmo site lado a lado): 1 Lado B mais recente (automático, sai do editorial.json) · 2 'burnei' · 3 'coordenadores' (Núcleo Forte, formação de coordenadores de núcleo e delegados) · 4 sorteio da MissãoCoop · 5 'produto' · 6 'missaocoop' · 7 sorteio do burnei. Os sorteios (slides 4 e 7) escolhem um item de 'aleatorio' do site daquele slide, trocado a cada volta; itens de sergiomissao em 'aleatorio' ficam guardados mas não entram no carrossel. Slide 2 ('burnei'): campanha do livro à venda com a foto do autor segurando o livro (decisão do Sergio de 24/12/2026); só troque se ele pedir. Campos: rotulo, titulo, texto, cta, link, imagem (caminho do site ou URL completa), imagemAlt, ajuste ('cover' ou 'contain'), rodape (opcional: linha curta no pé do slide, ex.: 'burnei.com.br'). Sem imagem, o slide usa o layout só de texto.",
+  "_leia": "Carrossel da página inicial, 7 slides em volta contínua (troca a cada 5 s), equilibrado entre os sites: 3 de sergiomissao.com.br, 2 do burnei e 2 da MissãoCoop. Ordem (sem dois slides do mesmo site lado a lado): 1 Lado B mais recente (automático, sai do editorial.json) · 2 'burnei' · 3 'coordenadores' (Núcleo Forte, formação de coordenadores de núcleo e delegados) · 4 sorteio da MissãoCoop · 5 'produto' · 6 'missaocoop' · 7 sorteio do burnei. Os sorteios (slides 4 e 7) escolhem um item de 'aleatorio' do site daquele slide, trocado a cada volta; itens de sergiomissao em 'aleatorio' ficam guardados mas não entram no carrossel. Slide 2 ('burnei'): campanha do livro à venda com a foto do autor segurando o livro (decisão do Sergio de 24/12/2026); só troque se ele pedir. Nunca mostrar valores (preços de consultoria, mentoria, sessões ou palestras) nos slides (decisão de 24/12/2026). Campos: rotulo, titulo, texto, cta, link, imagem (caminho do site ou URL completa), imagemAlt, ajuste ('cover' ou 'contain'), rodape (opcional: linha curta no pé do slide, ex.: 'burnei.com.br'). Sem imagem, o slide usa o layout só de texto.",
   "burnei": {
     "site": "burnei",
     "rotulo": "Livro já à venda · Palestra Burnout Sem Lados",
@@ -16,7 +16,7 @@
     "site": "sergiomissao",
     "rotulo": "Mentoria e preparação · Agenda aberta",
     "titulo": "Tem uma conversa decisiva pela frente?",
-    "texto": "Entrevista, avaliação de desempenho, negociação ou uma decisão difícil como líder. Sessão individual de 50 minutos por R$ 445,00, a partir da sua situação real. Para começar, conversa inicial de 15 minutos sem custo.",
+    "texto": "Entrevista, avaliação de desempenho, negociação ou uma decisão difícil como líder. Sessão individual de 50 minutos, a partir da sua situação real. Para começar, uma conversa inicial de 15 minutos.",
     "cta": "Escolher meu horário",
     "link": "/agendar/",
     "imagem": "foto-retrato.jpg",

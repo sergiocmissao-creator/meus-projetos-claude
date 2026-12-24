@@ -54,7 +54,7 @@ Regra: cada site (sergiomissao.com.br, burnei.com.br, missaocoop.com.br) tem sem
 2. Destaque do Burnei (`destaques.json` → `burnei`). Desde 24/12/2026: campanha do livro à venda, com a foto do autor segurando o livro, "Burnout tem dois lados. Este livro conta os dois.", link para burnei.com.br e rodapé "burnei.com.br" (campo opcional `rodape`). Fica até o Sergio pedir troca.
 3. Núcleo Forte, formação de coordenadores de núcleo e delegados (`destaques.json` → `coordenadores`).
 4. Sorteio da MissãoCoop: um item do site `missaocoop` em `destaques.json` → `aleatorio`, trocado a cada volta.
-5. Oferta de produto de sergiomissao.com.br (`destaques.json` → `produto`; hoje a sessão de 50 min por R$ 445,00, com link para /agendar/).
+5. Oferta de produto de sergiomissao.com.br (`destaques.json` → `produto`; hoje a sessão individual de 50 min, com link para /agendar/). Nenhum slide mostra valores de consultoria, mentoria, sessões ou palestras (decisão de 24/12/2026).
 6. Destaque da MissãoCoop (`destaques.json` → `missaocoop`; produto ou notícia).
 7. Sorteio do Burnei: um item do site `burnei` em `aleatorio`, trocado a cada volta. Sem JavaScript, os sorteios alternam a cada publicação.
 
