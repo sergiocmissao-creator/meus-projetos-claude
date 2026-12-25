@@ -27,7 +27,12 @@
 #conversas-que-cuidam .cc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:28px}
 #conversas-que-cuidam .cc-card{display:flex;flex-direction:column;gap:14px;min-width:0}
 #conversas-que-cuidam .cc-card h3{margin:0}
-#conversas-que-cuidam .cc-media{min-height:150px;display:grid;place-items:center;text-align:center;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:20px;overflow:hidden}
+#conversas-que-cuidam .cc-media{aspect-ratio:9/12;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;text-align:center;background:#e8dfd4;border:1px solid var(--line);border-radius:10px;padding:20px;overflow:hidden}
+#conversas-que-cuidam .cc-play{display:grid;place-items:center;border:2px solid var(--orange-ink);border-radius:50%;width:56px;height:56px;font-size:37px;line-height:1;color:var(--orange-ink);padding-left:4px}
+#conversas-que-cuidam .cc-publication{display:grid;gap:8px}
+#conversas-que-cuidam .cc-label{font-size:14px;color:var(--muted);margin:0}
+#conversas-que-cuidam .cc-title{font-weight:700;margin:0}
+#conversas-que-cuidam .cc-media.cc-loaded{aspect-ratio:auto}
 #conversas-que-cuidam .cc-media p{max-width:300px}
 #conversas-que-cuidam .cc-media.cc-loaded{display:block;padding:0;background:white}
 #conversas-que-cuidam .cc-media iframe{display:block;width:100%;height:560px;border:0}
@@ -137,21 +142,21 @@
 <section id="conversas-que-cuidam" aria-labelledby="t-conversas">
   <div class="wrap">
     <h2 id="t-conversas">Conversas que <span>cuidam</span></h2>
-    <p class="lead">Toda semana, selecionamos publicações sobre saúde mental, comportamento e relações no trabalho para ampliar a conversa sobre o cuidado.</p>
+    <p class="lead">Toda sexta-feira, novas reflexões sobre saúde mental, comportamento e relações no trabalho.</p>
     <div class="cc-grid">
       <article class="card cc-card" data-cc-author="robeliazaroni">
         <h3>Robélia Zaroni</h3>
-        <div class="cc-publication" aria-live="polite"><div class="cc-media"><p class="muted">A primeira seleção está em preparação.</p></div></div>
+        <div class="cc-publication" aria-live="polite"><div class="cc-media cc-awaiting"><span class="cc-play" aria-hidden="true">▷</span><p class="muted">A primeira seleção está em preparação.</p></div></div>
         <div class="cc-follow"><p>Siga a Robélia nas redes sociais:</p><a href="https://www.instagram.com/robeliazaroni/" target="_blank" rel="noopener noreferrer">@robeliazaroni <span class="sr">(abre em nova aba)</span></a></div>
       </article>
       <article class="card cc-card" data-cc-author="draidefernandes">
         <h3>Dr. Aide Fernandes</h3>
-        <div class="cc-publication" aria-live="polite"><div class="cc-media"><p class="muted">A primeira seleção está em preparação.</p></div></div>
+        <div class="cc-publication" aria-live="polite"><div class="cc-media cc-awaiting"><span class="cc-play" aria-hidden="true">▷</span><p class="muted">A primeira seleção está em preparação.</p></div></div>
         <div class="cc-follow"><p>Siga o Dr. Aide nas redes sociais:</p><a href="https://www.instagram.com/draidefernandes/" target="_blank" rel="noopener noreferrer">@draidefernandes <span class="sr">(abre em nova aba)</span></a></div>
       </article>
     </div>
     <details class="card cc-history" id="cc-history"><summary>Publicações anteriores</summary><p id="cc-empty-history" class="muted" style="margin-top:12px">As seleções anteriores ficarão disponíveis aqui.</p><ul id="cc-history-list"></ul></details>
-    <p class="updated">Curadoria semanal às sextas-feiras, com revisão editorial da MVH. As publicações pertencem aos respectivos autores. O Instagram é carregado somente quando você escolhe visualizar a publicação. Conteúdo educativo, sem substituir acompanhamento profissional.</p>
+    <p class="updated">Curadoria semanal às sextas-feiras, às 19h, com revisão editorial da MVH. As publicações pertencem aos respectivos autores. O Instagram é carregado somente quando você escolhe visualizar a publicação. Conteúdo educativo, sem substituir acompanhamento profissional.</p>
   </div>
 </section>
 <!-- MVH: mantenha o JSON abaixo como arquivo editorial de referência nesta página.
@@ -181,14 +186,14 @@
   function render(p,mount){
     var box=el('div','cc-media'),button=el('button','btn','Ver publicação no site');
     button.type='button';
-    box.append(button);
+    var play=el('span','cc-play','▷');play.setAttribute('aria-hidden','true');box.append(play,button);
     var fallback=el('p','small muted');fallback.style.marginTop='10px';fallback.append(link(p,'Abrir publicação original no Instagram'));
     button.addEventListener('click',function(){
       var frame=document.createElement('iframe');frame.title='Publicação do Instagram: '+authors[p.author];frame.src=p.url+'embed/';frame.loading='eager';frame.allow='autoplay; encrypted-media; picture-in-picture';frame.allowFullscreen=true;frame.referrerPolicy='strict-origin-when-cross-origin';
       box.classList.add('cc-loaded');box.replaceChildren(frame);fallback.firstChild.focus();
     },{once:true});
-    var title=el('p',null,p.title);title.style.fontWeight='700';var date=el('p','small muted','Selecionado em '+dateLabel(p.date));
-    mount.replaceChildren(title,date,box,fallback);
+    var title=el('p','cc-title',p.title);var date=el('p','cc-label','Seleção da semana · '+dateLabel(p.date));
+    mount.replaceChildren(box,title,date,fallback);
   }
   var selected=new Set();
   Object.keys(authors).forEach(function(author){
