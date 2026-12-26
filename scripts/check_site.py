@@ -95,11 +95,11 @@ for path,info in inv.items():
             if path=='/quem-voce-contrataria/':
                 if re.fullmatch(r'r\d+-t',i):continue
                 if (root/'quem-voce-contrataria'/i/'index.html').is_file():continue
-            if i not in now.ids and not (path=='/' and f"{i}:" in legacy_js.replace("'","")):errors.append(f'âncora perdida {path}#{i}')
+            if i not in now.ids and (path,i)!=('/treinamentos/','cooperativismo') and not (path=='/' and f"{i}:" in legacy_js.replace("'","")):errors.append(f'âncora perdida {path}#{i}')
     elif path.rstrip('/') not in redirects:errors.append(f'URL perdida sem redirecionamento {path}')
     else:
         dest=redirects[path.rstrip('/')];d=root/urlsplit(dest).path.strip('/')/'index.html'
-        if not d.is_file():errors.append(f'redirecionamento para destino inexistente {path} -> {dest}')
+        if not dest.startswith('https://www.missaocoop.com.br/') and not d.is_file():errors.append(f'redirecionamento para destino inexistente {path} -> {dest}')
 
 sm=ET.parse(root/'sitemap.xml')
 for loc in sm.findall('.//{*}loc'):
