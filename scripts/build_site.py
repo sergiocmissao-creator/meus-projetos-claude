@@ -178,9 +178,9 @@ def page(path, title, desc, body, og='foto-palco.jpg', theme='', noindex=False, 
         schema = {'@context':'https://schema.org','@type':'Person','name':'Sérgio Missão','jobTitle':'Estratégia e Desenvolvimento','url':BASE,'image':BASE+'/foto-palco.jpg','sameAs':['https://www.linkedin.com/in/missao','https://www.instagram.com/sergio.missao']}
     robots = '<meta name="robots" content="noindex">' if noindex else ''
     markup = (f'<!doctype html>\n<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
-              f'<title>{E(title)} | Sérgio Missão</title><meta name="description" content="{E(desc)}">{robots}<link rel="canonical" href="{url}"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="icon" type="image/png" sizes="512x512" href="/favicon-512.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">'
-              f'<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="Sérgio Missão">'
-              f'<meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{url}">'
+              f'<title>{E(title)+' | ' if path else ''}Missão · Estratégia e Desenvolvimento</title><meta name="description" content="{E(desc)}">{robots}<link rel="canonical" href="{url}"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="icon" type="image/png" sizes="512x512" href="/favicon-512.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">'
+              f'<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="Missão · Estratégia e Desenvolvimento">'
+              f'<meta property="og:title" content="{E(title if path else 'Missão · Estratégia e Desenvolvimento')}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{url}">'
               f'<meta property="og:image" content="{BASE}/{og}"><meta property="og:image:alt" content="{E(og_alt or title)}"><meta name="twitter:card" content="summary_large_image">'
               f'<link rel="preload" href="/assets/fonts/missao-regular.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/missao-bold.woff2" as="font" type="font/woff2" crossorigin>'
               f'<link rel="stylesheet" href="/assets/site.css"><script defer src="/assets/site.js"></script><script type="application/ld+json">{json.dumps(schema,ensure_ascii=False)}</script></head>'
@@ -384,7 +384,7 @@ body += section('Onde essa experiência faz diferença','<div class="grid three"
 body += section('O Lado B da Liderança','<p class="reading">Na newsletter, Sérgio escreve sobre decisões, relações de trabalho e situações de liderança que nem sempre aparecem nas apresentações. Também é autor do livro '+livro_link()+'.</p>'+link('/artigos/','Ler artigos e edições da newsletter →'))
 body += preview_only(section('Casos (modelo — só na prévia)','<aside class="todo"><strong>A preencher</strong><p>Cada caso precisa de autorização de uso, contexto, participação de Sérgio e resultado documentado. Modelo: <em>Organização (ou setor, se anônimo) · Situação · O que foi feito · O que mudou · Autorização em [data]</em>.</p></aside>','casos'))
 body += preview_only(section('Na mídia (modelo — só na prévia)','<aside class="todo"><strong>A preencher</strong><p>Cada item precisa de veículo, título, data e link. Modelo: <em>Veículo · “Título” · dd/mm/aaaa · link</em>.</p></aside>','midia'))
-page('sobre','Sobre Sérgio Missão','Trajetória de Sérgio Missão: diretor em multinacionais e, no cooperativismo de crédito, de associado a presidente de cooperativa.',body)
+page('sobre','Sobre','Trajetória de Sérgio Missão: diretor em multinacionais e, no cooperativismo de crédito, de associado a presidente de cooperativa.',body)
 
 # ---------------------------------------------------------------- organizadores
 body=hero('Para organizadores, empresas e agências','O necessário para avaliar a contratação.','Biografias, fotos, fichas das palestras e contato comercial reunidos para encaminhar ao comitê.',cta('uma proposta para nosso evento'))
@@ -499,7 +499,7 @@ for a in articles:
 def articlecards(items):
     return '<div class="grid three">'+''.join('<article class="card card-light">'+(image(a['imagem'],a.get('imagemAlt',''),'cover-image') if a.get('imagem') else '')+'<p class="eyebrow">'+E(a['tipo'])+'</p><h3>'+link('/artigos/'+a['slug']+'/',a['titulo'])+'</h3><p>'+E(a['resumo'])+'</p><time datetime="'+a['data']+'">'+datebr(a['data'])+'</time></article>' for a in items)+'</div>'
 page('artigos','Artigos e O Lado B da Liderança','Artigos e edições da newsletter de Sérgio Missão, preservados na íntegra.',hero('Artigos e newsletter','O Lado B da Liderança','Decisões, relações e aprendizados sobre o trabalho e a liderança.',link('https://www.linkedin.com/newsletters/o-lado-b-da-lideran%C3%A7a-7498454209936203776/','Assinar no LinkedIn','button',True),image('img/series/o-lado-b-da-lideranca.jpg','O Lado B da Liderança: autoridade se recebe no primeiro dia, legitimidade se renova todo dia','hero-art',True),crumbs([('/conteudos/','Conteúdos'),(None,'Artigos')]))+section('Todos os artigos',articlecards(articles))+section('Mais reflexões',link('/posts/','Ler os posts →')+' · '+link('/conteudos/','Buscar por tema →')),og='img/series/o-lado-b-da-lideranca.jpg')
-page('posts','Posts de Sérgio Missão','Textos publicados por Sérgio Missão sobre liderança, cultura e relacionamento.',hero('Redes sociais','Reflexões do dia a dia.','Posts de Sérgio Missão, com acesso à publicação original.','','',crumbs([('/conteudos/','Conteúdos'),(None,'Posts')]))+'<div class="wrap reading prose">'+''.join('<article id="'+p['_id']+'"><h2>'+E(p['titulo'])+'</h2><p class="meta">'+datebr(p['data'])+' · '+E(tema(p))+'</p>'+(image(p['imagem'],p.get('imagemAlt',''),'post-image') if p.get('imagem','').startswith('img/linkedin/') else '')+'<details><summary>Ler o texto completo</summary>'+rich(p['texto'])+'</details>'+link(p['link'],'Ver no LinkedIn →',ext=True)+'</article>' for p in posts)+'</div>')
+page('posts','Posts','Textos publicados por Sérgio Missão sobre liderança, cultura e relacionamento.',hero('Redes sociais','Reflexões do dia a dia.','Posts de Sérgio Missão, com acesso à publicação original.','','',crumbs([('/conteudos/','Conteúdos'),(None,'Posts')]))+'<div class="wrap reading prose">'+''.join('<article id="'+p['_id']+'"><h2>'+E(p['titulo'])+'</h2><p class="meta">'+datebr(p['data'])+' · '+E(tema(p))+'</p>'+(image(p['imagem'],p.get('imagemAlt',''),'post-image') if p.get('imagem','').startswith('img/linkedin/') else '')+'<details><summary>Ler o texto completo</summary>'+rich(p['texto'])+'</details>'+link(p['link'],'Ver no LinkedIn →',ext=True)+'</article>' for p in posts)+'</div>')
 
 # ---------------------------------------------------------------- série Quem você contrataria?
 # Fonte: data/quem-voce-contrataria.html (o Site Upd acrescenta um <article class="round"> por rodada).
@@ -580,7 +580,7 @@ def qvc_prepare(heading_tag='h2'):
 def qvc_doc(path, title, desc, og, main_html, crumbs_html, script=''):
     url = BASE + '/' + path + '/'
     head = QVC_HEAD
-    head = re.sub(r'<title>.*?</title>', '<title>' + E(title) + ' | Sérgio Missão</title>', head)
+    head = re.sub(r'<title>.*?</title>', '<title>' + E(title) + ' | Missão · Estratégia e Desenvolvimento</title>', head)
     head = re.sub(r'(<meta name="description" content=")[^"]*', lambda m: m.group(1) + E(desc), head)
     head = re.sub(r'(<link rel="canonical" href=")[^"]*', lambda m: m.group(1) + url, head)
     head = re.sub(r'(<meta property="og:title" content=")[^"]*', lambda m: m.group(1) + E(title), head)
@@ -675,7 +675,7 @@ quick = ('<div class="grid four">'+''.join('<a class="card program" href="'+u+'"
 body = hero('Conteúdos','Textos, séries e experiências.','Artigos da newsletter O Lado B da Liderança, posts, a série Quem você contrataria? e o método Decisor por um Dia. Filtre por tema e formato.','')
 body += section('Por onde começar',quick,'formatos')
 body += section('Todos os conteúdos',filters+'<ul class="c-list" id="lista">'+''.join(item_html(i) for i in dated+undated)+'</ul>','todos')
-page('conteudos','Conteúdos de Sérgio Missão','Artigos, posts, a série Quem você contrataria? e o método Decisor por um Dia, com busca por tema e formato.',body,og='img/series/o-lado-b-da-lideranca.jpg')
+page('conteudos','Conteúdos','Artigos, posts, a série Quem você contrataria? e o método Decisor por um Dia, com busca por tema e formato.',body,og='img/series/o-lado-b-da-lideranca.jpg')
 
 # ---------------------------------------------------------------- carrossel da home (dez/2026)
 # 6 slides, 2 de cada site, sem dois do mesmo site lado a lado (decisão de 24/12/2026): 1 livro (Burnei) · 2 Lado B mais
@@ -751,7 +751,7 @@ carousel = ('<section class="home-slider" aria-roledescription="carrossel" aria-
             '<script type="application/json" id="hs-pool">'+json.dumps(pool, ensure_ascii=False).replace('</','<\\/')+'</script></section>')
 
 # ---------------------------------------------------------------- home
-body = carousel + ('<section class="home-hero"><div class="wrap hero-grid"><div><h1>Sérgio Missão <span>Estratégia e Desenvolvimento</span></h1>'
+body = carousel + ('<section class="home-hero"><div class="wrap hero-grid"><div><h1>Missão <span>Estratégia e Desenvolvimento</span></h1>'
         '<p class="lead">De uma convenção de vendas a uma reunião de conselho, o trabalho começa pela conversa que precisa acontecer. Conheça as palestras, a mentoria executiva e os projetos de consultoria.</p>'
         '<div class="actions">'+link('/palestras/','Escolher uma palestra','button')+link('/contato/','Conversar sobre minha demanda','button secondary')+'</div>'
         '<p class="quick">'+link('/mentoria/','Mentoria →')+link('/consultoria/','Consultoria →')+'</p></div>'
@@ -776,7 +776,7 @@ old = OUT/'cooperativas/index.html'
 if old.exists(): old.unlink()
 write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>'+BASE+('/'+p+'/' if p else '/')+'</loc></url>' for p in pages)+'</urlset>\n')
 write('robots.txt','User-agent: *\nAllow: /\nDisallow: /data/\nSitemap: '+BASE+'/sitemap.xml\n')
-write('404.html','<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Página não encontrada | Sérgio Missão</title><meta name="robots" content="noindex"><link rel="stylesheet" href="/assets/site.css"></head><body><main class="wrap prose"><h1>Página não encontrada</h1><p>O endereço pode ter mudado. Continue pelos caminhos abaixo ou entre em contato.</p><p><a class="button" href="/">Página inicial</a> <a class="button secondary" href="/palestras/">Palestras</a> <a class="button secondary" href="/conteudos/">Conteúdos</a> <a class="text-link" href="/contato/">Contato</a></p></main></body></html>')
+write('404.html','<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Página não encontrada | Missão · Estratégia e Desenvolvimento</title><meta name="robots" content="noindex"><link rel="stylesheet" href="/assets/site.css"></head><body><main class="wrap prose"><h1>Página não encontrada</h1><p>O endereço pode ter mudado. Continue pelos caminhos abaixo ou entre em contato.</p><p><a class="button" href="/">Página inicial</a> <a class="button secondary" href="/palestras/">Palestras</a> <a class="button secondary" href="/conteudos/">Conteúdos</a> <a class="text-link" href="/contato/">Contato</a></p></main></body></html>')
 MC_COOP = 'https://www.missaocoop.com.br/experiencias/do-associado-ao-conselho/'
 write('_redirects','/index.html / 301\n'+''.join(f'{o} {MC_COOP} 301\n' for o in ['/cooperativas','/cooperativas/*','/cooperativismo','/cooperativismo/*','/palestras/a-experiencia-do-dono/','/palestra-dono'])+'/entrevistas /mentoria/#entrevistas 301\n/avaliacao /mentoria/#avaliacao 301\n/negociacao /mentoria/#negociacao 301\n/apresentacoes / 301\n/preparacao-entrevistas /mentoria/#entrevistas 301\n/palestra-burnout /palestras/burnout-sem-lados/ 301\n/palestra-desaprenda /palestras/desaprenda-a-liderar/ 301\n')
 for p in posts: p.pop('_id', None)
