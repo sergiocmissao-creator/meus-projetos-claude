@@ -26,4 +26,6 @@ A página /gratidao/ é criptografada no navegador (AES-GCM); para editar, descr
 
 ## Artigos (26/12/2026)
 - `/artigos/` traz só textos sobre burnout, saúde mental, esgotamento, assédio e afins, na íntegra, sem nome do autor e sem link do LinkedIn.
-- Para incluir um texto: acrescentar em `SELECAO` no `scripts/build_burnei_artigos.py` e rodar `python3 scripts/build_burnei_artigos.py` (lê o `editorial.json` do site SM).
+- Texto sem primeira pessoa (sem "eu", "nós", "a gente"), assinado "Redação BURNEI!". A versão publicada fica em `scripts/burnei_textos/<slug>.md`; o site SM mantém o original.
+- A home mostra o texto mais recente na íntegra. Todo texto termina com "Leia também" com os 2 mais recentes (fora o próprio).
+- Para incluir um texto: criar o `.md` em `scripts/burnei_textos/`, acrescentar em `SELECAO` no `scripts/build_burnei_artigos.py` e rodar `python3 scripts/build_burnei_artigos.py` (lê o `editorial.json` do site SM).

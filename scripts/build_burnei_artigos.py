@@ -3,6 +3,7 @@
 
 Só entram os textos listados em SELECAO (saúde mental, esgotamento, assédio e afins).
 Cabeçalho, aviso de ajuda e rodapé são copiados de burnei-site/leituras/index.html.
+Os textos publicados são os de scripts/burnei_textos/<slug>.md (versão editorial, sem primeira pessoa).
 Regras do Burnei: sem nome do autor, sem links pessoais (por isso sem link do LinkedIn).
 Uso, na raiz do repositório: python3 scripts/build_burnei_artigos.py
 """
@@ -13,6 +14,7 @@ RAIZ = Path(__file__).resolve().parent.parent
 SITE = RAIZ / 'burnei-site'
 FONTE = RAIZ / 'sergiomissao-site'
 BASE = 'https://burnei.com.br'
+ASSINATURA = 'Redação BURNEI!'
 
 # titulo no editorial.json, slug, resumo (frase do próprio texto), capa, texto alternativo
 SELECAO = [
@@ -62,7 +64,8 @@ def main():
         x = todos[titulo]
         if capa.endswith('.jpg'):
             shutil.copyfile(FONTE / x['imagem'], SITE / 'capas/artigos' / capa)
-        itens.append(dict(titulo=titulo, slug=slug, data=x['data'], texto=x['texto'],
+        itens.append(dict(titulo=titulo, slug=slug, data=x['data'],
+                          texto=(RAIZ / 'scripts/burnei_textos' / f'{slug}.md').read_text(encoding='utf-8'),
                           resumo=resumo or x['resumo'], capa=f'/capas/artigos/{capa}',
                           alt=alt or x['imagemAlt']))
     itens.sort(key=lambda i: i['data'], reverse=True)
@@ -91,6 +94,14 @@ def main():
         return (f'<a class="card artigo-card" href="/artigos/{i["slug"]}/"><img src="{i["capa"]}" alt="{e(i["alt"])}" width="1200" height="675" loading="lazy">'
                 f'<h3>{e(i["titulo"])}</h3><p>{e(i["resumo"])}</p><p class="small muted"><time datetime="{i["data"]}">{data_br(i["data"])}</time></p><span class="go">Ler o texto →</span></a>')
 
+    def assinado(i):
+        return f'<p class="small muted">{ASSINATURA} · <time datetime="{i["data"]}">{data_br(i["data"])}</time></p>'
+
+    def leia_tambem(atual):
+        dois = [o for o in itens if o is not atual][:2]
+        links = ''.join(f'<li><a href="/artigos/{o["slug"]}/">{e(o["titulo"])}</a></li>' for o in dois)
+        return f'<h2>Leia <span>também</span></h2>\n<ul>{links}</ul>'
+
     pagina('artigos', 'Artigos sobre burnout e saúde mental no trabalho',
            'Textos sobre burnout, esgotamento e saúde mental no trabalho, na íntegra.', '/livro.jpg', 'website',
            '<div class="wrap page-head">\n<p class="kicker">Compreender. Acolher. Reconstruir.</p>\n<h1>Artigos sobre <span>burnout</span></h1>\n'
@@ -98,15 +109,28 @@ def main():
            '<section><div class="wrap"><div class="grid c2">\n' + '\n'.join(cartao(i) for i in itens) + '\n</div></div></section>')
 
     for i in itens:
-        outros = ''.join(f'<li><a href="/artigos/{o["slug"]}/">{e(o["titulo"])}</a></li>' for o in itens if o is not i)
         og = '/livro.jpg' if i['capa'].endswith('.svg') else i['capa']
         pagina(f'artigos/{i["slug"]}', i['titulo'], i['resumo'], og, 'article',
                f'<div class="wrap page-head">\n<p class="kicker"><a href="/artigos/">Artigos</a></p>\n<h1>{e(i["titulo"])}</h1>\n'
-               f'<p class="small muted"><time datetime="{i["data"]}">{data_br(i["data"])}</time></p>\n</div>\n'
+               f'{assinado(i)}\n</div>\n'
                f'<article class="wrap"><div class="prose">\n<img class="artigo-capa" src="{i["capa"]}" alt="{e(i["alt"])}" width="1200" height="675">\n'
                f'{corpo(i["texto"], i["titulo"])}\n</div></article>\n'
-               f'<section><div class="wrap prose">\n<h2>Leia <span>também</span></h2>\n<ul>{outros}</ul>\n'
+               f'<section><div class="wrap prose">\n{leia_tambem(i)}\n'
                '<div class="actions"><a class="btn" href="/palestras/">Palestra Burnout Sem Lados</a><a class="btn ghost" href="/o-livro/">Conheça o livro</a></div>\n</div></section>')
+
+    # página inicial: o texto mais recente, na íntegra, com o "Leia também"
+    d = itens[0]
+    bloco = (f'<!-- artigo-destaque -->\n<section aria-labelledby="t-artigo"><div class="wrap prose">\n'
+             f'<p class="kicker">Artigo em destaque</p>\n<h2 id="t-artigo">{e(d["titulo"])}</h2>\n{assinado(d)}\n'
+             f'{corpo(d["texto"], d["titulo"])}\n{leia_tambem(d)}\n'
+             '<p><a href="/artigos/">Todos os artigos →</a></p>\n</div></section>\n<!-- /artigo-destaque -->\n')
+    inicio = SITE / 'index.html'
+    t = inicio.read_text(encoding='utf-8')
+    if '<!-- artigo-destaque -->' in t:
+        t = re.sub(r'<!-- artigo-destaque -->.*?<!-- /artigo-destaque -->\n', lambda _: bloco, t, flags=re.S)
+    else:
+        t = t.replace('<section class="book-pitch"', bloco + '<section class="book-pitch"', 1)
+    inicio.write_text(t, encoding='utf-8')
 
     # menu: "Artigos" logo depois de "Leituras" em todas as páginas
     for p in SITE.rglob('*.html'):
