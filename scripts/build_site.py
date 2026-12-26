@@ -175,7 +175,7 @@ def page(path, title, desc, body, og='foto-palco.jpg', theme='', noindex=False, 
     url = BASE + ('/'+path+'/' if path else '/')
     schema = {'@context':'https://schema.org','@type':'WebPage','name':title,'description':desc,'url':url,'inLanguage':'pt-BR'}
     if not path:
-        schema = {'@context':'https://schema.org','@type':'Person','name':'Sérgio Missão','jobTitle':'Palestrante, mentor e consultor','url':BASE,'image':BASE+'/foto-palco.jpg','sameAs':['https://www.linkedin.com/in/missao','https://www.instagram.com/sergio.missao']}
+        schema = {'@context':'https://schema.org','@type':'Person','name':'Sérgio Missão','jobTitle':'Estratégia e Desenvolvimento','url':BASE,'image':BASE+'/foto-palco.jpg','sameAs':['https://www.linkedin.com/in/missao','https://www.instagram.com/sergio.missao']}
     robots = '<meta name="robots" content="noindex">' if noindex else ''
     markup = (f'<!doctype html>\n<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
               f'<title>{E(title)} | Sérgio Missão</title><meta name="description" content="{E(desc)}">{robots}<link rel="canonical" href="{url}"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="icon" type="image/png" sizes="512x512" href="/favicon-512.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">'
