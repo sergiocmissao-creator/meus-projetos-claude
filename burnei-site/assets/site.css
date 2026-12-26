@@ -270,3 +270,12 @@ details.faq .src{font-size:13.5px;color:var(--muted);margin-top:10px}
 .dl-rodape{display:flex;flex-wrap:wrap;gap:8px 32px;align-items:center;justify-content:space-between;margin-top:24px}
 .dl-rodape .lead{margin:0;max-width:640px}
 .dl-rodape .actions{margin:0}
+
+/* Artigos */
+.artigo-card img,.artigo-capa{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:10px}
+.artigo-card img{margin-bottom:16px}
+.artigo-capa{margin:0 0 32px}
+.prose blockquote{border-left:4px solid var(--orange);padding-left:18px;margin:20px 0}
+article.wrap{padding-bottom:56px}
+.prose p{margin-top:14px}
+.wrap.page-head{padding-left:24px;padding-right:24px}

@@ -23,3 +23,7 @@ A página /gratidao/ é criptografada no navegador (AES-GCM); para editar, descr
 
 ## Cache (24/12/2026)
 - A Netlify manda o navegador guardar /assets/* por 7 dias. Ao mudar `assets/site.css`, `assets/site.js` ou trocar uma imagem de /assets mantendo o nome, atualize o `?v=AAAAMMDD` das referências em todas as páginas (hoje `?v=20261224`).
+
+## Artigos (26/12/2026)
+- `/artigos/` traz só textos sobre burnout, saúde mental, esgotamento, assédio e afins, na íntegra, sem nome do autor e sem link do LinkedIn.
+- Para incluir um texto: acrescentar em `SELECAO` no `scripts/build_burnei_artigos.py` e rodar `python3 scripts/build_burnei_artigos.py` (lê o `editorial.json` do site SM).
