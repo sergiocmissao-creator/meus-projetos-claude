@@ -30,3 +30,6 @@ A página /gratidao/ é criptografada no navegador (AES-GCM); para editar, descr
 - A home mostra o texto mais recente na íntegra. Todo texto termina com "Leia também" com os 2 mais recentes (fora o próprio).
 - Para incluir um texto: criar o `.md` em `scripts/burnei_textos/`, acrescentar em `SELECAO` no `scripts/build_burnei_artigos.py` e rodar `python3 scripts/build_burnei_artigos.py` (lê o `editorial.json` do site SM).
 - Capas (27/12/2026): toda foto de artigo leva a marca BURNEI! (logo sobre fundo branco) no canto inferior direito, aplicada pelo script. Foto própria do burnei fica em `scripts/burnei_capas/<slug>.jpg` (sem marca); sem ela, o script usa a imagem do `editorial.json`. O logo da marca é `scripts/burnei_capas/_marca-burnei.png`.
+
+## Palestras (27/12/2026)
+- A seção Burnout Sem Lados de `/palestras/` mostra a arte da palestra (`assets/img/palestra-burnout-sem-lados.jpg`, fósforo queimando nas duas pontas), logo abaixo da frase de abertura.
