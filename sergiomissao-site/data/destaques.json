@@ -37,13 +37,13 @@
   },
   "missaocoop": {
     "site": "missaocoop",
-    "rotulo": "MissãoCoop · Primeira turma em formação",
-    "titulo": "Representar: formação de coordenadores de núcleo e delegados",
-    "texto": "Escuta, comunicação, governança e mobilização para quem representa os associados. As vagas da primeira turma estão sendo formadas agora.",
-    "cta": "Quero participar da primeira turma",
-    "link": "https://missaocoop.com.br/solucoes/representar/",
+    "rotulo": "MissãoCoop · Janeiro esgotado · Fevereiro e março abertos",
+    "titulo": "Curso de Coordenadores de Núcleo",
+    "texto": "Prepare-se para representar a sua cooperativa e ajudar no desenvolvimento dela: escuta, comunicação, governança e mobilização dos associados.",
+    "cta": "Quero me inscrever",
+    "link": "https://missaocoop.com.br/formacoes/coordenadores-de-nucleo/inscricao/",
     "imagem": "https://missaocoop.com.br/assets/img/prod-representar-1024.webp",
-    "imagemAlt": "Imagem conceitual da formação Representar",
+    "imagemAlt": "Imagem conceitual do Curso de Coordenadores de Núcleo",
     "ajuste": "cover"
   },
   "aleatorio": [
@@ -65,6 +65,17 @@
       "texto": "Entrevista, avaliação de desempenho ou negociação: prepare-se pensando como quem decide, com critérios, perguntas e respostas definidos antes da conversa.",
       "cta": "Conhecer o método",
       "link": "/decisor-por-um-dia/",
+      "imagem": "",
+      "imagemAlt": "",
+      "ajuste": "cover"
+    },
+    {
+      "site": "burnei",
+      "rotulo": "Burnei · Artigos",
+      "titulo": "Artigos sobre burnout",
+      "texto": "Saúde mental, esgotamento e o trabalho como ele é: reflexões para quem lidera e para quem é liderado.",
+      "cta": "Ler os artigos",
+      "link": "https://burnei.com.br/artigos/",
       "imagem": "",
       "imagemAlt": "",
       "ajuste": "cover"
@@ -98,17 +109,6 @@
       "texto": "Desde 26 de maio de 2026, os fatores de risco psicossociais entram no gerenciamento de riscos ocupacionais. O que isso muda para trabalhadores, empresas e lideranças.",
       "cta": "Entender a NR-1",
       "link": "https://burnei.com.br/nr-1/",
-      "imagem": "",
-      "imagemAlt": "",
-      "ajuste": "cover"
-    },
-    {
-      "site": "burnei",
-      "rotulo": "Burnei · Guia",
-      "titulo": "Entenda o burnout",
-      "texto": "O que é, os sinais, as diferenças e quando procurar ajuda, com fontes oficiais.",
-      "cta": "Acessar o guia",
-      "link": "https://burnei.com.br/entenda-o-burnout/",
       "imagem": "",
       "imagemAlt": "",
       "ajuste": "cover"
