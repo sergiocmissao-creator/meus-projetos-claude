@@ -19,8 +19,8 @@ ASSINATURA = 'Redação BURNEI!'
 # titulo no editorial.json, slug, resumo (frase do próprio texto), capa, texto alternativo
 SELECAO = [
     ('Por que tanta gente boa adoece fazendo um trabalho em que acredita?', 'por-que-tanta-gente-boa-adoece',
-     'Sustentável é o que dura… e nada dura feito por pessoas esgotadas.', 'vinculo.svg',
-     'Dois círculos entrelaçados'),
+     'Sustentável é o que dura… e nada dura feito por pessoas esgotadas.', 'por-que-tanta-gente-boa-adoece.jpg',
+     None),
     ('Burnout não é doença!', 'burnout-nao-e-doenca',
      'Pelo menos, não para a OMS. Isso não diminui o problema.', 'contexto.svg',
      'O código QD85 da CID-11'),
