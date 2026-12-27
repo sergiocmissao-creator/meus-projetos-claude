@@ -232,7 +232,7 @@ talks = [
   'learning':['Reconhecer situações que merecem uma conversa sobre pressão e limites','Distinguir responsabilidades da liderança e da equipe','Formular perguntas para discutir práticas de trabalho e expectativas'],
   'duration':'60 a 90 minutos, ajustável à programação do evento.',
   'formats':'Palestra para eventos corporativos, SIPAT, convenções e encontros de liderança.',
-  'img':'img/palestras/burnout-sem-lados.jpg','alt':'Burnout Sem Lados: o equilíbrio entre resultados, saúde e responsabilidade compartilhada'},
+  'img':'img/palestras/burnout-sem-lados.jpg','alt':'Burnout Sem Lados: um palito de fósforo queimando nas duas pontas e a pergunta: quando os dois lados pressionam, o que sobra no meio?'},
  {'slug':'desaprenda-a-liderar','title':'Desaprenda a Liderar','tag':'Liderança além do cargo','intro':'O que trouxe você até a liderança pode estar dificultando o seu próximo passo como líder.',
   'public':'Diretores, gerentes, coordenadores, líderes recém-promovidos, futuros sucessores e profissionais de RH e educação corporativa.',
   'short':'Gestores e novos líderes',
