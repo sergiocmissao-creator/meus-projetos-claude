@@ -347,3 +347,4 @@ figure.ilus figcaption{position:absolute;right:10px;bottom:10px;padding:3px 10px
 #reserva[hidden]{display:none}
 #reserva input[type=radio]{width:auto;min-height:0;margin:0 .4rem 0 0;vertical-align:middle}
 #reserva fieldset label{display:inline-block;margin-right:1.5rem}
+#metodos[hidden]{display:none}#aplicar-cupom{margin-top:8px;justify-self:start;align-self:flex-start}

@@ -21,16 +21,35 @@
     }).catch(function () { aviso('Não foi possível carregar os horários.'); });
   }
   // o valor só aparece depois que a pessoa escolhe o horário
-  $('f-inicio').addEventListener('change', function () {
-    $('valor').textContent = this.value ? 'Sessão de 50 minutos: ' + (dados.valor / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }) +
-      '. O horário fica reservado por ' + dados.prazoMin + ' minutos enquanto você paga.' : '';
+  var comCupom = null; // valor com desconto, conferido pelo servidor
+  function reais(c) { return (c / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }); }
+  function mostrarValor() {
+    var gratis = comCupom === 0;
+    $('metodos').hidden = gratis;
+    $('reserva').querySelector('[type=submit]').textContent = gratis ? 'Reservar' : 'Reservar e pagar';
+    $('valor').textContent = !$('f-inicio').value ? '' : 'Sessão de 50 minutos: ' +
+      (comCupom === null ? reais(dados.valor) : reais(comCupom) + ' (com cupom; sem cupom, ' + reais(dados.valor) + ')') + '.' +
+      (gratis ? '' : ' O horário fica reservado por ' + dados.prazoMin + ' minutos enquanto você paga.');
+  }
+  $('f-inicio').addEventListener('change', mostrarValor);
+  $('f-cupom').addEventListener('input', function () { comCupom = null; $('cupom-aviso').textContent = ''; if (dados) mostrarValor(); });
+  $('aplicar-cupom').addEventListener('click', function () {
+    var codigo = $('f-cupom').value.trim();
+    if (!codigo || !dados) return;
+    $('cupom-aviso').textContent = 'Conferindo o cupom…';
+    chamar({ acao: 'cupom', cupom: codigo }).then(function (r) {
+      comCupom = r.ok ? r.valor : null;
+      $('cupom-aviso').textContent = r.ok ? 'Cupom aplicado.' + ($('f-inicio').value ? '' : ' Escolha o horário para ver o valor.') : r.erro;
+      mostrarValor();
+    }).catch(function () { $('cupom-aviso').textContent = 'Não foi possível conferir o cupom.'; });
   });
   $('reserva').addEventListener('submit', function (e) {
     e.preventDefault();
-    var botao = this.querySelector('button'); botao.disabled = true; aviso('Reservando…');
+    var botao = this.querySelector('[type=submit]'); botao.disabled = true; aviso('Reservando…');
     chamar({ acao: 'reservar', inicio: $('f-inicio').value, nome: $('f-nome').value, email: $('f-email').value,
-      metodo: this.querySelector('[name=metodo]:checked').value }).then(function (r) {
+      cupom: $('f-cupom').value, metodo: this.querySelector('[name=metodo]:checked').value }).then(function (r) {
       if (!r.ok) { botao.disabled = false; aviso(r.erro); return listar().then(function () { aviso(r.erro); }); }
+      if (r.gratis) return fim('Reserva confirmada. O convite com o link do Meet vai para o seu e-mail.');
       reserva = r;
       return scriptStripe().then(function () {
         stripe = Stripe(dados.chave);

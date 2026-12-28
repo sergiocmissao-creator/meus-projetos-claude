@@ -23,6 +23,7 @@ function doGet() {
 function doPost(e) {
   try {
     var d = JSON.parse(e.postData.contents);
+    if (d.acao === 'cupom') return json_(comTrava_(function () { return consultarCupom_(d.cupom, new Date()); }));
     if (d.acao === 'reservar') return json_(comTrava_(function () { return reservar_(d, new Date()); }));
     if (d.acao === 'status') return json_(comTrava_(function () { return status_(d.id, new Date()); }));
     return json_({ ok: false, erro: 'Pedido inválido.' });
@@ -35,6 +36,7 @@ function doPost(e) {
 /* Gatilho de 1 em 1 minuto: confirma o que foi pago e libera o que venceu. */
 function expirar() {
   comTrava_(function () {
+    gerarCodigos_();
     pendentes_().forEach(function (ev) {
       try { verificar_(ev, new Date()); } catch (err) { console.error(ev.id + ': ' + err); }
     });
@@ -45,6 +47,80 @@ function expirar() {
 function instalar() {
   ScriptApp.getProjectTriggers().forEach(function (t) { ScriptApp.deleteTrigger(t); });
   ScriptApp.newTrigger('expirar').timeBased().everyMinutes(1).create();
+  criarPlanilha_();
+}
+
+/* Cupons: uma linha por cupom na planilha. Basta preencher Desconto e Validade;
+   o código aparece sozinho em até 1 minuto. Colunas F a H são do sistema. */
+var COL = { CODIGO: 0, DESCONTO: 1, VALIDADE: 2, PARA: 3, OBS: 4, USADO_EM: 5, USADO_POR: 6, EVENTO: 7 };
+
+function criarPlanilha_() {
+  if (prop_('CUPONS_ID')) return;
+  var p = SpreadsheetApp.create('Cupons de desconto (reserva do site)');
+  var aba = p.getSheets()[0];
+  aba.appendRow(['Código', 'Desconto (ex.: 20% ou 100)', 'Válido até (dd/mm/aaaa)', 'Só para o e-mail (opcional)',
+    'Observação', 'Usado em', 'Usado por', 'Reserva']);
+  aba.setFrozenRows(1);
+  PropertiesService.getScriptProperties().setProperty('CUPONS_ID', p.getId());
+}
+
+function aba_() {
+  var id = prop_('CUPONS_ID');
+  return id ? SpreadsheetApp.openById(id).getSheets()[0] : null;
+}
+
+function gerarCodigos_() {
+  var aba = aba_();
+  if (!aba) return;
+  aba.getDataRange().getDisplayValues().forEach(function (l, i) {
+    if (i && !l[COL.CODIGO] && l[COL.DESCONTO] && l[COL.VALIDADE])
+      aba.getRange(i + 1, COL.CODIGO + 1).setValue('SM-' + Utilities.getUuid().replace(/-/g, '').slice(0, 8).toUpperCase());
+  });
+}
+
+function acharCupom_(codigo) {
+  var aba = aba_(), alvo = String(codigo || '').trim().toUpperCase();
+  if (!aba || !alvo) return null;
+  var linhas = aba.getDataRange().getDisplayValues();
+  for (var i = 1; i < linhas.length; i++)
+    if (linhas[i][COL.CODIGO].trim().toUpperCase() === alvo) return { aba: aba, linha: i + 1, c: linhas[i] };
+  return null;
+}
+
+/* Devolve o valor com desconto, ou o motivo da recusa. */
+function avaliarCupom_(codigo, agora, email) {
+  var a = acharCupom_(codigo), invalido = { ok: false, erro: 'Cupom inválido.' };
+  if (!a) return invalido;
+  if (a.c[COL.USADO_EM]) return { ok: false, erro: 'Este cupom já foi usado.' };
+  if (a.c[COL.EVENTO] && reservaExiste_(a.c[COL.EVENTO]))
+    return { ok: false, erro: 'Este cupom está em uma reserva aguardando pagamento.' };
+  var data = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(a.c[COL.VALIDADE].trim());
+  if (!data) return invalido; // sem validade legível o cupom não vale
+  var fimDoDia = new Date(data[3] + '-' + ('0' + data[2]).slice(-2) + '-' + ('0' + data[1]).slice(-2) + 'T23:59:59-03:00');
+  if (!(agora <= fimDoDia)) return { ok: false, erro: 'Este cupom venceu.' };
+  var para = a.c[COL.PARA].trim().toLowerCase();
+  if (para && email !== undefined && para !== email) return { ok: false, erro: 'Este cupom é de outro e-mail.' };
+  var t = a.c[COL.DESCONTO].replace(/R\$|\s/g, ''), pct = /%$/.test(t);
+  var n = Number(t.replace('%', '').replace(/\./g, '').replace(',', '.'));
+  if (!(n > 0) || (pct && n > 100)) return invalido;
+  var valor = CONFIG.VALOR_CENTAVOS - Math.round(pct ? CONFIG.VALOR_CENTAVOS * n / 100 : n * 100);
+  if (valor < 50) valor = 0; // a Stripe não cobra menos de R$ 0,50
+  return { ok: true, valor: valor, cupom: a };
+}
+
+function consultarCupom_(codigo, agora) {
+  var r = avaliarCupom_(codigo, agora);
+  return r.ok ? { ok: true, valor: r.valor } : r;
+}
+
+function reservaExiste_(id) {
+  try { return Calendar.Events.get(CONFIG.AGENDA, id).status !== 'cancelled'; }
+  catch (err) { if (/404|not found/i.test(String(err))) return false; throw err; }
+}
+
+function marcar_(a, coluna, texto) {
+  // apóstrofo: o texto digitado pela pessoa nunca vira fórmula
+  a.aba.getRange(a.linha, coluna + 1).setValue(texto ? "'" + texto : '');
 }
 
 function horariosLivres_(agora) {
@@ -83,8 +159,16 @@ function reservar_(d, agora) {
   if (abertas.length >= CONFIG.MAX_PENDENTES) return { ok: false, erro: 'Muitas reservas em andamento. Tente em alguns minutos.' };
   if (horariosLivres_(agora).indexOf(d.inicio) < 0) return { ok: false, erro: 'Esse horário acabou de ser ocupado. Escolha outro.' };
 
+  var valor = CONFIG.VALOR_CENTAVOS, cupom = null;
+  if (String(d.cupom || '').trim()) {
+    var c = avaliarCupom_(d.cupom, agora, email);
+    if (!c.ok) return c;
+    valor = c.valor; cupom = c.cupom;
+  }
+
   var ini = new Date(d.inicio), expira = new Date(agora.getTime() + CONFIG.PRAZO_MIN * 60000);
-  var props = { estado: 'pendente', expira: expira.toISOString(), email: email, nome: nome };
+  var props = { estado: 'pendente', expira: expira.toISOString(), email: email, nome: nome, valor: String(valor) };
+  if (cupom) props.cupom = cupom.c[COL.CODIGO];
   var ev = Calendar.Events.insert({
     summary: 'Aguardando pagamento: ' + nome,
     start: { dateTime: ini.toISOString() }, end: { dateTime: fim_(ini).toISOString() },
@@ -93,7 +177,12 @@ function reservar_(d, agora) {
 
   var pi;
   try {
-    var dados = { amount: CONFIG.VALOR_CENTAVOS, currency: 'brl', 'payment_method_types[0]': d.metodo,
+    if (cupom) marcar_(cupom, COL.EVENTO, ev.id);
+    if (!valor) {
+      confirmar_(ev, null);
+      return { ok: true, id: ev.id, gratis: true };
+    }
+    var dados = { amount: valor, currency: 'brl', 'payment_method_types[0]': d.metodo,
       description: 'Sessão de 50 minutos', receipt_email: email, 'metadata[evento]': ev.id };
     if (d.metodo === 'pix') dados['payment_method_options[pix][expires_after_seconds]'] = CONFIG.PRAZO_MIN * 60;
     pi = stripe_('post', 'payment_intents', dados);
@@ -103,7 +192,7 @@ function reservar_(d, agora) {
     Calendar.Events.remove(CONFIG.AGENDA, ev.id);
     throw err;
   }
-  return { ok: true, id: ev.id, segredo: pi.client_secret, expira: props.expira };
+  return { ok: true, id: ev.id, segredo: pi.client_secret, expira: props.expira, valor: valor };
 }
 
 function status_(id, agora) {
@@ -128,12 +217,18 @@ function verificar_(ev, agora) {
 }
 
 function confirmar_(ev, pi) {
-  if (pi.amount_received < CONFIG.VALOR_CENTAVOS) throw new Error('Valor recebido menor que o da sessão: ' + pi.id);
   var p = ev.extendedProperties.private;
+  var valor = p.valor === undefined ? CONFIG.VALOR_CENTAVOS : Number(p.valor);
+  if (pi && pi.amount_received < valor) throw new Error('Valor recebido menor que o da sessão: ' + pi.id);
+  var a = p.cupom ? acharCupom_(p.cupom) : null;
+  if (a) {
+    marcar_(a, COL.USADO_EM, new Date().toLocaleString('pt-BR'));
+    marcar_(a, COL.USADO_POR, p.email);
+  }
   p.estado = 'pago';
   Calendar.Events.patch({
     summary: 'Sessão de 50 minutos: ' + p.nome,
-    description: 'Pagamento confirmado pela Stripe (' + pi.id + ').',
+    description: (pi ? 'Pagamento confirmado pela Stripe (' + pi.id + ').' : 'Sem cobrança.') + (p.cupom ? ' Cupom: ' + p.cupom : ''),
     attendees: [{ email: p.email }],
     conferenceData: { createRequest: { requestId: ev.id, conferenceSolutionKey: { type: 'hangoutsMeet' } } },
     extendedProperties: { private: p }

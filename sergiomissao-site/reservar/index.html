@@ -7,7 +7,8 @@
 <p class="preco" id="valor"></p>
 <div class="field"><label for="f-nome">Nome</label><input id="f-nome" required maxlength="80"></div>
 <div class="field"><label for="f-email">E-mail</label><input id="f-email" type="email" required></div>
-<fieldset class="field"><legend>Pagamento</legend><label><input type="radio" name="metodo" value="pix" checked> Pix</label> <label><input type="radio" name="metodo" value="card"> Cartão de crédito</label></fieldset>
+<div class="field"><label for="f-cupom">Cupom de desconto (opcional)</label><input id="f-cupom" maxlength="40" autocomplete="off" autocapitalize="characters"><button class="button" type="button" id="aplicar-cupom">Aplicar cupom</button><p id="cupom-aviso" role="status"></p></div>
+<fieldset class="field" id="metodos"><legend>Pagamento</legend><label><input type="radio" name="metodo" value="pix" checked> Pix</label> <label><input type="radio" name="metodo" value="card"> Cartão de crédito</label></fieldset>
 <button class="button" type="submit">Reservar e pagar</button>
 </form>
 <div id="pagar" hidden><div id="pagamento"></div><button class="button" id="pagar-botao" type="button">Pagar</button></div>
