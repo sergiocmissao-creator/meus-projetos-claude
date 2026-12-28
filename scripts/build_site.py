@@ -205,7 +205,7 @@ def field(name, label, required=False, kind='text', placeholder='', options=None
     return f'<div class="field"><label for="{fid}">{E(label)}{mark}</label>{ctl}{hint_html}</div>'
 
 def form(name, fields, submit, purpose):
-    return (f'<form class="form" name="{name}" method="POST" action="/obrigado/" data-netlify="true" netlify-honeypot="bot-field">'
+    return (f'<form class="form" name="{name}" method="POST" action="/obrigado/" data-netlify="true" netlify-honeypot="bot-field" data-form-version="2">'
             f'<input type="hidden" name="form-name" value="{name}">'
             '<p class="honeypot" hidden><label>Não preencha este campo: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>'
             '<p class="form-note">Campos com <span class="req">*</span> são obrigatórios. '+E(purpose)+'</p>'
