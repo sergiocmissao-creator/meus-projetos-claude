@@ -3,6 +3,8 @@
    Segredos ficam em Propriedades do script: STRIPE_SECRET e STRIPE_PUBLICAVEL. */
 var CONFIG = {
   VALOR_CENTAVOS: 44500,
+  PRODUTO: 'Mentoria',                    // o que esta página vende
+  SIGLAS: { 'Mentoria': 'MEN', 'Treinamento': 'TRE', 'Palestra': 'PAL', 'Consultoria': 'CON' },
   PRAZO_MIN: 10,
   DURACAO_MIN: 50,
   DIAS: [1, 2, 3, 4, 5],                  // segunda a sexta (conferir)
@@ -23,7 +25,7 @@ function doGet() {
 function doPost(e) {
   try {
     var d = JSON.parse(e.postData.contents);
-    if (d.acao === 'cupom') return json_(comTrava_(function () { return consultarCupom_(d.cupom, new Date()); }));
+    if (d.acao === 'cupom') return json_(comTrava_(function () { return consultarCupom_(d.cupom, d.dono, new Date()); }));
     if (d.acao === 'reservar') return json_(comTrava_(function () { return reservar_(d, new Date()); }));
     if (d.acao === 'status') return json_(comTrava_(function () { return status_(d.id, new Date()); }));
     return json_({ ok: false, erro: 'Pedido inválido.' });
@@ -50,18 +52,22 @@ function instalar() {
   criarPlanilha_();
 }
 
-/* Cupons: uma linha por cupom na planilha. Basta preencher Desconto e Validade;
-   o código aparece sozinho em até 1 minuto. Colunas F a H são do sistema. */
-var COL = { CODIGO: 0, DESCONTO: 1, VALIDADE: 2, PARA: 3, OBS: 4, USADO_EM: 5, USADO_POR: 6, EVENTO: 7 };
+/* Cupons: uma linha por cupom na planilha. Preencher Produto, Desconto, Validade e o dono
+   (e-mail, CPF ou CNPJ); o código (SIGLA-8 caracteres) aparece sozinho em até 1 minuto.
+   Colunas G a I são do sistema. */
+var COL = { CODIGO: 0, PRODUTO: 1, DESCONTO: 2, VALIDADE: 3, DONO: 4, OBS: 5, USADO_EM: 6, USADO_POR: 7, EVENTO: 8 };
 
 function criarPlanilha_() {
-  if (prop_('CUPONS_ID')) return;
-  var p = SpreadsheetApp.create('Cupons de desconto (reserva do site)');
+  var id = prop_('CUPONS_ID');
+  var p = id ? SpreadsheetApp.openById(id) : SpreadsheetApp.create('Cupons de desconto (reserva do site)');
+  if (!id) PropertiesService.getScriptProperties().setProperty('CUPONS_ID', p.getId());
   var aba = p.getSheets()[0];
-  aba.appendRow(['Código', 'Desconto (ex.: 20% ou 100)', 'Válido até (dd/mm/aaaa)', 'Só para o e-mail (opcional)',
-    'Observação', 'Usado em', 'Usado por', 'Reserva']);
+  aba.getRange(1, 1, 1, 9).setValues([['Código', 'Produto', 'Desconto (ex.: 20% ou 100)', 'Válido até (dd/mm/aaaa)', 'Dono: e-mail, CPF ou CNPJ',
+    'Observação', 'Usado em', 'Usado por', 'Reserva']]);
+  aba.getRange('C:E').setNumberFormat('@'); // texto puro: não perde zeros do CPF
+  aba.getRange('B2:B500').setDataValidation(SpreadsheetApp.newDataValidation()
+    .requireValueInList(Object.keys(CONFIG.SIGLAS), true).setAllowInvalid(false).build());
   aba.setFrozenRows(1);
-  PropertiesService.getScriptProperties().setProperty('CUPONS_ID', p.getId());
 }
 
 function aba_() {
@@ -73,8 +79,9 @@ function gerarCodigos_() {
   var aba = aba_();
   if (!aba) return;
   aba.getDataRange().getDisplayValues().forEach(function (l, i) {
-    if (i && !l[COL.CODIGO] && l[COL.DESCONTO] && l[COL.VALIDADE])
-      aba.getRange(i + 1, COL.CODIGO + 1).setValue('SM-' + Utilities.getUuid().replace(/-/g, '').slice(0, 8).toUpperCase());
+    var sigla = CONFIG.SIGLAS[l[COL.PRODUTO]];
+    if (i && !l[COL.CODIGO] && sigla && l[COL.DESCONTO] && l[COL.VALIDADE] && l[COL.DONO])
+      aba.getRange(i + 1, COL.CODIGO + 1).setValue(sigla + '-' + Utilities.getUuid().replace(/-/g, '').slice(0, 8).toUpperCase());
   });
 }
 
@@ -87,10 +94,24 @@ function acharCupom_(codigo) {
   return null;
 }
 
+/* E-mail em minúsculas; CPF/CNPJ sem pontuação (o CNPJ novo pode ter letras). */
+function identificacao_(v) {
+  var t = String(v || '').trim();
+  if (t.indexOf('@') >= 0) return t.toLowerCase();
+  t = t.replace(/[.\-\/\s]/g, '').toUpperCase();
+  return /^(\d{11}|[0-9A-Z]{12}\d{2})$/.test(t) ? t : '';
+}
+
 /* Devolve o valor com desconto, ou o motivo da recusa. */
-function avaliarCupom_(codigo, agora, email) {
+function avaliarCupom_(codigo, dono, agora) {
   var a = acharCupom_(codigo), invalido = { ok: false, erro: 'Cupom inválido.' };
-  if (!a) return invalido;
+  var id = identificacao_(dono);
+  // mesma resposta para código errado ou dono errado: não revela qual dos dois falhou
+  if (!a || !id || identificacao_(a.c[COL.DONO]) !== id)
+    return { ok: false, erro: 'Cupom ou identificação não conferem.' };
+  var produto = a.c[COL.PRODUTO];
+  if (produto !== CONFIG.PRODUTO || a.c[COL.CODIGO].toUpperCase().indexOf(CONFIG.SIGLAS[produto] + '-') !== 0)
+    return { ok: false, erro: 'Este cupom não vale para este serviço.' };
   if (a.c[COL.USADO_EM]) return { ok: false, erro: 'Este cupom já foi usado.' };
   if (a.c[COL.EVENTO] && reservaExiste_(a.c[COL.EVENTO]))
     return { ok: false, erro: 'Este cupom está em uma reserva aguardando pagamento.' };
@@ -98,8 +119,6 @@ function avaliarCupom_(codigo, agora, email) {
   if (!data) return invalido; // sem validade legível o cupom não vale
   var fimDoDia = new Date(data[3] + '-' + ('0' + data[2]).slice(-2) + '-' + ('0' + data[1]).slice(-2) + 'T23:59:59-03:00');
   if (!(agora <= fimDoDia)) return { ok: false, erro: 'Este cupom venceu.' };
-  var para = a.c[COL.PARA].trim().toLowerCase();
-  if (para && email !== undefined && para !== email) return { ok: false, erro: 'Este cupom é de outro e-mail.' };
   var t = a.c[COL.DESCONTO].replace(/R\$|\s/g, ''), pct = /%$/.test(t);
   var n = Number(t.replace('%', '').replace(/\./g, '').replace(',', '.'));
   if (!(n > 0) || (pct && n > 100)) return invalido;
@@ -108,8 +127,8 @@ function avaliarCupom_(codigo, agora, email) {
   return { ok: true, valor: valor, cupom: a };
 }
 
-function consultarCupom_(codigo, agora) {
-  var r = avaliarCupom_(codigo, agora);
+function consultarCupom_(codigo, dono, agora) {
+  var r = avaliarCupom_(codigo, dono, agora);
   return r.ok ? { ok: true, valor: r.valor } : r;
 }
 
@@ -161,7 +180,7 @@ function reservar_(d, agora) {
 
   var valor = CONFIG.VALOR_CENTAVOS, cupom = null;
   if (String(d.cupom || '').trim()) {
-    var c = avaliarCupom_(d.cupom, agora, email);
+    var c = avaliarCupom_(d.cupom, d.dono, agora);
     if (!c.ok) return c;
     valor = c.valor; cupom = c.cupom;
   }
@@ -182,9 +201,9 @@ function reservar_(d, agora) {
       confirmar_(ev, null);
       return { ok: true, id: ev.id, gratis: true };
     }
-    var dados = { amount: valor, currency: 'brl', 'payment_method_types[0]': d.metodo,
+    var dados = { amount: String(valor), currency: 'brl', 'allowed_payment_method_types[0]': d.metodo,
       description: 'Sessão de 50 minutos', receipt_email: email, 'metadata[evento]': ev.id };
-    if (d.metodo === 'pix') dados['payment_method_options[pix][expires_after_seconds]'] = CONFIG.PRAZO_MIN * 60;
+    if (d.metodo === 'pix') dados['payment_method_options[pix][expires_after_seconds]'] = String(CONFIG.PRAZO_MIN * 60);
     pi = stripe_('post', 'payment_intents', dados);
     props.pi = pi.id;
     Calendar.Events.patch({ extendedProperties: { private: props } }, CONFIG.AGENDA, ev.id);

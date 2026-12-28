@@ -25,7 +25,7 @@ var UrlFetchApp = { fetch: function (url, o) {
 } };
 var LockService = { getScriptLock: function () { return { waitLock: function () {}, releaseLock: function () {} }; } };
 var PropertiesService = { getScriptProperties: function () { return { getProperty: function () { return 'x'; } }; } };
-var cupons = [['Código','Desconto','Validade','Para','Obs','Usado em','Usado por','Reserva']];
+var cupons = [['Código','Produto','Desconto','Validade','Dono','Obs','Usado em','Usado por','Reserva']];
 var folha = {
   getDataRange: function () { return { getDisplayValues: function () { return cupons.map(function (l) { return l.slice(); }); } }; },
   getRange: function (l, c) { return { setValue: function (v) { cupons[l - 1][c - 1] = String(v).replace(/^'/, ''); } }; }
@@ -44,7 +44,7 @@ function pedir(i, email, metodo) { return reservar_({ inicio: livres[i], nome: '
 
 var a = pedir(0, 'a@ex.com');
 ok(a.ok && Object.keys(eventos).length === 1, 'reserva bloqueia o horário');
-ok(intents[eventos[a.id].extendedProperties.private.pi].dados['payment_method_options[pix][expires_after_seconds]'] === 600, 'Pix vence em 10 min');
+ok(intents[eventos[a.id].extendedProperties.private.pi].dados['payment_method_options[pix][expires_after_seconds]'] === '600', 'Pix vence em 10 min');
 ok(!pedir(0, 'b@ex.com').ok, 'mesmo horário não é vendido duas vezes');
 ok(!pedir(1, 'a@ex.com').ok, 'um pendente por e-mail');
 ok(status_(a.id, agora).estado === 'pendente', 'sem pagamento segue pendente');
@@ -69,29 +69,39 @@ pedir(2, 'e@ex.com'); pedir(3, 'f@ex.com');
 ok(!pedir(4, 'g@ex.com').ok, 'limite de reservas pendentes');
 // cupons
 eventos = {}; ocupados = [];
-function linha(cod, desc, val, para) { cupons.push([cod, desc, val, para || '', '', '', '', '']); return cupons[cupons.length - 1]; }
+function linha(cod, desc, val, para) { cupons.push([cod ? 'MEN-' + cod : '', 'Mentoria', desc, val, para === undefined ? 'dono@ex.com' : para, '', '', '', '']); return cupons[cupons.length - 1]; }
 var vinte = linha('VINTE', '20%', '31/01/2027'), cem = linha('TUDO', '100%', '31/01/2027');
 linha('VELHO', '20%', '27/12/2026'); linha('SEMDATA', '20%', ''); linha('HOJE', 'R$ 100,00', '28/12/2026'); linha('DELA', '10%', '31/01/2027', 'ana@ex.com');
 var novo = linha('', '10%', '31/01/2027'); expirar();
-ok(novo[0] === 'SM-ABCD1234', 'código é gerado sozinho');
-function comCupom(i, email, cupom, quando) { return reservar_({ inicio: livres[i], nome: 'Teste', email: email, metodo: 'pix', cupom: cupom }, quando || agora); }
-ok(consultarCupom_('vinte', agora).valor === 35600, '20% de desconto, sem diferenciar maiúsculas');
-ok(consultarCupom_('HOJE', agora).valor === 34500, 'desconto em reais, vale no último dia');
-ok(!consultarCupom_('VELHO', agora).ok, 'vencido é recusado');
-ok(!consultarCupom_('SEMDATA', agora).ok, 'sem validade é recusado');
-ok(!consultarCupom_('NADA', agora).ok, 'inexistente é recusado');
-ok(!comCupom(0, 'b@ex.com', 'DELA').ok && Object.keys(eventos).length === 0, 'cupom de outro e-mail não reserva');
-var h = comCupom(0, 'h@ex.com', 'VINTE');
-ok(h.ok && intents[eventos[h.id].extendedProperties.private.pi].dados.amount === 35600, 'cobra o valor com desconto');
-ok(!comCupom(1, 'i@ex.com', 'VINTE').ok, 'cupom preso não serve para outra pessoa');
+ok(novo[0] === 'MEN-ABCD1234', 'código é gerado sozinho');
+function comCupom(i, email, cupom, quando) { return reservar_({ inicio: livres[i], nome: 'Teste', email: email, metodo: 'pix', cupom: cupom, dono: 'dono@ex.com' }, quando || agora); }
+ok(consultarCupom_('men-vinte', 'dono@ex.com', agora).valor === 35600, '20% de desconto, sem diferenciar maiúsculas');
+ok(consultarCupom_('MEN-HOJE', 'dono@ex.com', agora).valor === 34500, 'desconto em reais, vale no último dia');
+ok(!consultarCupom_('MEN-VELHO', 'dono@ex.com', agora).ok, 'vencido é recusado');
+ok(!consultarCupom_('MEN-SEMDATA', 'dono@ex.com', agora).ok, 'sem validade é recusado');
+ok(!consultarCupom_('MEN-NADA', 'dono@ex.com', agora).ok, 'inexistente é recusado');
+ok(!comCupom(0, 'b@ex.com', 'MEN-DELA').ok && Object.keys(eventos).length === 0, 'cupom de outro dono não reserva');
+ok(consultarCupom_('MEN-DELA', ' Ana@Ex.com ', agora).ok, 'dono por e-mail');
+linha('CPF', '10%', '31/01/2027', '012.345.678-90'); linha('CNPJ', '10%', '31/01/2027', '12.ABC.345/0001-90'); linha('SEMDONO', '10%', '31/01/2027', '');
+ok(consultarCupom_('MEN-CPF', '01234567890', agora).ok, 'dono por CPF, com ou sem pontuação');
+ok(consultarCupom_('MEN-CNPJ', '12abc345000190', agora).ok, 'dono por CNPJ, inclusive com letras');
+ok(!consultarCupom_('MEN-CPF', '11111111111', agora).ok && !consultarCupom_('MEN-CPF', '', agora).ok, 'CPF errado ou vazio é recusado');
+ok(!consultarCupom_('MEN-SEMDONO', '', agora).ok, 'cupom sem dono não vale');
+var h = comCupom(0, 'h@ex.com', 'MEN-VINTE');
+ok(h.ok && intents[eventos[h.id].extendedProperties.private.pi].dados.amount === '35600', 'cobra o valor com desconto');
+ok(!comCupom(1, 'i@ex.com', 'MEN-VINTE').ok, 'cupom preso não serve para outra pessoa');
 status_(h.id, depois);
-ok(consultarCupom_('VINTE', depois).ok, 'sem pagamento, o cupom volta a valer');
-var k = comCupom(1, 'k@ex.com', 'VINTE'), pik = intents[eventos[k.id].extendedProperties.private.pi];
+ok(consultarCupom_('MEN-VINTE', 'dono@ex.com', depois).ok, 'sem pagamento, o cupom volta a valer');
+var k = comCupom(1, 'k@ex.com', 'MEN-VINTE'), pik = intents[eventos[k.id].extendedProperties.private.pi];
 pik.status = 'succeeded'; pik.amount_received = 35600;
-ok(status_(k.id, agora).estado === 'pago' && vinte[5] !== '' && vinte[6] === 'k@ex.com', 'pago baixa o cupom');
+ok(status_(k.id, agora).estado === 'pago' && vinte[6] !== '' && vinte[7] === 'k@ex.com', 'pago baixa o cupom');
 delete eventos[k.id];
-ok(!consultarCupom_('VINTE', agora).ok, 'usado continua usado mesmo se o evento for apagado');
-var z = comCupom(2, 'z@ex.com', 'TUDO');
-ok(z.gratis && eventos[z.id].extendedProperties.private.estado === 'pago' && cem[5] !== '', '100% confirma sem cobrar');
-ok(!comCupom(3, 'y@ex.com', 'TUDO').ok, 'cupom de 100% não serve duas vezes');
+ok(!consultarCupom_('MEN-VINTE', 'dono@ex.com', agora).ok, 'usado continua usado mesmo se o evento for apagado');
+var z = comCupom(2, 'z@ex.com', 'MEN-TUDO');
+ok(z.gratis && eventos[z.id].extendedProperties.private.estado === 'pago' && cem[6] !== '', '100% confirma sem cobrar');
+ok(!comCupom(3, 'y@ex.com', 'MEN-TUDO').ok, 'cupom de 100% não serve duas vezes');
+var outro = linha('TREINO', '10%', '31/01/2027'); outro[0] = 'TRE-TREINO'; outro[1] = 'Treinamento';
+ok(!consultarCupom_('TRE-TREINO', 'dono@ex.com', agora).ok, 'cupom de outro produto é recusado');
+var troca = linha('TROCA', '10%', '31/01/2027'); troca[0] = 'PAL-TROCA';
+ok(!consultarCupom_('PAL-TROCA', 'dono@ex.com', agora).ok, 'sigla diferente do produto é recusada');
 print(falhas ? falhas + ' falha(s)' : 'todos passaram');

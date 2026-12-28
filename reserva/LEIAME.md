@@ -13,8 +13,11 @@ Ainda não publicada. Instalar em **modo de teste** primeiro.
 ## Cupons de desconto
 
 `instalar` cria a planilha "Cupons de desconto (reserva do site)" no Drive da conta contato@.
-Para criar um cupom, preencher em uma linha **Desconto** (`20%` ou `100`, em reais) e **Válido até** (`31/01/2027`).
-O código aparece em até 1 minuto. E-mail e observação são opcionais.
+Para criar um cupom, preencher em uma linha **Produto** (lista), **Desconto** (`20%` ou `100`, em reais), **Válido até** (`31/01/2027`)
+e o **Dono** (e-mail, CPF ou CNPJ). O código aparece em até 1 minuto. A pessoa precisa informar o código e o dono.
+
+Regra do código: `SIGLA-8 caracteres` (MEN mentoria, TRE treinamento, PAL palestra, CON consultoria). O cupom só vale no produto da linha.
+Hoje só a sessão de 50 minutos (Mentoria) tem pagamento online.
 
 - Uso único: fica preso enquanto a reserva aguarda pagamento, volta se o prazo acabar, e é baixado na confirmação.
 - Vale até 23:59 (Brasília) do dia informado. Sem validade, não vale.
