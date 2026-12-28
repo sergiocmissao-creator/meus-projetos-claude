@@ -111,4 +111,9 @@ var outro = linha('TREINO', '10%', '31/01/2027'); outro[0] = 'TRE-TREINO'; outro
 ok(!consultarCupom_('TRE-TREINO', 'dono@ex.com', agora).ok, 'cupom de outro produto é recusado');
 var troca = linha('TROCA', '10%', '31/01/2027'); troca[0] = 'PAL-TROCA';
 ok(!consultarCupom_('PAL-TROCA', 'dono@ex.com', agora).ok, 'sigla diferente do produto é recusada');
+eventos = {}; ocupados = [];
+var o = reservar_({ inicio: livres[5], nome: 'Teste', email: 'o@ex.com', metodo: 'pix', origem: 'missaocoop' }, agora);
+var x = reservar_({ inicio: livres[6], nome: 'Teste', email: 'x@ex.com', metodo: 'pix', origem: 'constructor' }, agora);
+ok(eventos[o.id].extendedProperties.private.origem === 'missaocoop.com.br', 'registra o site de origem');
+ok(x.ok && !eventos[x.id].extendedProperties.private.origem, 'origem desconhecida é ignorada');
 print(falhas ? falhas + ' falha(s)' : 'todos passaram');

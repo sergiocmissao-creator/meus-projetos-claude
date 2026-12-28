@@ -15,6 +15,7 @@ var CONFIG = {
   JANELA_DIAS: 15,                        // agenda no máximo 15 dias à frente
   MAX_PENDENTES: 3,                       // limita quem tentar travar a agenda sem pagar
   AGENDA: 'primary',
+  ORIGENS: { sm: 'sergiomissao.com.br', burnei: 'burnei.com.br', missaocoop: 'missaocoop.com.br' },
   SITE: 'https://sergiomissao.com.br/reservar/'
 };
 
@@ -194,6 +195,7 @@ function reservar_(d, agora) {
   var ini = new Date(d.inicio), expira = new Date(agora.getTime() + CONFIG.PRAZO_MIN * 60000);
   var props = { estado: 'pendente', expira: expira.toISOString(), email: email, nome: nome, valor: String(valor) };
   if (cupom) props.cupom = cupom.c[COL.CODIGO];
+  if (CONFIG.ORIGENS.hasOwnProperty(d.origem)) props.origem = CONFIG.ORIGENS[d.origem];
   var ev = Calendar.Events.insert({
     summary: 'Aguardando pagamento: ' + nome,
     start: { dateTime: ini.toISOString() }, end: { dateTime: fim_(ini).toISOString() },
@@ -253,7 +255,7 @@ function confirmar_(ev, pi) {
   p.estado = 'pago';
   Calendar.Events.patch({
     summary: 'Sessão de 50 minutos: ' + p.nome,
-    description: (pi ? 'Pagamento confirmado pela Stripe (' + pi.id + ').' : 'Sem cobrança.') + (p.cupom ? ' Cupom: ' + p.cupom : ''),
+    description: (pi ? 'Pagamento confirmado pela Stripe (' + pi.id + ').' : 'Sem cobrança.') + (p.cupom ? ' Cupom: ' + p.cupom : '') + (p.origem ? ' Veio de: ' + p.origem : ''),
     attendees: [{ email: p.email }],
     conferenceData: { createRequest: { requestId: ev.id, conferenceSolutionKey: { type: 'hangoutsMeet' } } },
     extendedProperties: { private: p }
