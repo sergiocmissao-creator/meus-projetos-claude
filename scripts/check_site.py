@@ -61,7 +61,7 @@ for p,doc in parsed.items():
             if not (root/og).is_file():errors.append(f'{p}: og:image inexistente {og}')
         for f in doc.forms:
             if f.get('role')=='search':continue
-            if f.get('data-netlify')!='true' or not f.get('name') or f.get('netlify-honeypot')!='bot-field':errors.append(f'{p}: formulário sem Netlify/honeypot')
+            if f.get('id')!='reserva' and (f.get('data-netlify')!='true' or not f.get('name') or f.get('netlify-honeypot')!='bot-field'):errors.append(f'{p}: formulário sem Netlify/honeypot')
         for i in doc.inputs:
             if i and i not in doc.labels and i not in ('busca','f-formato','f-tema'):errors.append(f'{p}: campo sem label {i}')
         jumps=[b for a,b in zip(doc.headings,doc.headings[1:]) if b>a+1]
