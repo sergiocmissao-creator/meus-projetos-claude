@@ -23,6 +23,8 @@ Hoje só a sessão de 50 minutos (Mentoria) tem pagamento online.
 - Vale até 23:59 (Brasília) do dia informado. Sem validade, não vale.
 - Desconto de 100% confirma o horário sem cobrança.
 
+Regras de horário: nada nas próximas 24h; entre 24h e 48h só o último horário vago do dia; no máximo 15 dias à frente.
+
 Conferir em `CONFIG`: dias, horários, datas bloqueadas, prazo (10 min) e valor.
 
 Testes sem rede: `jsc reserva/teste.js`.

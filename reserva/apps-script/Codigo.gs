@@ -10,8 +10,9 @@ var CONFIG = {
   DIAS: [1, 2, 3, 4, 5],                  // segunda a sexta (conferir)
   HORARIOS: ['17:00', '18:00', '19:00'],  // horário de Brasília (conferir)
   BLOQUEADOS: ['12-24', '12-25', '12-31', '01-01'],
-  ANTECEDENCIA_H: 24,
-  JANELA_DIAS: 21,
+  ANTECEDENCIA_H: 24,                     // nada nas próximas 24h
+  SO_ULTIMO_H: 48,                        // até 48h, só o último horário vago de cada dia
+  JANELA_DIAS: 15,                        // agenda no máximo 15 dias à frente
   MAX_PENDENTES: 3,                       // limita quem tentar travar a agenda sem pagar
   AGENDA: 'primary',
   SITE: 'https://sergiomissao.com.br/reservar/'
@@ -159,8 +160,13 @@ function horariosLivres_(agora) {
     timeMin: lista[0].toISOString(), timeMax: fim_(lista[lista.length - 1]).toISOString(),
     items: [{ id: CONFIG.AGENDA }]
   }).calendars[CONFIG.AGENDA].busy || [];
-  return lista.filter(function (ini) {
+  var livres = lista.filter(function (ini) {
     return !ocupado.some(function (o) { return ini < new Date(o.end) && fim_(ini) > new Date(o.start); });
+  });
+  var dia = function (d) { return new Date(d.getTime() - 3 * 3600000).toISOString().slice(0, 10); };
+  var perto = agora.getTime() + CONFIG.SO_ULTIMO_H * 3600000;
+  return livres.filter(function (ini) {
+    return ini.getTime() >= perto || !livres.some(function (o) { return o > ini && dia(o) === dia(ini); });
   }).map(function (ini) { return ini.toISOString(); });
 }
 

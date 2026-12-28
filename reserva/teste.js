@@ -40,6 +40,13 @@ var agora = new Date('2026-12-28T15:00:00-03:00'), depois = new Date(agora.getTi
 var livres = horariosLivres_(agora);
 ok(livres.length > 0 && !livres.some(function (h) { return /-12-31T|2027-01-01T/.test(h); }), 'não oferece feriados');
 ok(livres.indexOf('2026-12-28T20:00:00.000Z') < 0, 'respeita 24h de antecedência');
+var diaria = function (l, d) { return l.filter(function (h) { return h.indexOf(d) === 0; }).length; };
+ok(diaria(livres, '2026-12-29') === 1 && livres[0] === '2026-12-29T22:00:00.000Z', 'entre 24h e 48h só o último horário');
+ok(diaria(livres, '2026-12-30') === 3, 'depois de 48h todos os horários');
+ok(livres[livres.length - 1] <= '2027-01-12T23:59' && diaria(livres, '2027-01-12') === 3, 'no máximo 15 dias à frente');
+ocupados = [{ start: '2026-12-29T22:00:00.000Z', end: '2026-12-29T22:50:00.000Z' }];
+ok(horariosLivres_(agora)[0] === '2026-12-29T21:00:00.000Z', 'se o último está ocupado, vale o último vago');
+ocupados = [];
 function pedir(i, email, metodo) { return reservar_({ inicio: livres[i], nome: 'Teste', email: email, metodo: metodo || 'pix' }, agora); }
 
 var a = pedir(0, 'a@ex.com');
