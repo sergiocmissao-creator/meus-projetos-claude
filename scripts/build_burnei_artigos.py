@@ -137,18 +137,19 @@ def main():
                f'<section><div class="wrap prose">\n{leia_tambem(i)}\n'
                '<div class="actions"><a class="btn" href="/palestras/">Palestra Burnout Sem Lados</a><a class="btn ghost" href="/o-livro/">Conheça o livro</a></div>\n</div></section>')
 
-    # página inicial: o texto mais recente, na íntegra, com o "Leia também"
-    d = itens[0]
-    bloco = (f'<!-- artigo-destaque -->\n<section aria-labelledby="t-artigo"><div class="wrap prose">\n'
-             f'<p class="kicker">Artigo em destaque</p>\n<h2 id="t-artigo">{e(d["titulo"])}</h2>\n{assinado(d)}\n'
-             f'{corpo(d["texto"], d["titulo"])}\n{leia_tambem(d)}\n'
-             '<p><a href="/artigos/">Todos os artigos →</a></p>\n</div></section>\n<!-- /artigo-destaque -->\n')
+    # página inicial: nota da NR-1 (mantida à mão) e os dois textos mais recentes, em cartões
+    def chamada(i):
+        return (f'<article><img class="thumb" src="{i["capa"]}" alt="{e(i["alt"])}"><p class="kicker">Artigo</p>'
+                f'<h3><a href="/artigos/{i["slug"]}/">{e(i["titulo"])}</a></h3><p>{e(i["resumo"])}</p></article>')
+    inicio = SITE / 'index.html'
+    nr1 = re.search(r'<article><p class="kicker">NR-1</p>.*?</article>', inicio.read_text(encoding='utf-8'), re.S).group(0)
+    bloco = ('<!-- artigo-destaque -->\n<h2>Agora no BURNEI!</h2>\n<div class="news">\n' + nr1 + '\n'
+             + '\n'.join(chamada(i) for i in itens[:2])
+             + '\n</div><p class="mais"><a href="/artigos/">Todos os artigos →</a></p>\n<!-- /artigo-destaque -->\n')
     inicio = SITE / 'index.html'
     t = inicio.read_text(encoding='utf-8')
     if '<!-- artigo-destaque -->' in t:
         t = re.sub(r'<!-- artigo-destaque -->.*?<!-- /artigo-destaque -->\n', lambda _: bloco, t, flags=re.S)
-    else:
-        t = t.replace('<section class="book-pitch"', bloco + '<section class="book-pitch"', 1)
     inicio.write_text(t, encoding='utf-8')
 
     # menu: "Artigos" logo depois de "Leituras" em todas as páginas

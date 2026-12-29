@@ -30,9 +30,14 @@ A página /gratidao/ é criptografada no navegador (AES-GCM); para editar, descr
 ## Artigos (26/12/2026)
 - `/artigos/` traz só textos sobre burnout, saúde mental, esgotamento, assédio e afins, na íntegra, sem nome do autor e sem link do LinkedIn.
 - Texto sem primeira pessoa (sem "eu", "nós", "a gente"), assinado "Redação BURNEI!". A versão publicada fica em `scripts/burnei_textos/<slug>.md`; o site SM mantém o original.
-- A home mostra o texto mais recente na íntegra. Todo texto termina com "Leia também" com os 2 mais recentes (fora o próprio).
+- A home mostra cartões com a nota da NR-1 e os 2 textos mais recentes (entre os marcadores `artigo-destaque`). Os quadros rotativos da home são editados à mão. Todo texto termina com "Leia também" com os 2 mais recentes (fora o próprio).
 - Para incluir um texto: criar o `.md` em `scripts/burnei_textos/`, acrescentar em `SELECAO` no `scripts/build_burnei_artigos.py` e rodar `python3 scripts/build_burnei_artigos.py` (lê o `editorial.json` do site SM).
 - Capas (27/12/2026): toda foto de artigo leva a marca BURNEI! (logo sobre fundo branco) no canto inferior direito, aplicada pelo script. Foto própria do burnei fica em `scripts/burnei_capas/<slug>.jpg` (sem marca); sem ela, o script usa a imagem do `editorial.json`. O logo da marca é `scripts/burnei_capas/_marca-burnei.png`.
 
 ## Palestras (27/12/2026)
 - A seção Burnout Sem Lados de `/palestras/` mostra a arte da palestra (`assets/img/palestra-burnout-sem-lados.jpg`, fósforo queimando nas duas pontas), logo abaixo da frase de abertura.
+
+## Home em formato de portal (29/12/2026)
+- Topo com o BURNEI! da capa (`assets/img/logo-capa.png`), faixa de menu, manchete, dois quadros rotativos (4 s e 6 s, `assets/home.js`), estilos em `assets/home.css`.
+- Páginas novas: `/juridico/` e `/ansiedade-e-cids/`. Os textos de saúde e direito aguardam revisão profissional.
+- Substitui a faixa "Burnout tem dois lados" como topo (a foto virou a manchete). As demais páginas mantêm o cabeçalho anterior.
