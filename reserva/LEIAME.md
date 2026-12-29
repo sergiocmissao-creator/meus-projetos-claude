@@ -24,7 +24,7 @@ Hoje só a sessão de 50 minutos (Mentoria) tem pagamento online.
 - Vale até 23:59 (Brasília) do dia informado. Sem validade, não vale.
 - Desconto de 100% confirma o horário sem cobrança.
 
-Regras de horário: nada nas próximas 24h; entre 24h e 48h só o último horário vago do dia; até quatro semanas (28 dias) à frente. Horários: 8h, 12h, 17h, 18h e 19h; o das 8h só com pelo menos uma semana de antecedência e o das 12h com duas.
+Regras de horário (segunda a sexta, até 28 dias à frente): 17h, 18h e 19h com pelo menos 48h de antecedência; 8h com 1 semana; 12h com 2 semanas; 20h só na quarta semana (21 a 28 dias à frente).
 
 Conferir em `CONFIG`: dias, horários, datas bloqueadas, prazo (10 min) e valor.
 

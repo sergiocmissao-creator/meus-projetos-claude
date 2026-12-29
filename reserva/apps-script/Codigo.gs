@@ -8,11 +8,10 @@ var CONFIG = {
   PRAZO_MIN: 10,
   DURACAO_MIN: 50,
   DIAS: [1, 2, 3, 4, 5],                  // segunda a sexta (conferir)
-  HORARIOS: ['08:00', '12:00', '17:00', '18:00', '19:00'], // horário de Brasília
-  ANTECEDENCIA_POR_HORA: { '08:00': 7 * 24, '12:00': 14 * 24 }, // 8h: uma semana antes; 12h: duas
+  HORARIOS: ['08:00', '12:00', '17:00', '18:00', '19:00', '20:00'], // horário de Brasília
+  ANTECEDENCIA_POR_HORA: { '08:00': 7 * 24, '12:00': 14 * 24, '20:00': 21 * 24 }, // 8h: 1 semana antes; 12h: 2; 20h: só na 4ª semana
   BLOQUEADOS: ['12-24', '12-25', '12-31', '01-01'],
-  ANTECEDENCIA_H: 24,                     // nada nas próximas 24h
-  SO_ULTIMO_H: 48,                        // até 48h, só o último horário vago de cada dia
+  ANTECEDENCIA_H: 48,                     // nada nas próximas 48h
   JANELA_DIAS: 28,                        // agenda até quatro semanas à frente
   MAX_PENDENTES: 3,                       // limita quem tentar travar a agenda sem pagar
   AGENDA: 'primary',
@@ -178,13 +177,8 @@ function horariosLivres_(agora) {
     timeMin: lista[0].toISOString(), timeMax: fim_(lista[lista.length - 1]).toISOString(),
     items: [{ id: CONFIG.AGENDA }]
   }).calendars[CONFIG.AGENDA].busy || [];
-  var livres = lista.filter(function (ini) {
+  return lista.filter(function (ini) {
     return !ocupado.some(function (o) { return ini < new Date(o.end) && fim_(ini) > new Date(o.start); });
-  });
-  var dia = function (d) { return new Date(d.getTime() - 3 * 3600000).toISOString().slice(0, 10); };
-  var perto = agora.getTime() + CONFIG.SO_ULTIMO_H * 3600000;
-  return livres.filter(function (ini) {
-    return ini.getTime() >= perto || !livres.some(function (o) { return o > ini && dia(o) === dia(ini); });
   }).map(function (ini) { return ini.toISOString(); });
 }
 
