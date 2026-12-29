@@ -50,10 +50,14 @@ ok(['20', '21', '22'].every(function (u) { return livres.indexOf('2027-01-04T' +
 ocupados = [{ start: livres[0], end: new Date(new Date(livres[0]).getTime() + 3000000).toISOString() }];
 ok(diaria(horariosLivres_(agora), '2026-12-30') === 2, 'com um já ocupado, os outros dois ficam disponíveis');
 ocupados = [];
-ok(livres[livres.length - 1] <= '2027-01-25T23:59' && diaria(livres, '2027-01-22') === 6, 'quatro semanas à frente, com seis horários na quarta');
-ok(livres.indexOf('2027-01-15T23:00:00.000Z') < 0 && livres.indexOf('2027-01-19T23:00:00.000Z') >= 0, '20h só na quarta semana');
-ok(livres.indexOf('2027-01-11T15:00:00.000Z') < 0 && livres.indexOf('2027-01-12T15:00:00.000Z') >= 0, '12h só com duas semanas de antecedência');
-ok(livres.indexOf('2027-01-04T11:00:00.000Z') < 0 && livres.indexOf('2027-01-05T11:00:00.000Z') >= 0, '8h só com uma semana de antecedência');
+var tem = function (l, x) { return l.indexOf(x) >= 0; };
+ok(livres[livres.length - 1].indexOf('2027-01-29') === 0 && diaria(livres, '2027-01-25') === 6 && diaria(livres, '2027-01-29') === 6, 'quarta semana inteira, com seis horários');
+ok(!tem(livres, '2027-01-08T11:00:00.000Z') && tem(livres, '2027-01-11T11:00:00.000Z'), '8h a partir da segunda semana à frente');
+ok(!tem(livres, '2027-01-15T15:00:00.000Z') && tem(livres, '2027-01-18T15:00:00.000Z'), '12h a partir da terceira semana');
+ok(!tem(livres, '2027-01-22T23:00:00.000Z') && tem(livres, '2027-01-25T23:00:00.000Z'), '20h só na quarta semana');
+var ultimo = function (quando) { var l = horariosLivres_(new Date(quando)); return l[l.length - 1].slice(0, 10); };
+ok(ultimo('2027-01-08T23:00:00-03:00') === '2027-02-05', 'até sexta vale a mesma semana');
+ok(ultimo('2027-01-09T09:00:00-03:00') === '2027-02-12' && ultimo('2027-01-10T23:00:00-03:00') === '2027-02-12', 'no sábado abre a semana nova inteira');
 function pedir(i, email, metodo) { return reservar_({ inicio: livres[i], nome: 'Teste', email: email, metodo: metodo || 'pix' }, agora); }
 
 var a = pedir(0, 'a@ex.com');

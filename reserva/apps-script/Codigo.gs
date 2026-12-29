@@ -9,12 +9,12 @@ var CONFIG = {
   DURACAO_MIN: 50,
   DIAS: [1, 2, 3, 4, 5],                  // segunda a sexta (conferir)
   HORARIOS: ['08:00', '12:00', '17:00', '18:00', '19:00', '20:00'], // horário de Brasília
-  ANTECEDENCIA_POR_HORA: { '08:00': 7 * 24, '12:00': 14 * 24, '20:00': 21 * 24 }, // 8h: 1 semana antes; 12h: 2; 20h: só na 4ª semana
+  SEMANA_MINIMA: { '08:00': 2, '12:00': 3, '20:00': 4 }, // 0 = semana atual; 8h a partir da 2ª à frente, 12h da 3ª, 20h só na 4ª
   BLOQUEADOS: ['12-24', '12-25', '12-31', '01-01'],
   ANTECEDENCIA_H: 48,                     // nada nas próximas 48h
   SORTEIO: ['17:00', '18:00', '19:00'],   // até 72h antes, um destes (sorteado por dia) aparece indisponível
   SORTEIO_H: 72,
-  JANELA_DIAS: 28,                        // agenda até quatro semanas à frente
+  SEMANAS_A_FRENTE: 4,                    // semana atual e mais quatro, sempre inteiras; no sábado abre a próxima
   MAX_PENDENTES: 3,                       // limita quem tentar travar a agenda sem pagar
   AGENDA: 'primary',
   ORIGENS: { sm: 'sergiomissao.com.br', burnei: 'burnei.com.br', missaocoop: 'missaocoop.com.br' },
@@ -164,14 +164,18 @@ function marcar_(a, coluna, texto) {
 function horariosLivres_(agora) {
   var min = agora.getTime() + CONFIG.ANTECEDENCIA_H * 3600000, lista = [];
   var local = new Date(agora.getTime() - 3 * 3600000); // Brasília, sem horário de verão
-  for (var i = 0; i <= CONFIG.JANELA_DIAS; i++) {
+  // segunda-feira da semana atual; no sábado e no domingo já conta a que vai começar
+  var ref = new Date(Date.UTC(local.getUTCFullYear(), local.getUTCMonth(), local.getUTCDate() + 2));
+  var base = ref.getTime() - ((ref.getUTCDay() + 6) % 7) * 86400000;
+  for (var i = 0; i < (CONFIG.SEMANAS_A_FRENTE + 1) * 7 + 2; i++) {
     var dia = new Date(Date.UTC(local.getUTCFullYear(), local.getUTCMonth(), local.getUTCDate() + i));
     var iso = dia.toISOString().slice(0, 10);
+    var semana = Math.floor((dia.getTime() - base) / (7 * 86400000));
+    if (semana < 0 || semana > CONFIG.SEMANAS_A_FRENTE) continue;
     if (CONFIG.DIAS.indexOf(dia.getUTCDay()) < 0 || CONFIG.BLOQUEADOS.indexOf(iso.slice(5)) >= 0) continue;
     CONFIG.HORARIOS.forEach(function (h) {
       var ini = new Date(iso + 'T' + h + ':00-03:00');
-      var minimo = Math.max(min, agora.getTime() + (CONFIG.ANTECEDENCIA_POR_HORA[h] || 0) * 3600000);
-      if (ini.getTime() >= minimo) lista.push(ini);
+      if (ini.getTime() >= min && semana >= (CONFIG.SEMANA_MINIMA[h] || 0)) lista.push(ini);
     });
   }
   if (!lista.length) return [];

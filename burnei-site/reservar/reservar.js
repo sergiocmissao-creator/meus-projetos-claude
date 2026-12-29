@@ -12,11 +12,12 @@
   }
   // agenda por semana: o <select> continua guardando o horário escolhido, mas fica escondido
   var semanas = [], semana = 0, agenda;
-  var HORAS = ['08:00', '12:00', '17:00', '18:00', '19:00', '20:00'], JANELA = 28; // iguais a HORARIOS e JANELA_DIAS do app
+  var HORAS = ['08:00', '12:00', '17:00', '18:00', '19:00', '20:00'], SEMANAS = 4; // iguais a HORARIOS e SEMANAS_A_FRENTE do app
   function hoje() { return diaSP(new Date().toISOString()); }
   function diaSP(iso) { return new Date(new Date(iso).getTime() - 3 * 3600000).toISOString().slice(0, 10); } // Brasília, sem horário de verão
   function mais(dia, n) { return new Date(Date.parse(dia + 'T12:00:00Z') + n * 86400000).toISOString().slice(0, 10); }
   function segunda(dia) { return mais(dia, -((new Date(dia + 'T12:00:00Z').getUTCDay() + 6) % 7)); }
+  function primeira() { return segunda(mais(hoje(), 2)); } // no fim de semana já é a semana seguinte
   function curto(dia) { return dia.slice(8) + '/' + dia.slice(5, 7); }
   function el(tag, classe, texto) { var e = document.createElement(tag); if (classe) e.className = classe; if (texto) e.textContent = texto; return e; }
   function botao(texto, classe, acao) { var b = el('button', classe, texto); b.type = 'button'; b.addEventListener('click', acao); return b; }
@@ -38,7 +39,7 @@
     ['Seg', 'Ter', 'Qua', 'Qui', 'Sex'].forEach(function (nome, i) {
       var dia = mais(seg, i), coluna = el('div', 'agenda-dia');
       coluna.appendChild(el('strong', '', nome)); coluna.appendChild(el('span', '', curto(dia)));
-      var aberto = dia >= hoje() && dia <= mais(hoje(), JANELA); // fora disso a agenda ainda não abriu
+      var aberto = dia >= hoje(); // fora disso a agenda ainda não abriu
       if (!aberto) coluna.appendChild(el('span', 'agenda-vazio', '–'));
       else HORAS.forEach(function (hora) {
         var h = new Date(dia + 'T' + hora + ':00-03:00').toISOString(), livre = dados.horarios.indexOf(h) >= 0;
@@ -64,7 +65,7 @@
       $('f-inicio').innerHTML = '<option value="">Selecione</option>';
       r.horarios.forEach(function (h) { $('f-inicio').add(new Option(quando(h), h)); });
       semanas = [];
-      for (var d = segunda(hoje()); d <= mais(hoje(), JANELA); d = mais(d, 7)) semanas.push(d);
+      for (var n = 0; n <= SEMANAS; n++) semanas.push(mais(primeira(), 7 * n));
       semana = Math.min(semana, Math.max(0, semanas.length - 1));
       desenhar(); mostrarValor();
       aviso(r.horarios.length ? '' : 'Não há horários livres no momento.');
