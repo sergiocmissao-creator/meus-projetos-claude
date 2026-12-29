@@ -12,6 +12,8 @@ var CONFIG = {
   ANTECEDENCIA_POR_HORA: { '08:00': 7 * 24, '12:00': 14 * 24, '20:00': 21 * 24 }, // 8h: 1 semana antes; 12h: 2; 20h: só na 4ª semana
   BLOQUEADOS: ['12-24', '12-25', '12-31', '01-01'],
   ANTECEDENCIA_H: 48,                     // nada nas próximas 48h
+  SORTEIO: ['17:00', '18:00', '19:00'],   // até 72h antes, um destes (sorteado por dia) aparece indisponível
+  SORTEIO_H: 72,
   JANELA_DIAS: 28,                        // agenda até quatro semanas à frente
   MAX_PENDENTES: 3,                       // limita quem tentar travar a agenda sem pagar
   AGENDA: 'primary',
@@ -177,9 +179,29 @@ function horariosLivres_(agora) {
     timeMin: lista[0].toISOString(), timeMax: fim_(lista[lista.length - 1]).toISOString(),
     items: [{ id: CONFIG.AGENDA }]
   }).calendars[CONFIG.AGENDA].busy || [];
-  return lista.filter(function (ini) {
+  var livres = lista.filter(function (ini) {
     return !ocupado.some(function (o) { return ini < new Date(o.end) && fim_(ini) > new Date(o.start); });
   }).map(function (ini) { return ini.toISOString(); });
+  return esconderSorteado_(livres, agora);
+}
+
+// com os três livres e a menos de 72h, o sorteado sai da lista; se um já está ocupado, não esconde outro
+function esconderSorteado_(livres, agora) {
+  var escondidos = {};
+  livres.forEach(function (iso) {
+    var dia = iso.slice(0, 10); // 17h a 19h de Brasília caem no mesmo dia em UTC
+    var trio = CONFIG.SORTEIO.map(function (h) { return new Date(dia + 'T' + h + ':00-03:00').toISOString(); });
+    if (!trio.every(function (t) { return livres.indexOf(t) >= 0; })) return;
+    var sorteado = trio[sorteio_(dia, trio.length)];
+    if (new Date(sorteado).getTime() < agora.getTime() + CONFIG.SORTEIO_H * 3600000) escondidos[sorteado] = true;
+  });
+  return livres.filter(function (iso) { return !escondidos[iso]; });
+}
+// sempre o mesmo resultado para o mesmo dia: atualizar a página não muda o horário escondido
+function sorteio_(texto, n) {
+  var x = 0;
+  for (var i = 0; i < texto.length; i++) x = (x * 31 + texto.charCodeAt(i)) % 9973;
+  return x % n;
 }
 
 function reservar_(d, agora) {
