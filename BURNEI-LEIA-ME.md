@@ -41,3 +41,4 @@ A página /gratidao/ é criptografada no navegador (AES-GCM); para editar, descr
 - Topo com o BURNEI! da capa (`assets/img/logo-capa.png`), faixa de menu, manchete, dois quadros rotativos (4 s e 6 s, `assets/home.js`), estilos em `assets/home.css`.
 - Páginas novas: `/juridico/` e `/ansiedade-e-cids/`. Os textos de saúde e direito aguardam revisão profissional.
 - Substitui a faixa "Burnout tem dois lados" como topo (a foto virou a manchete). As demais páginas mantêm o cabeçalho anterior.
+- "Agendar sessão" não aparece no topo nem no menu (decisão de 29/12/2026); o link fica em `/sobre/`.
