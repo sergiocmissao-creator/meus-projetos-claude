@@ -12,7 +12,7 @@
   }
   // agenda por semana: o <select> continua guardando o horário escolhido, mas fica escondido
   var semanas = [], semana = 0, agenda;
-  var HORAS = ['08:00', '17:00', '18:00', '19:00'], JANELA = 28; // iguais a HORARIOS e JANELA_DIAS do app
+  var HORAS = ['08:00', '12:00', '17:00', '18:00', '19:00'], JANELA = 28; // iguais a HORARIOS e JANELA_DIAS do app
   function hoje() { return diaSP(new Date().toISOString()); }
   function diaSP(iso) { return new Date(new Date(iso).getTime() - 3 * 3600000).toISOString().slice(0, 10); } // Brasília, sem horário de verão
   function mais(dia, n) { return new Date(Date.parse(dia + 'T12:00:00Z') + n * 86400000).toISOString().slice(0, 10); }

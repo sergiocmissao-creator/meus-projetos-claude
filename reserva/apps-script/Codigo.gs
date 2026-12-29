@@ -8,8 +8,8 @@ var CONFIG = {
   PRAZO_MIN: 10,
   DURACAO_MIN: 50,
   DIAS: [1, 2, 3, 4, 5],                  // segunda a sexta (conferir)
-  HORARIOS: ['08:00', '17:00', '18:00', '19:00'], // horário de Brasília
-  ANTECEDENCIA_POR_HORA: { '08:00': 7 * 24 }, // o das 8h só com uma semana de antecedência
+  HORARIOS: ['08:00', '12:00', '17:00', '18:00', '19:00'], // horário de Brasília
+  ANTECEDENCIA_POR_HORA: { '08:00': 7 * 24, '12:00': 14 * 24 }, // 8h: uma semana antes; 12h: duas
   BLOQUEADOS: ['12-24', '12-25', '12-31', '01-01'],
   ANTECEDENCIA_H: 24,                     // nada nas próximas 24h
   SO_ULTIMO_H: 48,                        // até 48h, só o último horário vago de cada dia

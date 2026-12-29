@@ -45,7 +45,8 @@ ok(livres.indexOf('2026-12-28T20:00:00.000Z') < 0, 'respeita 24h de antecedênci
 var diaria = function (l, d) { return l.filter(function (h) { return h.indexOf(d) === 0; }).length; };
 ok(diaria(livres, '2026-12-29') === 1 && livres[0] === '2026-12-29T22:00:00.000Z', 'entre 24h e 48h só o último horário');
 ok(diaria(livres, '2026-12-30') === 3, 'depois de 48h todos os horários');
-ok(livres[livres.length - 1] <= '2027-01-25T23:59' && diaria(livres, '2027-01-22') === 4, 'quatro semanas à frente, com quatro horários');
+ok(livres[livres.length - 1] <= '2027-01-25T23:59' && diaria(livres, '2027-01-22') === 5, 'quatro semanas à frente, com cinco horários');
+ok(livres.indexOf('2027-01-11T15:00:00.000Z') < 0 && livres.indexOf('2027-01-12T15:00:00.000Z') >= 0, '12h só com duas semanas de antecedência');
 ok(livres.indexOf('2027-01-04T11:00:00.000Z') < 0 && livres.indexOf('2027-01-05T11:00:00.000Z') >= 0, '8h só com uma semana de antecedência');
 ocupados = [{ start: '2026-12-29T22:00:00.000Z', end: '2026-12-29T22:50:00.000Z' }];
 ok(horariosLivres_(agora)[0] === '2026-12-29T21:00:00.000Z', 'se o último está ocupado, vale o último vago');
