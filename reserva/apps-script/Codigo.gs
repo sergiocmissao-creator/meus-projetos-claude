@@ -27,7 +27,7 @@ function doGet() {
 function doPost(e) {
   try {
     var d = JSON.parse(e.postData.contents);
-    if (d.acao === 'cupom') return json_(comTrava_(function () { return consultarCupom_(d.cupom, d.dono, new Date()); }));
+    if (d.acao === 'cupom') return json_(comTrava_(function () { return consultarCupom_(d.cupom, [d.donoEmail, d.donoDoc, d.dono], new Date()); }));
     if (d.acao === 'reservar') return json_(comTrava_(function () { return reservar_(d, new Date()); }));
     if (d.acao === 'status') return json_(comTrava_(function () { return status_(d.id, new Date()); }));
     return json_({ ok: false, erro: 'Pedido inválido.' });
@@ -57,16 +57,26 @@ function instalar() {
 /* Cupons: uma linha por cupom na planilha. Preencher Produto, Desconto, Validade e o dono
    (e-mail, CPF ou CNPJ); o código (SIGLA-8 caracteres) aparece sozinho em até 1 minuto.
    Colunas G a I são do sistema. */
-var COL = { CODIGO: 0, PRODUTO: 1, DESCONTO: 2, VALIDADE: 3, DONO: 4, OBS: 5, USADO_EM: 6, USADO_POR: 7, EVENTO: 8 };
+var COL = { CODIGO: 0, PRODUTO: 1, DESCONTO: 2, VALIDADE: 3, EMAIL: 4, DOC: 5, OBS: 6, USADO_EM: 7, USADO_POR: 8, EVENTO: 9 };
+
+/* Planilha antiga tinha uma só coluna de dono: abre a coluna de CPF/CNPJ sem perder as linhas. */
+function separarDono_(aba) {
+  if (aba.getRange(1, COL.DOC + 1).getDisplayValue() === 'CPF/CNPJ do dono') return;
+  aba.insertColumnAfter(COL.EMAIL + 1);
+  aba.getRange(1, COL.EMAIL + 1).setValue('E-mail do dono');
+  aba.getRange(1, COL.DOC + 1).setValue('CPF/CNPJ do dono');
+  aba.getRange('F:F').setNumberFormat('@');
+}
 
 function criarPlanilha_() {
   var id = prop_('CUPONS_ID');
   var p = id ? SpreadsheetApp.openById(id) : SpreadsheetApp.create('Cupons de desconto (reserva do site)');
   if (!id) PropertiesService.getScriptProperties().setProperty('CUPONS_ID', p.getId());
   var aba = p.getSheets()[0];
-  aba.getRange(1, 1, 1, 9).setValues([['Código', 'Produto', 'Desconto (ex.: 20% ou 100)', 'Válido até (dd/mm/aaaa)', 'Dono: e-mail, CPF ou CNPJ',
+  if (id) separarDono_(aba);
+  aba.getRange(1, 1, 1, 10).setValues([['Código', 'Produto', 'Desconto (ex.: 20% ou 100)', 'Válido até (dd/mm/aaaa)', 'E-mail do dono', 'CPF/CNPJ do dono',
     'Observação', 'Usado em', 'Usado por', 'Reserva']]);
-  aba.getRange('C:E').setNumberFormat('@'); // texto puro: não perde zeros do CPF
+  aba.getRange('C:F').setNumberFormat('@'); // texto puro: não perde zeros do CPF
   aba.getRange('B2:B500').setDataValidation(SpreadsheetApp.newDataValidation()
     .requireValueInList(Object.keys(CONFIG.SIGLAS), true).setAllowInvalid(false).build());
   aba.setFrozenRows(1);
@@ -74,7 +84,10 @@ function criarPlanilha_() {
 
 function aba_() {
   var id = prop_('CUPONS_ID');
-  return id ? SpreadsheetApp.openById(id).getSheets()[0] : null;
+  if (!id) return null;
+  var aba = SpreadsheetApp.openById(id).getSheets()[0];
+  separarDono_(aba); // sempre chamado dentro da trava
+  return aba;
 }
 
 function gerarCodigos_() {
@@ -82,7 +95,7 @@ function gerarCodigos_() {
   if (!aba) return;
   aba.getDataRange().getDisplayValues().forEach(function (l, i) {
     var sigla = CONFIG.SIGLAS[l[COL.PRODUTO]];
-    if (i && !l[COL.CODIGO] && sigla && l[COL.DESCONTO] && l[COL.VALIDADE] && l[COL.DONO])
+    if (i && !l[COL.CODIGO] && sigla && l[COL.DESCONTO] && l[COL.VALIDADE] && (l[COL.EMAIL] || l[COL.DOC]))
       aba.getRange(i + 1, COL.CODIGO + 1).setValue(sigla + '-' + Utilities.getUuid().replace(/-/g, '').slice(0, 8).toUpperCase());
   });
 }
@@ -105,11 +118,13 @@ function identificacao_(v) {
 }
 
 /* Devolve o valor com desconto, ou o motivo da recusa. */
-function avaliarCupom_(codigo, dono, agora) {
+function avaliarCupom_(codigo, quem, agora) {
   var a = acharCupom_(codigo), invalido = { ok: false, erro: 'Cupom inválido.' };
-  var id = identificacao_(dono);
+  // vale se o e-mail OU o CPF/CNPJ informado bater com o da linha
+  var informados = [].concat(quem).map(identificacao_).filter(Boolean);
   // mesma resposta para código errado ou dono errado: não revela qual dos dois falhou
-  if (!a || !id || identificacao_(a.c[COL.DONO]) !== id)
+  var donos = a ? [a.c[COL.EMAIL], a.c[COL.DOC]].map(identificacao_).filter(Boolean) : [];
+  if (!informados.some(function (x) { return donos.indexOf(x) >= 0; }))
     return { ok: false, erro: 'Cupom ou identificação não conferem.' };
   var produto = a.c[COL.PRODUTO];
   if (produto !== CONFIG.PRODUTO || a.c[COL.CODIGO].toUpperCase().indexOf(CONFIG.SIGLAS[produto] + '-') !== 0)
@@ -129,8 +144,8 @@ function avaliarCupom_(codigo, dono, agora) {
   return { ok: true, valor: valor, cupom: a };
 }
 
-function consultarCupom_(codigo, dono, agora) {
-  var r = avaliarCupom_(codigo, dono, agora);
+function consultarCupom_(codigo, quem, agora) {
+  var r = avaliarCupom_(codigo, quem, agora);
   return r.ok ? { ok: true, valor: r.valor } : r;
 }
 
@@ -187,7 +202,7 @@ function reservar_(d, agora) {
 
   var valor = CONFIG.VALOR_CENTAVOS, cupom = null;
   if (String(d.cupom || '').trim()) {
-    var c = avaliarCupom_(d.cupom, d.dono, agora);
+    var c = avaliarCupom_(d.cupom, [d.donoEmail, d.donoDoc, d.dono], agora);
     if (!c.ok) return c;
     valor = c.valor; cupom = c.cupom;
   }

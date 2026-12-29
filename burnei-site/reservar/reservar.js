@@ -1,5 +1,5 @@
 (function () {
-  var API = 'https://script.google.com/macros/s/AKfycbyl91CeaCQSFNslbFGfC8GrGxleBGKiq8WCzXdTkp0lydz__vYN6iOS531ZMEPDEeObPg/exec'; // app da web (teste)
+  var API = 'https://script.google.com/macros/s/AKfycbyl91CeaCQSFNslbFGfC8GrGxleBGKiq8WCzXdTkp0lydz__vYN6iOS531ZMEPDEeObPg/exec'; // app da web
   var $ = function (id) { return document.getElementById(id); };
   var dados, stripe, elements, reserva, relogio, consulta;
   function aviso(t) { $('aviso').textContent = t; }
@@ -32,15 +32,15 @@
       (gratis ? '' : ' O horário fica reservado por ' + dados.prazoMin + ' minutos enquanto você paga.');
   }
   $('f-inicio').addEventListener('change', mostrarValor);
-  ['f-cupom', 'f-dono'].forEach(function (i) {
+  ['f-cupom', 'f-cupom-email', 'f-cupom-doc'].forEach(function (i) {
     $(i).addEventListener('input', function () { comCupom = null; $('cupom-aviso').textContent = ''; if (dados) mostrarValor(); });
   });
   $('aplicar-cupom').addEventListener('click', function () {
-    var codigo = $('f-cupom').value.trim(), dono = $('f-dono').value.trim();
+    var codigo = $('f-cupom').value.trim(), email = $('f-cupom-email').value.trim(), doc = $('f-cupom-doc').value.trim();
     if (!dados) return;
-    if (!codigo || !dono) { $('cupom-aviso').textContent = 'Informe o código e o CPF, CNPJ ou e-mail do cupom.'; return; }
+    if (!codigo || !(email || doc)) { $('cupom-aviso').textContent = 'Informe o código e o e-mail ou o CPF/CNPJ do cupom.'; return; }
     $('cupom-aviso').textContent = 'Conferindo o cupom…';
-    chamar({ acao: 'cupom', cupom: codigo, dono: dono }).then(function (r) {
+    chamar({ acao: 'cupom', cupom: codigo, donoEmail: email, donoDoc: doc }).then(function (r) {
       comCupom = r.ok ? r.valor : null;
       $('cupom-aviso').textContent = r.ok ? 'Cupom aplicado.' + ($('f-inicio').value ? '' : ' Escolha o horário para ver o valor.') : r.erro;
       mostrarValor();
@@ -50,7 +50,7 @@
     e.preventDefault();
     var botao = this.querySelector('[type=submit]'); botao.disabled = true; aviso('Reservando…');
     chamar({ acao: 'reservar', inicio: $('f-inicio').value, nome: $('f-nome').value, email: $('f-email').value,
-      origem: $('reserva').dataset.origem || new URLSearchParams(location.search).get('origem'), cupom: $('f-cupom').value, dono: $('f-dono').value, metodo: this.querySelector('[name=metodo]:checked').value }).then(function (r) {
+      origem: $('reserva').dataset.origem || new URLSearchParams(location.search).get('origem'), cupom: $('f-cupom').value, donoEmail: $('f-cupom-email').value, donoDoc: $('f-cupom-doc').value, metodo: this.querySelector('[name=metodo]:checked').value }).then(function (r) {
       if (!r.ok) { botao.disabled = false; aviso(r.erro); return listar().then(function () { aviso(r.erro); }); }
       if (r.gratis) return fim('Reserva confirmada. O convite com o link do Meet vai para o seu e-mail.');
       reserva = r;

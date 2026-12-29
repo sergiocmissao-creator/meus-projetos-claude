@@ -14,7 +14,8 @@ Ainda não publicada. Instalar em **modo de teste** primeiro.
 
 `instalar` cria a planilha "Cupons de desconto (reserva do site)" no Drive da conta contato@.
 Para criar um cupom, preencher em uma linha **Produto** (lista), **Desconto** (`20%` ou `100`, em reais), **Válido até** (`31/01/2027`)
-e o **Dono** (e-mail, CPF ou CNPJ). O código aparece em até 1 minuto. A pessoa precisa informar o código e o dono.
+e o dono: **E-mail do dono** e/ou **CPF/CNPJ do dono** (um basta). O código aparece em até 1 minuto.
+A pessoa informa o código e o e-mail ou o CPF/CNPJ; se um deles bater e o cupom estiver dentro da validade, vale.
 
 Regra do código: `SIGLA-8 caracteres` (MEN mentoria, TRE treinamento, PAL palestra, CON consultoria). O cupom só vale no produto da linha.
 Hoje só a sessão de 50 minutos (Mentoria) tem pagamento online.

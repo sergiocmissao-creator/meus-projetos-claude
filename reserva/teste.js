@@ -28,7 +28,9 @@ var PropertiesService = { getScriptProperties: function () { return { getPropert
 var cupons = [['Código','Produto','Desconto','Validade','Dono','Obs','Usado em','Usado por','Reserva']];
 var folha = {
   getDataRange: function () { return { getDisplayValues: function () { return cupons.map(function (l) { return l.slice(); }); } }; },
-  getRange: function (l, c) { return { setValue: function (v) { cupons[l - 1][c - 1] = String(v).replace(/^'/, ''); } }; }
+  getRange: function (l, c) { return { setValue: function (v) { cupons[l - 1][c - 1] = String(v).replace(/^'/, ''); },
+    getDisplayValue: function () { return cupons[l - 1][c - 1]; }, setNumberFormat: function () {} }; },
+  insertColumnAfter: function (c) { cupons.forEach(function (x) { x.splice(c, 0, ''); }); }
 };
 var SpreadsheetApp = { openById: function () { return { getSheets: function () { return [folha]; } }; } };
 var Utilities = { getUuid: function () { return 'abcd1234-0000-0000-0000-000000000000'; } };
@@ -76,7 +78,7 @@ pedir(2, 'e@ex.com'); pedir(3, 'f@ex.com');
 ok(!pedir(4, 'g@ex.com').ok, 'limite de reservas pendentes');
 // cupons
 eventos = {}; ocupados = [];
-function linha(cod, desc, val, para) { cupons.push([cod ? 'MEN-' + cod : '', 'Mentoria', desc, val, para === undefined ? 'dono@ex.com' : para, '', '', '', '']); return cupons[cupons.length - 1]; }
+function linha(cod, desc, val, para) { var dono = para === undefined ? 'dono@ex.com' : para, mail = dono.indexOf('@') >= 0; separarDono_(folha); cupons.push([cod ? 'MEN-' + cod : '', 'Mentoria', desc, val, mail ? dono : '', mail ? '' : dono, '', '', '', '']); return cupons[cupons.length - 1]; }
 var vinte = linha('VINTE', '20%', '31/01/2027'), cem = linha('TUDO', '100%', '31/01/2027');
 linha('VELHO', '20%', '27/12/2026'); linha('SEMDATA', '20%', ''); linha('HOJE', 'R$ 100,00', '28/12/2026'); linha('DELA', '10%', '31/01/2027', 'ana@ex.com');
 var novo = linha('', '10%', '31/01/2027'); expirar();
@@ -94,6 +96,10 @@ ok(consultarCupom_('MEN-CPF', '01234567890', agora).ok, 'dono por CPF, com ou se
 ok(consultarCupom_('MEN-CNPJ', '12abc345000190', agora).ok, 'dono por CNPJ, inclusive com letras');
 ok(!consultarCupom_('MEN-CPF', '11111111111', agora).ok && !consultarCupom_('MEN-CPF', '', agora).ok, 'CPF errado ou vazio é recusado');
 ok(!consultarCupom_('MEN-SEMDONO', '', agora).ok, 'cupom sem dono não vale');
+var ambos = linha('AMBOS', '10%', '31/01/2027', 'bia@ex.com'); ambos[5] = '012.345.678-90';
+ok(consultarCupom_('MEN-AMBOS', ['bia@ex.com', ''], agora).ok && consultarCupom_('MEN-AMBOS', ['', '01234567890'], agora).ok, 'basta o e-mail ou o CPF');
+ok(consultarCupom_('MEN-AMBOS', ['errado@ex.com', '01234567890'], agora).ok, 'um certo é suficiente');
+ok(!consultarCupom_('MEN-AMBOS', ['errado@ex.com', '11111111111'], agora).ok, 'os dois errados são recusados');
 var h = comCupom(0, 'h@ex.com', 'MEN-VINTE');
 ok(h.ok && intents[eventos[h.id].extendedProperties.private.pi].dados.amount === '35600', 'cobra o valor com desconto');
 ok(!comCupom(1, 'i@ex.com', 'MEN-VINTE').ok, 'cupom preso não serve para outra pessoa');
@@ -101,11 +107,11 @@ status_(h.id, depois);
 ok(consultarCupom_('MEN-VINTE', 'dono@ex.com', depois).ok, 'sem pagamento, o cupom volta a valer');
 var k = comCupom(1, 'k@ex.com', 'MEN-VINTE'), pik = intents[eventos[k.id].extendedProperties.private.pi];
 pik.status = 'succeeded'; pik.amount_received = 35600;
-ok(status_(k.id, agora).estado === 'pago' && vinte[6] !== '' && vinte[7] === 'k@ex.com', 'pago baixa o cupom');
+ok(status_(k.id, agora).estado === 'pago' && vinte[7] !== '' && vinte[8] === 'k@ex.com', 'pago baixa o cupom');
 delete eventos[k.id];
 ok(!consultarCupom_('MEN-VINTE', 'dono@ex.com', agora).ok, 'usado continua usado mesmo se o evento for apagado');
 var z = comCupom(2, 'z@ex.com', 'MEN-TUDO');
-ok(z.gratis && eventos[z.id].extendedProperties.private.estado === 'pago' && cem[6] !== '', '100% confirma sem cobrar');
+ok(z.gratis && eventos[z.id].extendedProperties.private.estado === 'pago' && cem[7] !== '', '100% confirma sem cobrar');
 ok(!comCupom(3, 'y@ex.com', 'MEN-TUDO').ok, 'cupom de 100% não serve duas vezes');
 var outro = linha('TREINO', '10%', '31/01/2027'); outro[0] = 'TRE-TREINO'; outro[1] = 'Treinamento';
 ok(!consultarCupom_('TRE-TREINO', 'dono@ex.com', agora).ok, 'cupom de outro produto é recusado');
