@@ -12,6 +12,8 @@
   }
   // agenda por semana: o <select> continua guardando o horário escolhido, mas fica escondido
   var semanas = [], semana = 0, agenda;
+  var HORAS = ['17:00', '18:00', '19:00'], JANELA = 15; // iguais a HORARIOS e JANELA_DIAS do app
+  function hoje() { return diaSP(new Date().toISOString()); }
   function diaSP(iso) { return new Date(new Date(iso).getTime() - 3 * 3600000).toISOString().slice(0, 10); } // Brasília, sem horário de verão
   function mais(dia, n) { return new Date(Date.parse(dia + 'T12:00:00Z') + n * 86400000).toISOString().slice(0, 10); }
   function segunda(dia) { return mais(dia, -((new Date(dia + 'T12:00:00Z').getUTCDay() + 6) % 7)); }
@@ -36,17 +38,22 @@
     ['Seg', 'Ter', 'Qua', 'Qui', 'Sex'].forEach(function (nome, i) {
       var dia = mais(seg, i), coluna = el('div', 'agenda-dia');
       coluna.appendChild(el('strong', '', nome)); coluna.appendChild(el('span', '', curto(dia)));
-      var livres = dados.horarios.filter(function (h) { return diaSP(h) === dia; });
-      livres.forEach(function (h) {
-        var hora = new Date(h).toLocaleTimeString('pt-BR', { timeZone: 'America/Sao_Paulo', hour: '2-digit', minute: '2-digit' });
-        var b = botao(hora, 'agenda-hora', function () { $('f-inicio').value = h; desenhar(); mostrarValor(); });
-        b.setAttribute('aria-pressed', String($('f-inicio').value === h)); b.setAttribute('aria-label', quando(h));
+      var aberto = dia >= hoje() && dia <= mais(hoje(), JANELA); // fora disso a agenda ainda não abriu
+      if (!aberto) coluna.appendChild(el('span', 'agenda-vazio', '–'));
+      else HORAS.forEach(function (hora) {
+        var h = new Date(dia + 'T' + hora + ':00-03:00').toISOString(), livre = dados.horarios.indexOf(h) >= 0;
+        var b = botao(hora, 'agenda-hora ' + (livre ? 'livre' : 'ocupado'), function () { $('f-inicio').value = h; desenhar(); mostrarValor(); });
+        b.disabled = !livre;
+        b.setAttribute('aria-pressed', String($('f-inicio').value === h));
+        b.setAttribute('aria-label', quando(h) + (livre ? ', livre' : ', indisponível'));
         coluna.appendChild(b);
       });
-      if (!livres.length) coluna.appendChild(el('span', 'agenda-vazio', '–'));
       grade.appendChild(coluna);
     });
     agenda.appendChild(nav); agenda.appendChild(grade);
+    var legenda = el('p', 'agenda-legenda');
+    legenda.appendChild(el('span', 'livre', 'Livre')); legenda.appendChild(el('span', 'ocupado', 'Indisponível'));
+    agenda.appendChild(legenda);
     agenda.appendChild(el('p', 'agenda-nota', $('f-inicio').value ? 'Horário de Brasília.' : 'Horário de Brasília. Clique em um horário para continuar.'));
   }
   function listar() {
@@ -56,7 +63,8 @@
       dados = r;
       $('f-inicio').innerHTML = '<option value="">Selecione</option>';
       r.horarios.forEach(function (h) { $('f-inicio').add(new Option(quando(h), h)); });
-      semanas = r.horarios.map(function (h) { return segunda(diaSP(h)); }).filter(function (s, i, a) { return a.indexOf(s) === i; });
+      semanas = [];
+      for (var d = segunda(hoje()); d <= mais(hoje(), JANELA); d = mais(d, 7)) semanas.push(d);
       semana = Math.min(semana, Math.max(0, semanas.length - 1));
       desenhar(); mostrarValor();
       aviso(r.horarios.length ? '' : 'Não há horários livres no momento.');

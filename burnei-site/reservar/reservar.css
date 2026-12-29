@@ -11,3 +11,11 @@
 .agenda button:disabled{opacity:.3;cursor:default}
 .agenda-vazio{min-height:44px;line-height:44px;opacity:.4}
 .agenda-nota{font-size:.88rem;opacity:.75;margin:10px 0 0}
+/* livre em verde, indisponível em vermelho (riscado, para não depender só da cor) */
+.agenda button.agenda-hora.livre{background:#E6F4EA;border-color:#14672F;color:#14672F;font-weight:700}
+.agenda button.agenda-hora.livre[aria-pressed="true"]{background:#14672F;color:#fff}
+.agenda button.agenda-hora.ocupado:disabled{background:#FCE8E6;border-color:#E3A29C;color:#A61B1B;opacity:1;text-decoration:line-through}
+.agenda-legenda{display:flex;gap:16px;font-size:.88rem;margin:12px 0 0}
+.agenda-legenda span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px}
+.agenda-legenda .livre::before{background:#14672F}
+.agenda-legenda .ocupado::before{background:#C5342B}
