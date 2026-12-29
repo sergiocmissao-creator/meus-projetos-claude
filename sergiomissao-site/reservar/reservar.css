@@ -1,0 +1,13 @@
+/* agenda por semana da reserva */
+#reserva.sem-horario > :not(.agenda){display:none}
+#reserva [data-lista]{display:none}
+.agenda{width:100%;margin-bottom:16px}
+.agenda-nav{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;text-align:center}
+.agenda-nav button{min-width:44px;font-size:1.4rem}
+.agenda-grade{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.agenda-dia{display:flex;flex-direction:column;gap:6px;text-align:center;font-size:.9rem}
+.agenda button{font-family:inherit;cursor:pointer;min-height:44px;padding:4px 2px;border:1.5px solid #9A4A2A;border-radius:8px;background:#fff;color:#9A4A2A}
+.agenda button.agenda-hora[aria-pressed="true"]{background:#9A4A2A;color:#fff}
+.agenda button:disabled{opacity:.3;cursor:default}
+.agenda-vazio{min-height:44px;line-height:44px;opacity:.4}
+.agenda-nota{font-size:.88rem;opacity:.75;margin:10px 0 0}

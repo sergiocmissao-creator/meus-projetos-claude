@@ -10,6 +10,45 @@
       var s = document.createElement('script'); s.src = 'https://js.stripe.com/v3/'; s.onload = ok; s.onerror = erro; document.head.appendChild(s);
     });
   }
+  // agenda por semana: o <select> continua guardando o horário escolhido, mas fica escondido
+  var semanas = [], semana = 0, agenda;
+  function diaSP(iso) { return new Date(new Date(iso).getTime() - 3 * 3600000).toISOString().slice(0, 10); } // Brasília, sem horário de verão
+  function mais(dia, n) { return new Date(Date.parse(dia + 'T12:00:00Z') + n * 86400000).toISOString().slice(0, 10); }
+  function segunda(dia) { return mais(dia, -((new Date(dia + 'T12:00:00Z').getUTCDay() + 6) % 7)); }
+  function curto(dia) { return dia.slice(8) + '/' + dia.slice(5, 7); }
+  function el(tag, classe, texto) { var e = document.createElement(tag); if (classe) e.className = classe; if (texto) e.textContent = texto; return e; }
+  function botao(texto, classe, acao) { var b = el('button', classe, texto); b.type = 'button'; b.addEventListener('click', acao); return b; }
+  function desenhar() {
+    if (!agenda) {
+      var lista = $('f-inicio').parentNode;
+      lista.setAttribute('data-lista', '');
+      agenda = el('div', 'agenda'); lista.parentNode.insertBefore(agenda, lista);
+    }
+    agenda.textContent = '';
+    $('reserva').classList.toggle('sem-horario', !$('f-inicio').value);
+    if (!semanas.length) return;
+    var seg = semanas[semana], nav = el('div', 'agenda-nav');
+    var antes = botao('‹', '', function () { semana--; desenhar(); }), depois = botao('›', '', function () { semana++; desenhar(); });
+    antes.disabled = semana === 0; depois.disabled = semana === semanas.length - 1;
+    antes.setAttribute('aria-label', 'Semana anterior'); depois.setAttribute('aria-label', 'Próxima semana');
+    nav.appendChild(antes); nav.appendChild(el('strong', '', 'Semana de ' + curto(seg) + ' a ' + curto(mais(seg, 4)))); nav.appendChild(depois);
+    var grade = el('div', 'agenda-grade');
+    ['Seg', 'Ter', 'Qua', 'Qui', 'Sex'].forEach(function (nome, i) {
+      var dia = mais(seg, i), coluna = el('div', 'agenda-dia');
+      coluna.appendChild(el('strong', '', nome)); coluna.appendChild(el('span', '', curto(dia)));
+      var livres = dados.horarios.filter(function (h) { return diaSP(h) === dia; });
+      livres.forEach(function (h) {
+        var hora = new Date(h).toLocaleTimeString('pt-BR', { timeZone: 'America/Sao_Paulo', hour: '2-digit', minute: '2-digit' });
+        var b = botao(hora, 'agenda-hora', function () { $('f-inicio').value = h; desenhar(); mostrarValor(); });
+        b.setAttribute('aria-pressed', String($('f-inicio').value === h)); b.setAttribute('aria-label', quando(h));
+        coluna.appendChild(b);
+      });
+      if (!livres.length) coluna.appendChild(el('span', 'agenda-vazio', '–'));
+      grade.appendChild(coluna);
+    });
+    agenda.appendChild(nav); agenda.appendChild(grade);
+    agenda.appendChild(el('p', 'agenda-nota', $('f-inicio').value ? 'Horário de Brasília.' : 'Horário de Brasília. Clique em um horário para continuar.'));
+  }
   function listar() {
     if (!API) return aviso('A reserva online ainda não está ligada.');
     aviso('Carregando horários…');
@@ -17,6 +56,9 @@
       dados = r;
       $('f-inicio').innerHTML = '<option value="">Selecione</option>';
       r.horarios.forEach(function (h) { $('f-inicio').add(new Option(quando(h), h)); });
+      semanas = r.horarios.map(function (h) { return segunda(diaSP(h)); }).filter(function (s, i, a) { return a.indexOf(s) === i; });
+      semana = Math.min(semana, Math.max(0, semanas.length - 1));
+      desenhar(); mostrarValor();
       aviso(r.horarios.length ? '' : 'Não há horários livres no momento.');
     }).catch(function () { aviso('Não foi possível carregar os horários.'); });
   }
@@ -27,7 +69,7 @@
     var gratis = comCupom === 0;
     $('metodos').hidden = gratis;
     $('reserva').querySelector('[type=submit]').textContent = gratis ? 'Reservar' : 'Reservar e pagar';
-    $('valor').textContent = !$('f-inicio').value ? '' : 'Sessão de 50 minutos: ' +
+    $('valor').textContent = !$('f-inicio').value ? '' : 'Sessão de 50 minutos, ' + quando($('f-inicio').value) + ': ' +
       (comCupom === null ? reais(dados.valor) : reais(comCupom) + ' (com cupom; sem cupom, ' + reais(dados.valor) + ')') + '.' +
       (gratis ? '' : ' O horário fica reservado por ' + dados.prazoMin + ' minutos enquanto você paga.');
   }
