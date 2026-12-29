@@ -55,3 +55,20 @@
     if (m.some(function (r) { return grids.indexOf(r.target) < 0; })) fit();
   }).observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['hidden'] });
 })();
+
+// Páginas novas que usam site.js sem a tag de estatísticas.
+(function () {
+  function carregarGoatCounter() {
+    if (window.goatcounter || document.querySelector('script[data-goatcounter], script[src*="gc.zgo.at/count.js"]')) return;
+    var script = document.createElement('script');
+    script.setAttribute('data-goatcounter', 'https://burnei.goatcounter.com/count');
+    script.async = true;
+    script.src = '//gc.zgo.at/count.js';
+    document.head.appendChild(script);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', carregarGoatCounter);
+  } else {
+    carregarGoatCounter();
+  }
+})();
