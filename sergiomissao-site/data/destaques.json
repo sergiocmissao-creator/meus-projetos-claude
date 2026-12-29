@@ -71,6 +71,17 @@
     },
     {
       "site": "burnei",
+      "rotulo": "Burnei · Jurídico",
+      "titulo": "Direito do empregador e do trabalhador",
+      "texto": "Afastamento pelo INSS, estabilidade, CAT, assédio moral e NR-1. Informação geral sobre direitos e deveres.",
+      "cta": "Ver direitos e deveres",
+      "link": "https://burnei.com.br/juridico/",
+      "imagem": "",
+      "imagemAlt": "",
+      "ajuste": "cover"
+    },
+    {
+      "site": "burnei",
       "rotulo": "Burnei · Artigos",
       "titulo": "Artigos sobre burnout",
       "texto": "Saúde mental, esgotamento e o trabalho como ele é: reflexões para quem lidera e para quem é liderado.",
@@ -101,17 +112,6 @@
       "imagem": "img/destaques/burnei-capa-atual.jpg",
       "imagemAlt": "Capa do livro BURNEI! E agora?",
       "ajuste": "contain"
-    },
-    {
-      "site": "burnei",
-      "rotulo": "Burnei · NR-1 na prática",
-      "titulo": "Riscos psicossociais agora fazem parte da NR-1",
-      "texto": "Desde 26 de maio de 2026, os fatores de risco psicossociais entram no gerenciamento de riscos ocupacionais. O que isso muda para trabalhadores, empresas e lideranças.",
-      "cta": "Entender a NR-1",
-      "link": "https://burnei.com.br/nr-1/",
-      "imagem": "",
-      "imagemAlt": "",
-      "ajuste": "cover"
     },
     {
       "site": "missaocoop",
