@@ -50,7 +50,7 @@
     e.preventDefault();
     var botao = this.querySelector('[type=submit]'); botao.disabled = true; aviso('Reservando…');
     chamar({ acao: 'reservar', inicio: $('f-inicio').value, nome: $('f-nome').value, email: $('f-email').value,
-      origem: new URLSearchParams(location.search).get('origem'), cupom: $('f-cupom').value, dono: $('f-dono').value, metodo: this.querySelector('[name=metodo]:checked').value }).then(function (r) {
+      origem: $('reserva').dataset.origem || new URLSearchParams(location.search).get('origem'), cupom: $('f-cupom').value, dono: $('f-dono').value, metodo: this.querySelector('[name=metodo]:checked').value }).then(function (r) {
       if (!r.ok) { botao.disabled = false; aviso(r.erro); return listar().then(function () { aviso(r.erro); }); }
       if (r.gratis) return fim('Reserva confirmada. O convite com o link do Meet vai para o seu e-mail.');
       reserva = r;
