@@ -5,7 +5,7 @@ Cada commit na main com mudanças nesta pasta publica o site.
 
 Regras fixas: não citar o autor pelo nome (usar "o autor"), sem links pessoais, sem nome da editora (só o link),
 livro À VENDA (desde 24/12/2026; não usar mais "pré-venda"), botões "Comprar o livro" levam a /o-livro/#onde-comprar, com todas as lojas (29/12/2026), sem preços, contatos só como link
-(exceto CVV 188 e SAMU 192); e-mail oficial contato@burnei.com.br (link mailto, no rodapé, em privacidade, termos, política editorial e Fale com a gente), rodapé "© 2026 Burnei · burnei.com.br", Instagram @burnei.oficial.
+(exceto CVV 188 e SAMU 192); e-mail oficial contato@burnei.com.br (link mailto, no rodapé, em privacidade, termos, política editorial e Fale com a gente), rodapé "© 2026 Burnei · burnei.com.br", Instagram @burnei.oficial e YouTube youtube.com/@burnei.oficial.
 A página /gratidao/ é criptografada no navegador (AES-GCM); para editar, descriptografar e recriptografar.
 
 ## Onde comprar (24/12/2026)
