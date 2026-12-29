@@ -4,7 +4,7 @@ Site publicado em https://burnei.com.br (Netlify, projeto "burnei", base directo
 Cada commit na main com mudanças nesta pasta publica o site.
 
 Regras fixas: não citar o autor pelo nome (usar "o autor"), sem links pessoais, sem nome da editora (só o link),
-livro À VENDA (desde 24/12/2026; não usar mais "pré-venda"), botão principal de compra em clubedeautores.com.br/livro/burnei?cart=true, sem preços, contatos só como link
+livro À VENDA (desde 24/12/2026; não usar mais "pré-venda"), botões "Comprar o livro" levam a /o-livro/#onde-comprar, com todas as lojas (29/12/2026), sem preços, contatos só como link
 (exceto CVV 188 e SAMU 192); e-mail oficial contato@burnei.com.br (link mailto, no rodapé, em privacidade, termos, política editorial e Fale com a gente), rodapé "© 2026 Burnei · burnei.com.br", Instagram @burnei.oficial.
 A página /gratidao/ é criptografada no navegador (AES-GCM); para editar, descriptografar e recriptografar.
 
@@ -42,3 +42,4 @@ A página /gratidao/ é criptografada no navegador (AES-GCM); para editar, descr
 - Páginas novas: `/juridico/` e `/ansiedade-e-cids/`. Os textos de saúde e direito aguardam revisão profissional.
 - Substitui a faixa "Burnout tem dois lados" como topo (a foto virou a manchete). Em 29/12/2026 o mesmo cabeçalho passou para todas as páginas (`assets/header.css`, ligado antes do `site.css`). O logo com fogo e fumaça (`assets/img/logo-capa.png`) é o padrão no topo e no rodapé; não usar "BURNEI!" em texto como logo.
 - "Agendar sessão" não aparece no topo nem no menu (decisão de 29/12/2026); o link fica em `/sobre/`.
+- `/servicos/` (botão "Nossos serviços" no topo): Palestras, Treinamentos e Mentoria disponíveis; Consultas on-line, Serviços jurídicos e Cursos como "Em breve" até haver quem os ofereça.
