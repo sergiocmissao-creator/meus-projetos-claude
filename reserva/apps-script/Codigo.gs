@@ -8,11 +8,12 @@ var CONFIG = {
   PRAZO_MIN: 10,
   DURACAO_MIN: 50,
   DIAS: [1, 2, 3, 4, 5],                  // segunda a sexta (conferir)
-  HORARIOS: ['17:00', '18:00', '19:00'],  // horário de Brasília (conferir)
+  HORARIOS: ['08:00', '17:00', '18:00', '19:00'], // horário de Brasília
+  ANTECEDENCIA_POR_HORA: { '08:00': 7 * 24 }, // o das 8h só com uma semana de antecedência
   BLOQUEADOS: ['12-24', '12-25', '12-31', '01-01'],
   ANTECEDENCIA_H: 24,                     // nada nas próximas 24h
   SO_ULTIMO_H: 48,                        // até 48h, só o último horário vago de cada dia
-  JANELA_DIAS: 15,                        // agenda no máximo 15 dias à frente
+  JANELA_DIAS: 28,                        // agenda até quatro semanas à frente
   MAX_PENDENTES: 3,                       // limita quem tentar travar a agenda sem pagar
   AGENDA: 'primary',
   ORIGENS: { sm: 'sergiomissao.com.br', burnei: 'burnei.com.br', missaocoop: 'missaocoop.com.br' },
@@ -168,7 +169,8 @@ function horariosLivres_(agora) {
     if (CONFIG.DIAS.indexOf(dia.getUTCDay()) < 0 || CONFIG.BLOQUEADOS.indexOf(iso.slice(5)) >= 0) continue;
     CONFIG.HORARIOS.forEach(function (h) {
       var ini = new Date(iso + 'T' + h + ':00-03:00');
-      if (ini.getTime() >= min) lista.push(ini);
+      var minimo = Math.max(min, agora.getTime() + (CONFIG.ANTECEDENCIA_POR_HORA[h] || 0) * 3600000);
+      if (ini.getTime() >= minimo) lista.push(ini);
     });
   }
   if (!lista.length) return [];
