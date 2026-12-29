@@ -1,0 +1,15 @@
+/* Cabeçalho em formato de portal nas páginas internas (29/12/2026). Usado com site.css. */
+.mast{background:#fff}
+.mast .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding:6px 16px}
+.mast .marca{display:flex;flex-wrap:wrap;align-items:flex-end;gap:4px 16px}
+.mast .mlogo,.mast .mlogo img{display:block}
+.mast .mlogo img{width:clamp(130px,15vw,165px);height:auto}
+.mast .slogan{color:#5A544C;font-weight:600;font-size:14px;padding-bottom:6px;margin:0}
+.mast .acoes{display:flex;flex-wrap:wrap;gap:8px}
+.mast .cta{background:#B8430F;color:#fff;font-weight:700;font-size:16px;text-decoration:none;padding:10px 18px}
+.mast .cta.sec{background:#fff;color:#1B1A18;border:2px solid #1B1A18;padding:8px 16px}
+.mast .cta:hover{background:#1B1A18;color:#fff}
+.faixa{background:#fff;border-top:3px solid #1B1A18;border-bottom:4px solid #D9531E;position:sticky;top:0;z-index:50}
+.faixa .wrap{display:flex;overflow-x:auto;justify-content:space-between;gap:4px;padding:0 16px}
+.faixa a{white-space:nowrap;padding:11px 8px;font-weight:800;font-size:13px;text-transform:uppercase;text-decoration:none;color:#1B1A18}
+.faixa a:hover,.faixa a[aria-current="page"]{color:#B8430F}
