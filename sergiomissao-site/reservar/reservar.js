@@ -45,14 +45,14 @@
         var b = botao(hora, 'agenda-hora ' + (livre ? 'livre' : 'ocupado'), function () { $('f-inicio').value = h; desenhar(); mostrarValor(); });
         b.disabled = !livre;
         b.setAttribute('aria-pressed', String($('f-inicio').value === h));
-        b.setAttribute('aria-label', quando(h) + (livre ? ', livre' : ', indisponível'));
+        b.setAttribute('aria-label', quando(h) + (livre ? ', disponível' : ', indisponível'));
         coluna.appendChild(b);
       });
       grade.appendChild(coluna);
     });
     agenda.appendChild(nav); agenda.appendChild(grade);
     var legenda = el('p', 'agenda-legenda');
-    legenda.appendChild(el('span', 'livre', 'Livre')); legenda.appendChild(el('span', 'ocupado', 'Indisponível'));
+    legenda.appendChild(el('span', 'livre', 'Disponível')); legenda.appendChild(el('span', 'ocupado', 'Indisponível'));
     agenda.appendChild(legenda);
     agenda.appendChild(el('p', 'agenda-nota', $('f-inicio').value ? 'Horário de Brasília.' : 'Horário de Brasília. Clique em um horário para continuar.'));
   }
