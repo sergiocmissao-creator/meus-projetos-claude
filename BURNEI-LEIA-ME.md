@@ -47,3 +47,9 @@ A página /gratidao/ é criptografada no navegador (AES-GCM); para editar, descr
 ## Datas de conferência (decisão de 30/12/2026)
 
 Nenhuma página mostra data de verificação, conferência, consulta ou revisão ("Última revisão", "Situação conferida em", "Consultado em"). Ficam só as datas de publicação das notícias, dos atos e das fontes.
+
+## Quadrinho do dia (home)
+- O 1º slide do quadro "Destaques" do topo da home (`#r1`) é o quadrinho do dia, entre as marcas `<!-- quadrinho-do-dia:inicio -->` e `<!-- quadrinho-do-dia:fim -->`.
+- Fonte: pasta do Google Drive "quadrinhos do @burnei.oficial" (id 1Z7vjJDFbMEO5xA4qihRxnOGFS8E696JB). O nome do arquivo começa com a data do post no Instagram em `aammdd` (ex.: `261230_ A volta da Vera.png`).
+- A tarefa agendada "Quadrinho do dia Burnei" troca o slide toda manhã: imagem em `burnei-site/quadrinhos/<aammdd>.jpg` (900×900, JPEG), título do arquivo no `<strong>`, link para o Instagram @burnei.oficial. Em dia sem quadrinho, fica o último publicado (decisão de 30/12/2026).
+- Não usar /assets para os quadrinhos (cache de 7 dias); cada dia tem nome de arquivo próprio.
