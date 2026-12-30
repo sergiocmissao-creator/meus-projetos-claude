@@ -43,3 +43,7 @@ A página /gratidao/ é criptografada no navegador (AES-GCM); para editar, descr
 - Substitui a faixa "Burnout tem dois lados" como topo (a foto virou a manchete). Em 29/12/2026 o mesmo cabeçalho passou para todas as páginas (`assets/header.css`, ligado antes do `site.css`). O logo com fogo e fumaça (`assets/img/logo-capa.png`) é o padrão no topo e no rodapé; não usar "BURNEI!" em texto como logo.
 - "Agendar sessão" não aparece no topo nem no menu (decisão de 29/12/2026); o link fica em `/sobre/`.
 - `/servicos/` (botão "Nossos serviços" no topo): Palestras, Treinamentos e Mentoria disponíveis; Consultas on-line, Serviços jurídicos e Cursos como "Em breve" até haver quem os ofereça.
+
+## Datas de conferência (decisão de 30/12/2026)
+
+Nenhuma página mostra data de verificação, conferência, consulta ou revisão ("Última revisão", "Situação conferida em", "Consultado em"). Ficam só as datas de publicação das notícias, dos atos e das fontes.
