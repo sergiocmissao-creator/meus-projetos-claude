@@ -65,3 +65,15 @@ h2{scroll-margin-top:60px}
 .portal .site-footer{margin-top:0}
 .portal .book{background:none;padding:0}
 .portal .book .prevenda-box{margin-top:0}
+/* manchete com o quadrinho do dia (30/12/2026) */
+.manchete.mq{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:stretch;background:var(--ink)}
+.mq-img{display:flex;align-items:center;justify-content:center;background:#fff;padding:10px}
+.mq-img img{width:100%;height:auto;aspect-ratio:auto;object-fit:contain;display:block}
+.mq-cta{display:flex;flex-direction:column;justify-content:center;gap:10px;padding:22px 20px;color:#fff}
+.mq-cta .tag{align-self:flex-start}
+.mq-t{font:400 clamp(24px,2.6vw,34px)/1.1 var(--disp);text-wrap:balance}
+.mq-ig{font-size:18px;color:#e8e0d5} .mq-ig strong{color:#FF8A57;font-weight:700}
+.mq-d{color:#e8e0d5;font-size:15px}
+.mq-btn{align-self:flex-start;background:var(--orange);color:#fff;text-decoration:none;font-weight:700;padding:11px 18px;border-radius:6px;margin-top:4px}
+.mq-btn:hover{background:#fff;color:var(--ink)}
+@media(max-width:800px){.manchete.mq{grid-template-columns:1fr}}
