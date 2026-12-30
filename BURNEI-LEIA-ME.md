@@ -51,5 +51,5 @@ Nenhuma página mostra data de verificação, conferência, consulta ou revisão
 ## Quadrinho do dia (home)
 - O 1º slide do quadro "Destaques" do topo da home (`#r1`) é o quadrinho do dia, entre as marcas `<!-- quadrinho-do-dia:inicio -->` e `<!-- quadrinho-do-dia:fim -->`.
 - Fonte: pasta do Google Drive "quadrinhos do @burnei.oficial" (id 1Z7vjJDFbMEO5xA4qihRxnOGFS8E696JB). O nome do arquivo começa com a data do post no Instagram em `aammdd` (ex.: `261230_ A volta da Vera.png`).
-- A tarefa agendada "Quadrinho do dia Burnei" troca o slide toda manhã: imagem em `burnei-site/quadrinhos/<aammdd>.jpg` (900×900, JPEG), título do arquivo no `<strong>`, link para o Instagram @burnei.oficial. Em dia sem quadrinho, fica o último publicado (decisão de 30/12/2026).
+- A tarefa agendada "Quadrinho do dia Burnei" troca o slide toda manhã: imagem em `burnei-site/quadrinhos/<aammdd>.jpg`, recortada sem o rodapé do quadrinho (linha, @burnei.oficial, logo e burnei.com.br), 1000 px de largura, JPEG. O slide mostra só o quadrinho, grande, sem legenda por cima (decisão de 30/12/2026); o clique leva ao Instagram @burnei.oficial. Em dia sem quadrinho, fica o último publicado (decisão de 30/12/2026).
 - Não usar /assets para os quadrinhos (cache de 7 dias); cada dia tem nome de arquivo próprio.
