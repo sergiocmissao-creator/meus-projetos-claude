@@ -73,7 +73,7 @@ preview=os.environ.get('SITE_PREVIEW')=='1'
 for p in files:
     t=p.read_text()
     if not preview and ('a preencher' in t.lower()) and 'quem-voce-contrataria' not in p.parts:errors.append(f'{p}: "a preencher" fora da prévia')
-    if 'wa.me/' in t and 'wa.me/5511916556521' not in t:errors.append(f'{p}: WhatsApp diferente do DDD 11')
+    if 'wa.me/' in t and 'wa.me/5511910880128' not in t:errors.append(f'{p}: WhatsApp diferente do DDD 11')
     for bad in ('99653-6157','99137-0128','FGV','MBA'):
         if bad in t and 'artigos' not in p.parts and 'posts' not in p.parts:errors.append(f'{p}: termo proibido {bad}')
 

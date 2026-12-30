@@ -19,7 +19,7 @@ PREVIEW = os.environ.get('SITE_PREVIEW') == '1'
 pages = {}          # path -> title (entram no sitemap)
 noindex_pages = set()
 
-WA_NUMBER = '5511916556521'
+WA_NUMBER = '5511910880128'
 AGENDA = '/agendar/'  # página de escolha: conversa inicial ou sessão (dez/2026)
 AGENDA_50 = 'https://calendar.app.google/fySRLxRJPkQRfTRTA'  # sessão de 50 min, R$ 445,00
 PIX = 'af97f0c6-adb4-438e-a994-2406b0f6172d'  # chave Pix aleatória (dez/2026)
@@ -168,7 +168,7 @@ def footer_html():
             + col('Serviços', [('/palestras/','Palestras'),('/mentoria/','Mentoria'),('/consultoria/','Consultoria'),('/treinamentos/','Treinamentos')])
             + col('Para quem contrata', [('/organizadores/','Para organizadores'),('/palestras/#fichas','Fichas das palestras'),('/contato/','Contato e propostas')])
             + col('Conteúdos', [('/conteudos/','Todos os conteúdos'),('/artigos/','O Lado B da Liderança'),('/posts/','Posts'),('/quem-voce-contrataria/','Quem você contrataria?'),('/decisor-por-um-dia/','Decisor por um Dia')])
-            + col('Contato', [(wa('uma proposta'),'WhatsApp: +55 11 91655-6521'),('mailto:contato@sergiomissao.com.br','contato@sergiomissao.com.br'),('https://www.linkedin.com/in/missao','LinkedIn'),('https://www.instagram.com/sergio.missao','Instagram')])
+            + col('Contato', [(wa('uma proposta'),'WhatsApp: +55 11 91088-0128'),('mailto:contato@sergiomissao.com.br','contato@sergiomissao.com.br'),('https://www.linkedin.com/in/missao','LinkedIn'),('https://www.instagram.com/sergio.missao','Instagram')])
             + '</div><p class="wrap copyright">© <span id="ano">2026</span> Sérgio Missão · #NaMissão</p></footer>')
 
 def page(path, title, desc, body, og='foto-palco.jpg', theme='', noindex=False, og_alt=''):
@@ -258,7 +258,7 @@ def talkcards(compact=False):
     return out+'</div>'
 
 def ficha(t):
-    rows = [('Tema',t['intro']),('Para quem',t['public']),('Quando faz sentido',t['when']),('Duração',t['duration']),('Formatos',t['formats']),('Requisitos técnicos',REQUISITOS),('Contato','WhatsApp +55 11 91655-6521 · contato@sergiomissao.com.br')]
+    rows = [('Tema',t['intro']),('Para quem',t['public']),('Quando faz sentido',t['when']),('Duração',t['duration']),('Formatos',t['formats']),('Requisitos técnicos',REQUISITOS),('Contato','WhatsApp +55 11 91088-0128 · contato@sergiomissao.com.br')]
     return ('<div class="ficha" id="ficha"><p class="eyebrow">Ficha da palestra</p><h2>'+E(t['title'])+' — resumo para encaminhar</h2><dl>'
             + ''.join('<dt>'+E(a)+'</dt><dd>'+E(b)+'</dd>' for a,b in rows)
             + '</dl><div class="actions no-print"><button class="button secondary js-print" type="button" hidden>Imprimir ou salvar em PDF</button>'+link('/organizadores/','Biografia e fotos para divulgação →')+'</div></div>')
@@ -407,7 +407,7 @@ offers=[('Palestra Burnout Sem Lados','a palestra Burnout Sem Lados','Solicitar 
 body=hero('Contato comercial','Vamos conversar sobre o que você precisa.','Escolha o assunto para abrir o WhatsApp com a mensagem já identificada, ou escreva pelo formulário.')
 body+=section('Escolha o assunto da conversa','<div class="grid three">'+''.join('<article class="card"><h3>'+E(t)+'</h3>'+cta(s,l)+'</article>' for t,s,l in offers)+'<article class="card"><h3>Livro '+E(LIVRO)+'</h3><p>Lançamento e novidades em '+livro_link('burnei.com.br')+'.</p>'+cta('o livro '+LIVRO,'Perguntar sobre o livro')+'</article></div>')
 body+=section('Prefere escrever?','<div class="form-grid"><div><p class="reading">Se ainda não sabe qual serviço pedir, descreva a situação. A resposta indica o caminho e os próximos passos.</p></div>'+contato_form()+'</div>','formulario')
-body+=section('Contato direto','<div class="grid two"><div><h3>WhatsApp e e-mail</h3><p>'+link(wa('uma necessidade profissional'),'+55 11 91655-6521')+'</p><p>'+link('mailto:contato@sergiomissao.com.br','contato@sergiomissao.com.br')+'</p></div><div><h3>Agendamento</h3><p>Use a agenda para consultar os horários oferecidos.</p>'+link(AGENDA,'Consultar agenda →')+'</div></div>')
+body+=section('Contato direto','<div class="grid two"><div><h3>WhatsApp e e-mail</h3><p>'+link(wa('uma necessidade profissional'),'+55 11 91088-0128')+'</p><p>'+link('mailto:contato@sergiomissao.com.br','contato@sergiomissao.com.br')+'</p></div><div><h3>Agendamento</h3><p>Use a agenda para consultar os horários oferecidos.</p>'+link(AGENDA,'Consultar agenda →')+'</div></div>')
 body+=section('Dúvidas frequentes',faq([('Como são definidos os valores?','Serviços corporativos recebem proposta conforme objetivo, público e escopo. Mentoria e preparação individual: sessão de 50 minutos, com conversa inicial de 15 minutos sem custo. O valor aparece na hora da reserva.'),('Como escolher a palestra?','Conte o objetivo do evento e o perfil do público. A conversa inicial ajuda a relacionar a necessidade ao portfólio. As fichas das palestras trazem tema, público e duração.'),('Qual a diferença entre mentoria e consultoria?','A mentoria trabalha com uma pessoa e suas decisões. A consultoria trabalha com a organização quando um problema se repete entre pessoas ou áreas.'),('Qual a diferença entre mentoria e preparação individual?','A mentoria acompanha desafios ao longo do tempo. A preparação se concentra em uma situação específica, como entrevista ou avaliação de desempenho.')]),'duvidas')
 page('contato','Contato e propostas','Solicite uma proposta de palestra, mentoria, consultoria, ou treinamento.',body)
 def pagamento_50():
@@ -545,7 +545,7 @@ def qvc_header(crumbs_html):
             + '<a class="qvc-cta" href="/contato/">' + E(CTA_LABEL) + '</a></nav></div><nav class="wrap qvc-crumb" aria-label="Você está em">' + crumbs_html + '</nav></header>')
 
 QVC_FOOTER = ('<footer class="footer"><div class="wrap"><p class="qvc-foot"><a href="/palestras/">Palestras</a><a href="/mentoria/">Mentoria</a><a href="/consultoria/">Consultoria</a><a href="/treinamentos/">Treinamentos</a><a href="/organizadores/">Para organizadores</a><a href="/contato/">Contato</a></p>'
-              '<p><a href="' + E(wa('uma proposta')) + '">WhatsApp: +55 11 91655-6521</a> · <a href="mailto:contato@sergiomissao.com.br">contato@sergiomissao.com.br</a> · <a href="https://www.linkedin.com/in/missao" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://www.instagram.com/sergio.missao" target="_blank" rel="noopener">Instagram</a></p>'
+              '<p><a href="' + E(wa('uma proposta')) + '">WhatsApp: +55 11 91088-0128</a> · <a href="mailto:contato@sergiomissao.com.br">contato@sergiomissao.com.br</a> · <a href="https://www.linkedin.com/in/missao" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://www.instagram.com/sergio.missao" target="_blank" rel="noopener">Instagram</a></p>'
               '<p>© <span id="ano">2026</span> Sérgio Missão · #NaMissão</p></div></footer>')
 
 def qvc_prepare(heading_tag='h2'):
