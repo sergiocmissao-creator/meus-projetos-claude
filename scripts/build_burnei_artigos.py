@@ -174,7 +174,7 @@ def main():
         return (f'<article><img class="thumb" src="{i["capa"]}" alt="{e(i["alt"])}"><p class="kicker">Artigo</p>'
                 f'<h3><a href="/artigos/{i["slug"]}/">{e(i["titulo"])}</a></h3><p>{e(i["resumo"])}</p></article>')
     inicio = SITE / 'index.html'
-    nr1 = re.search(r'<article><p class="kicker">NR-1</p>.*?</article>', inicio.read_text(encoding='utf-8'), re.S).group(0)
+    nr1 = re.search(r'<article>(?:<img[^>]*>)?<p class="kicker">NR-1</p>.*?</article>', inicio.read_text(encoding='utf-8'), re.S).group(0)
     bloco = ('<!-- artigo-destaque -->\n<h2>Agora no BURNEI!</h2>\n<div class="news">\n' + nr1 + '\n'
              + '\n'.join(chamada(i) for i in itens[:2])
              + '\n</div><p class="mais"><a href="/artigos/">Todos os artigos →</a></p>\n<!-- /artigo-destaque -->\n')

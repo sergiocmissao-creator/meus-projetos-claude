@@ -82,3 +82,7 @@ h2{scroll-margin-top:60px}
 .mq-btn{background:var(--orange);color:#fff;font-weight:700;padding:10px 18px;border-radius:6px;flex:none;transition:background .2s}
 @media(prefers-reduced-motion:reduce){.mq-img,.mq-img:hover{transform:none}}
 @media(max-width:800px){.mq-txt{font-size:13px}.mq-btn{padding:9px 14px}}
+/* imagens em todos os blocos da página inicial (31/12/2026) */
+.pillars img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block;margin-bottom:8px}
+.chamadas img{width:calc(100% + 36px);max-width:none;height:auto;aspect-ratio:16/9;object-fit:cover;display:block;margin:-18px -18px 10px}
+.portal .book .livro-capa{width:130px;height:auto;display:block;margin-bottom:12px}
