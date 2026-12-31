@@ -51,7 +51,12 @@ Nenhuma página mostra data de verificação, conferência, consulta ou revisão
 ## Quadrinho do dia (home)
 - Desde 30/12/2026 a manchete da home (quadro grande do topo) é "BURNEI! em quadrinhos": fundo laranja com pontinhos, selo "BURNEI! em quadrinhos" no alto, o quadrinho do dia num cartão branco no meio e, embaixo, a faixa preta "Siga a gente no Instagram @burnei.oficial" com o botão "Seguir". O h1 da página continua no HTML (classe .sr). Estilos no fim de assets/home.css.
 - O quadrinho fica entre as marcas `<!-- quadrinho-do-dia:inicio -->` e `<!-- quadrinho-do-dia:fim -->` dentro de `.manchete.mq`.
-- O livro aparece nos dois quadros pequenos, em posições diferentes: 1º slide de `#r1` (capa) e 3º slide de `#r2` (autor com o livro).
+- O livro aparece nos dois quadros pequenos, em posições diferentes: 2º slide de `#r1` (capa) e 3º slide de `#r2` (autor com o livro).
 - Fonte: pasta do Google Drive id 1Z7vjJDFbMEO5xA4qihRxnOGFS8E696JB. O nome do arquivo começa com a data do post no Instagram em `aammdd` (ex.: `261230_ A volta da Vera.png`).
 - A tarefa agendada "Quadrinho do dia Burnei" troca o quadrinho toda manhã: imagem em `burnei-site/quadrinhos/<aammdd>.jpg`, recortada sem o rodapé do quadrinho (linha, @burnei.oficial, logo e burnei.com.br), 1000 px de largura, JPEG. Em dia sem quadrinho, fica o último publicado.
 - Não usar /assets para os quadrinhos (cache de 7 dias); cada dia tem nome de arquivo próprio.
+
+## Carrosséis da home: rodízio dos artigos (31/12/2026)
+- `#r1` (de cima) e `#r2` (de baixo) têm 5 slides cada.
+- O artigo mais novo fica em `#r1` nos slides 1 e 3; os slides 2, 4 e 5 são livro, palestra e NR-1.
+- Quando sai um artigo novo, o anterior desce para `#r2` e o artigo mais antigo sai de `#r2`. O slide do livro em `#r2` permanece.
