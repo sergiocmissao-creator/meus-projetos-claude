@@ -55,3 +55,18 @@ Nenhuma página mostra data de verificação, conferência, consulta ou revisão
 - Fonte: pasta do Google Drive id 1Z7vjJDFbMEO5xA4qihRxnOGFS8E696JB. O nome do arquivo começa com a data do post no Instagram em `aammdd` (ex.: `261230_ A volta da Vera.png`).
 - A tarefa agendada "Quadrinho do dia Burnei" troca o quadrinho toda manhã: imagem em `burnei-site/quadrinhos/<aammdd>.jpg`, recortada sem o rodapé do quadrinho (linha, @burnei.oficial, logo e burnei.com.br), 1000 px de largura, JPEG. Em dia sem quadrinho, fica o último publicado.
 - Não usar /assets para os quadrinhos (cache de 7 dias); cada dia tem nome de arquivo próprio.
+
+## Home com carrossel único e quadro Destaques (31/12/2026, prévia aguardando aprovação)
+- Substitui os quadros `#r1` (4 s) e `#r2` (6 s) por um carrossel `#carrossel` (5 s, `data-ms="5000"`, `assets/home.js`), com setas, pontos, pausa e respeito a movimento reduzido. Cada `a.cslide` tem imagem e título; para incluir um slide, acrescentar também um botão em `.cpontos`.
+- À direita, quadro fixo `aside.destaques`: quadrinho do dia (mesma `div.manchete.mq` e mesmas marcas) e três chamadas em `ul.dlista`, editadas à mão. No celular vem logo abaixo do carrossel.
+- Ao publicar: ajustar na tarefa "Quadrinho do dia Burnei" as referências a `#r1`/`#r2` (não existirão mais).
+
+## Arquivos das publicações no Drive (31/12/2026)
+Conta contato@sergiomissao.com.br, 01 - Burnei / 02 - Gestão de Mídias Sociais. Destino antigo (GESTÃO_MIDIAS_SOCIAIS/BURNEI, id 14oaRZZm0VI-aEIAfvk2OlvgAeDYCSUGR) não é mais usado.
+- 02 - Imagens de Posts/Publicações: id 174uRelmmlZ9k3B4vtAnAj0NbIJPtN7x_
+  - 01 - Artes com texto: id 1DPhgp2F-6aPLxeT_YpUbztDuCvZuPg5d
+  - 02 - Imagens sem texto: id 1kypvEJnGRfQgAR4DrftJSRYHyToDurD-
+  - Serie_Quadrinhos: id 1Z7vjJDFbMEO5xA4qihRxnOGFS8E696JB (mesmo id de antes)
+- 03 - Textos e Legendas: id 171ho5d21BTTui8-l4t66xHuzRaiyuSDc
+- 04 - Vídeos e Reels: id 1p3nYXbPGSZnEIKa86o0ha3qTLnX3LlnM
+- 05 - Planejamento e Resultados: id 1I_07eiJ_ALn1obGVoWDWp9rdYm81hJXc
