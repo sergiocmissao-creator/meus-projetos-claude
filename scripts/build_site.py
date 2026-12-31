@@ -432,7 +432,7 @@ def bloco_pix():
 # Agendamento: página de escolha; o horário é marcado na página do Google, em nova aba (dez/2026)
 def sessao_card(eyebrow, nome, preco, txt, acao, destaque=False, pix=False):
     pix_html = ('<p class="pix">Pagamento por Pix antes da sessão. Chave aleatória: <code>'+E(PIX)+'</code></p>') if pix else ''
-    return ('<article class="card'+(' card-destaque' if destaque else '')+'"><p class="eyebrow">'+E(eyebrow)+'</p><h2 class="h3">'+E(nome)+'</h2>'
+    return ('<article class="card'+(' card-destaque' if destaque else '')+'"><p class="eyebrow">'+E(eyebrow)+'</p><h2 class="h3">'+E(nome)+'</h2>'+
             (('<p class="preco"><strong>'+E(preco)+'</strong></p>') if preco else '')+'<p>'+E(txt)+'</p>'+pix_html+'<div class="actions">'+acao+'</div></article>')
 acao15 = (link(AGENDA_15,'Ver horários','button',ext=True) if AGENDA_15 else msg_choice('uma conversa inicial de 15 minutos','Combinar a conversa'))
 body=hero('Agendamento','Escolha o tipo de conversa.','Comece pela conversa inicial sem custo ou agende direto a sua sessão.',crumb=crumbs([('/','Início'),(None,'Agendar')]))
