@@ -664,9 +664,9 @@ body += section('Todos os conteúdos',filters+'<ul class="c-list" id="lista">'+'
 page('conteudos','Conteúdos','Artigos, posts, a série Quem você contrataria? e o método Decisor por um Dia, com busca por tema e formato.',body,og='img/series/o-lado-b-da-lideranca.jpg')
 
 # ---------------------------------------------------------------- carrossel da home (dez/2026)
-# 6 slides, 2 de cada site, sem dois do mesmo site lado a lado (decisão de 24/12/2026): 1 livro (Burnei) · 2 Lado B mais
+# 7 slides, sem dois do mesmo site lado a lado (decisão de 24/12/2026; o 7º entrou em 30/12/2026): 1 livro (Burnei) · 2 Lado B mais
 # recente (automático) · 3 Legado Coop (MissãoCoop, até 14/05/2027) · 4 mentoria (produto de sergiomissao.com.br)
-# · 5 sorteio do Burnei · 6 sorteio da MissãoCoop. Os sorteios trocam a cada volta. Fonte dos slides 2 a 7: sergiomissao-site/data/destaques.json.
+# · 5 sorteio do Burnei · 6 sorteio da MissãoCoop · 7 preparação para entrevistas (imagem da última rodada de Quem você contrataria?). Os sorteios trocam a cada volta. Fonte dos slides 2 a 7: sergiomissao-site/data/destaques.json.
 DESTAQUES = json.loads((OUT / 'data/destaques.json').read_text())
 SITE_NOME = {'sergiomissao':'sergiomissao.com.br','burnei':'burnei.com.br','missaocoop':'missaocoop.com.br'}
 UTM = 'utm_source=sergiomissao.com.br&utm_medium=carrossel-home&utm_campaign=destaques'
@@ -725,6 +725,10 @@ if legado and _date.today().isoformat() <= legado.get('ate', '9999-12-31'):
 else:
     slides.append((_sem_js('missaocoop'),'aleatorio-missaocoop-2'))
 slides += [(slide_data(DESTAQUES['produto']),'produto'),(_sem_js('burnei'),'aleatorio-burnei'),(_sem_js('missaocoop'),'aleatorio-missaocoop')]
+# 7 · preparação para entrevistas (30/12/2026): texto fixo; a imagem é sempre a arte da rodada mais recente de Quem você contrataria?
+slides.append((slide_data({'site':'sergiomissao','rotulo':'Quem você contrataria? · Rodada '+f"{r['num']:02d}",'titulo':'Vai entrevistar ou ser entrevistado?',
+    'texto':'Prepare-se para a conversa que decide. Agende um horário.','cta':'Agendar um horário','link':'/agendar/',
+    'imagem':r['img'].lstrip('/'),'imagemAlt':r['alt'],'ajuste':'contain'}),'entrevista'))
 carousel = ('<section class="home-slider" aria-roledescription="carrossel" aria-label="Destaques"><div class="wrap">'
             '<div class="hs-viewport"><div class="hs-track" id="hs-track" aria-live="off">'
             + ''.join(slide_html(d, i, len(slides), slot) for i, (d, slot) in enumerate(slides, 1)) +

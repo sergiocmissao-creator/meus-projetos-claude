@@ -48,7 +48,7 @@ Integrar o agendamento ao Calendário do Google Workspace e definir como receber
 
 ## Carrossel de destaques da página inicial (21/12/2026)
 
-Regra (decisão de 24/12/2026): a home de sergiomissao.com.br abre com um carrossel de 6 slides em volta contínua (do 6 segue para o 1), 2 de cada site, sem dois do mesmo site lado a lado. Cada slide mostra só o logo do site no topo (sem o nome do site escrito) e leva à página do respectivo site:
+Regra (decisão de 24/12/2026): a home de sergiomissao.com.br abre com um carrossel de 7 slides em volta contínua (do 7 segue para o 1), sem dois do mesmo site lado a lado (o 7º entrou em 30/12/2026). Cada slide mostra só o logo do site no topo (sem o nome do site escrito) e leva à página do respectivo site:
 
 1. Livro BURNEI! E agora? à venda (`destaques.json` → `burnei`): campanha fixa "Burnout tem dois lados", foto do autor com o livro, rodapé burnei.com.br.
 2. Edição mais recente de O Lado B da Liderança: automática, sai do `editorial.json`.
@@ -56,6 +56,7 @@ Regra (decisão de 24/12/2026): a home de sergiomissao.com.br abre com um carros
 4. Mentoria (`produto`): sessão individual de 50 min, link /agendar/, foto `img/destaques/mentoria-conversa.jpg` (sem foto do Sergio e sem o livro BURNEI!: no sergiomissao.com.br o burnei só aparece em marketing específico, decisão de 30/12/2026). Fundo branco com contorno azul e título azul.
 5. Sorteio do Burnei: um item do site `burnei` em `aleatorio`, trocado a cada volta.
 6. Sorteio da MissãoCoop: um item do site `missaocoop` em `aleatorio` (inclui o destaque principal `missaocoop`), trocado a cada volta.
+7. Preparação para entrevistas (automático, no gerador): "Vai entrevistar ou ser entrevistado?" / "Prepare-se para a conversa que decide. Agende um horário.", botão "Agendar um horário" (/agendar/). O texto é fixo; só a imagem muda, sempre a arte da rodada mais recente de Quem você contrataria? (decisão de 30/12/2026).
 
 Nenhum slide mostra valores. Slides de fundo claro sempre com contorno azul e texto em azul.
 
