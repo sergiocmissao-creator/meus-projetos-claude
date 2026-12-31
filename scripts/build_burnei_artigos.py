@@ -18,6 +18,9 @@ ASSINATURA = 'Redação BURNEI!'
 
 # titulo no editorial.json, slug, resumo (frase do próprio texto), capa, texto alternativo
 SELECAO = [
+    ('Quando cobrar virou assediar?', 'quando-cobrar-virou-assediar',
+     'Entre o direito de liderar e o direito de ser respeitado, existe uma fronteira que empresas, gestores e trabalhadores precisam aprender a reconhecer.', 'quando-cobrar-virou-assediar.jpg',
+     'Uma gestora e um trabalhador conversam com seriedade e respeito, sentados em lados opostos de uma mesa.'),
     ('Por que tanta gente boa adoece fazendo um trabalho em que acredita?', 'por-que-tanta-gente-boa-adoece',
      'Sustentável é o que dura… e nada dura feito por pessoas esgotadas.', 'por-que-tanta-gente-boa-adoece.jpg',
      None),
@@ -30,6 +33,15 @@ SELECAO = [
      'Burnout não é fraqueza... não é mimimi... É um dado.', 'burnout-nao-e-mimimi.jpg',
      'Homem segura um bilhete com a palavra mimimi riscada e uma folha com o gráfico de afastamentos por saúde mental e os dizeres dado real'),
 ]
+
+# Metadados de artigos exclusivos do BURNEI!, sem publicação no site SM.
+EXCLUSIVOS = {
+    'Quando cobrar virou assediar?': {
+        "data": "2026-12-31",
+        "resumo": 'Entre o direito de liderar e o direito de ser respeitado, existe uma fronteira que empresas, gestores e trabalhadores precisam aprender a reconhecer.',
+        "imagemAlt": 'Uma gestora e um trabalhador conversam com seriedade e respeito, sentados em lados opostos de uma mesa.',
+    },
+}
 
 e = html.escape
 
@@ -69,6 +81,25 @@ def corpo(texto, titulo):
     return '\n'.join(saida)
 
 
+def corpo_markdown(texto, titulo):
+    """Renderiza títulos, ênfase, listas e links HTTPS do manuscrito editorial."""
+    def inline(valor):
+        valor = e(valor)
+        valor = re.sub(r'\[([^\]\n]+)\]\((https://[^\s)]+)\)', r'<a href="\2">\1</a>', valor)
+        valor = re.sub(r'\*\*([^*\n]+)\*\*', r'<strong>\1</strong>', valor)
+        return re.sub(r'(?<!\*)\*([^*\n]+)\*(?!\*)', r'<em>\1</em>', valor)
+
+    saida = []
+    for bloco in re.split(r'\n\s*\n', texto.strip().removeprefix(titulo).strip()):
+        if bloco.startswith('## '):
+            saida.append('<h2>' + inline(bloco[3:]) + '</h2>')
+        elif all(linha.startswith('- ') for linha in bloco.splitlines()):
+            saida.append('<ul>' + ''.join('<li>' + inline(linha[2:]) + '</li>' for linha in bloco.splitlines()) + '</ul>')
+        else:
+            saida.append('<p>' + inline(bloco).replace('\n', '<br>') + '</p>')
+    return '\n'.join(saida)
+
+
 def data_br(iso):
     a, m, d = iso.split('-')
     return f'{d}/{m}/{a}'
@@ -77,6 +108,7 @@ def data_br(iso):
 def main():
     dados = json.loads((FONTE / 'data/editorial.json').read_text(encoding='utf-8'))
     todos = {x['titulo']: x for x in dados['artigos'] + dados['posts']}
+    todos.update(EXCLUSIVOS)
     itens = []
     for titulo, slug, resumo, capa, alt in SELECAO:
         x = todos[titulo]
@@ -133,7 +165,7 @@ def main():
                f'<div class="wrap page-head">\n<p class="kicker"><a href="/artigos/">Artigos</a></p>\n<h1>{e(i["titulo"])}</h1>\n'
                f'{assinado(i)}\n</div>\n'
                f'<article class="wrap"><div class="prose">\n<img class="artigo-capa" src="{i["capa"]}" alt="{e(i["alt"])}" width="1200" height="675">\n'
-               f'{corpo(i["texto"], i["titulo"])}\n</div></article>\n'
+               f'{(corpo_markdown if i["titulo"] in EXCLUSIVOS else corpo)(i["texto"], i["titulo"])}\n</div></article>\n'
                f'<section><div class="wrap prose">\n{leia_tambem(i)}\n'
                '<div class="actions"><a class="btn" href="/palestras/">Palestra Burnout Sem Lados</a><a class="btn ghost" href="/o-livro/">Conheça o livro</a></div>\n</div></section>')
 
@@ -171,3 +203,4 @@ def main():
 
 if __name__ == '__main__':
     main()
+
