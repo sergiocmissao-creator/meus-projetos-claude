@@ -71,6 +71,17 @@
     },
     {
       "site": "burnei",
+      "rotulo": "Burnei · Artigo novo",
+      "titulo": "Quando cobrar virou assediar?",
+      "texto": "Entre o direito de liderar e o direito de ser respeitado, existe uma fronteira que empresas, gestores e trabalhadores precisam aprender a reconhecer.",
+      "cta": "Ler o artigo",
+      "link": "https://burnei.com.br/artigos/quando-cobrar-virou-assediar/",
+      "imagem": "img/destaques/burnei-quando-cobrar-virou-assediar.jpg",
+      "imagemAlt": "Uma gestora e um funcionário conversam frente a frente em uma mesa de reunião",
+      "ajuste": "cover"
+    },
+    {
+      "site": "burnei",
       "rotulo": "Burnei · Jurídico",
       "titulo": "Direito do empregador e do trabalhador",
       "texto": "Afastamento pelo INSS, estabilidade, CAT, assédio moral e NR-1. Informação geral sobre direitos e deveres.",
@@ -101,17 +112,6 @@
       "imagem": "",
       "imagemAlt": "",
       "ajuste": "cover"
-    },
-    {
-      "site": "burnei",
-      "rotulo": "Livro · Primeiro capítulo",
-      "titulo": "Leia o primeiro capítulo de BURNEI! E agora?",
-      "texto": "Antes do almoço, o corpo decidiu o que a cabeça vinha adiando havia anos. Era uma segunda-feira comum.",
-      "cta": "Ler o primeiro capítulo",
-      "link": "https://burnei.com.br/trecho/",
-      "imagem": "img/destaques/burnei-capa-atual.jpg",
-      "imagemAlt": "Capa do livro BURNEI! E agora?",
-      "ajuste": "contain"
     },
     {
       "site": "missaocoop",
