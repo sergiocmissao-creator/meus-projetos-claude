@@ -1,0 +1,50 @@
+{
+  "_leia": "Seção 'Publicidade e parcerias' da home. A ordem da lista é a ordem na página. Para pausar um anúncio, 'ativo': false. Campos: titulo, imagem (caminho no site), imagemAlt, largura e altura (pixels da imagem), fundo (cor atrás da imagem), logo (opcional, substitui o título visualmente), link e cta (anúncio com um destino) ou acoes (vários botões, sem link no cartão). Usar só material oficial e aprovado de cada marca. Depois de editar: python3 scripts/build_site.py",
+  "titulo": "Publicidade e parcerias",
+  "anuncios": [
+    {
+      "id": "trackia",
+      "ativo": true,
+      "titulo": "Trackia: Inteligência Artificial que transforma a gestão de frotas",
+      "logo": "img/publicidade/trackia-logo.webp",
+      "imagem": "img/publicidade/trackia-arte.webp",
+      "imagemAlt": "Inteligência Artificial que transforma a gestão de frotas. Uma solução completa de vídeo telemetria que eleva a segurança, maximiza a eficiência operacional e reduz custos.",
+      "fundo": "#0b0f2a",
+      "cta": "Agende uma apresentação",
+      "link": "/trackia"
+    },
+    {
+      "id": "missaocoop",
+      "ativo": true,
+      "titulo": "MissãoCoop",
+      "imagem": "img/publicidade/missaocoop.jpg",
+      "imagemAlt": "MissãoCoop: Qual é o próximo desafio da sua cooperativa? Ao lado, uma facilitadora conduz uma reunião.",
+      "fundo": "#ffffff",
+      "cta": "Conheça a MissãoCoop",
+      "link": "https://missaocoop.com.br/"
+    },
+    {
+      "id": "burnei-livro",
+      "ativo": true,
+      "titulo": "Burnout tem dois lados. Este livro conta os dois.",
+      "imagem": "img/publicidade/burnei-livro.jpg",
+      "imagemAlt": "O autor, sorrindo, segura o livro BURNEI! E agora?",
+      "fundo": "#14100d",
+      "cta": "Conheça o livro",
+      "link": "https://burnei.com.br/o-livro/"
+    },
+    {
+      "id": "anuncie",
+      "ativo": true,
+      "titulo": "Anuncie aqui",
+      "imagem": "MO-Misson-A2-Branco-Turquesa.svg",
+      "imagemAlt": "Misson — Propósito em ação",
+      "fundo": "#001F42",
+      "chamada": "Fale conosco",
+      "acoes": [
+        {"rotulo": "WhatsApp (11) 91088-0128", "link": "https://wa.me/5511910880128?text=Ol%C3%A1%21%20Gostaria%20de%20saber%20mais%20sobre%20publicidade%20no%20MISSON."},
+        {"rotulo": "contato@misson.com.br", "link": "mailto:contato@misson.com.br?subject=Publicidade%20no%20MISSON%20%7C%20Interesse%20em%20anunciar"}
+      ]
+    }
+  ]
+}
