@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 Disallow: /data/
-Sitemap: https://sergiomissao.com.br/sitemap.xml
+Sitemap: https://misson.com.br/sitemap.xml

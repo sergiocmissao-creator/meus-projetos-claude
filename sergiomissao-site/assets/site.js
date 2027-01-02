@@ -88,7 +88,7 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
   const dots = [...root.querySelectorAll('.hs-dot')];
   const pauseBtn = root.querySelector('.hs-pause');
   const SITES = ['sergiomissao', 'burnei', 'missaocoop'];
-  const NOME = { sergiomissao: 'sergiomissao.com.br', burnei: 'burnei.com.br', missaocoop: 'missaocoop.com.br' };
+  const NOME = { sergiomissao: 'misson.com.br', burnei: 'burnei.com.br', missaocoop: 'missaocoop.com.br' };
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let pool = [];
   try { pool = JSON.parse(document.getElementById('hs-pool').textContent); } catch (e) { pool = []; }
@@ -206,7 +206,7 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
   start();
 })();
 
-// Grades equilibradas (padrão dos sites sergiomissao.com.br, burnei.com.br e missaocoop.com.br, 24/12/2026):
+// Grades equilibradas (padrão dos sites misson.com.br, burnei.com.br e missaocoop.com.br, 24/12/2026):
 // o número de colunas sempre divide a quantidade de cartões visíveis (4 em linha, 2 + 2, 3 + 3...), sem cartão sozinho na última linha.
 // Sem divisão exata (5, 7...), usa a divisão com a última linha mais cheia, nunca com 1 cartão sozinho.
 (function () {

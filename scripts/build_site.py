@@ -1,4 +1,4 @@
-"""Gerador do site sergiomissao.com.br.
+"""Gerador do site misson.com.br.
 
 Uso: python3 scripts/build_site.py            (produção)
      SITE_PREVIEW=1 python3 scripts/build_site.py   (prévia: mostra blocos "a preencher")
@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'sergiomissao-site'
 OUT.mkdir(exist_ok=True)
 E = html.escape
-BASE = 'https://sergiomissao.com.br'
+BASE = 'https://misson.com.br'
 PREVIEW = os.environ.get('SITE_PREVIEW') == '1'
 pages = {}          # path -> title (entram no sitemap)
 noindex_pages = set()
@@ -64,7 +64,7 @@ def wa_text(text):
     return 'https://wa.me/' + WA_NUMBER + '?text=' + quote(text)
 
 def wa(service):
-    return wa_text('Olá! Gostaria de conversar sobre ' + service + '. Vim pelo site sergiomissao.com.br.')
+    return wa_text('Olá! Gostaria de conversar sobre ' + service + '. Vim pelo site misson.com.br.')
 
 def cta(service, label='Solicitar proposta'):
     return '<a class="button" href="'+E(wa(service))+'">'+E(label)+'</a>'
@@ -73,7 +73,7 @@ def msg_choice(service, label='Enviar mensagem', cls='button', opt_cls=('button'
     """Botão de mensagem que se abre em dois: WhatsApp e e-mail (dez/2026). Funciona sem JavaScript."""
     wa_url = wa_url or wa(service)
     mail = (EMAIL + '?subject=' + quote('Contato pelo site: ' + service)
-            + '&body=' + quote('Olá! Gostaria de conversar sobre ' + service + '. Vim pelo site sergiomissao.com.br.'))
+            + '&body=' + quote('Olá! Gostaria de conversar sobre ' + service + '. Vim pelo site misson.com.br.'))
     return ('<details class="msg-choice"><summary class="' + cls + '">' + E(label) + '</summary>'
             '<span class="msg-options" role="group" aria-label="Enviar mensagem por">'
             '<a class="' + opt_cls[0] + '" href="' + E(wa_url) + '" target="_blank" rel="noopener">WhatsApp</a>'
@@ -666,14 +666,14 @@ page('conteudos','Conteúdos','Artigos, posts, a série Quem você contrataria? 
 
 # ---------------------------------------------------------------- carrossel da home (dez/2026)
 # 7 slides, sem dois do mesmo site lado a lado (decisão de 24/12/2026; o 7º entrou em 30/12/2026): 1 livro (Burnei) · 2 Lado B mais
-# recente (automático) · 3 Legado Coop (MissãoCoop, até 14/05/2027) · 4 mentoria (produto de sergiomissao.com.br)
+# recente (automático) · 3 Legado Coop (MissãoCoop, até 14/05/2027) · 4 mentoria (produto de misson.com.br)
 # · 5 sorteio do Burnei · 6 sorteio da MissãoCoop · 7 preparação para entrevistas (imagem da última rodada de Quem você contrataria?). Os sorteios trocam a cada volta. Fonte dos slides 2 a 7: sergiomissao-site/data/destaques.json.
 DESTAQUES = json.loads((OUT / 'data/destaques.json').read_text())
-SITE_NOME = {'sergiomissao':'sergiomissao.com.br','burnei':'burnei.com.br','missaocoop':'missaocoop.com.br'}
-UTM = 'utm_source=sergiomissao.com.br&utm_medium=carrossel-home&utm_campaign=destaques'
+SITE_NOME = {'sergiomissao':'misson.com.br','burnei':'burnei.com.br','missaocoop':'missaocoop.com.br'}
+UTM = 'utm_source=misson.com.br&utm_medium=carrossel-home&utm_campaign=destaques'
 
 def slide_url(u):
-    if u.startswith('http') and 'sergiomissao.com.br' not in u:
+    if u.startswith('http') and 'misson.com.br' not in u:
         base, _, frag = u.partition('#')
         return base + ('&' if '?' in base else '?') + UTM + ('#' + frag if frag else '')
     return u
@@ -686,7 +686,7 @@ def slide_img(d):
 
 def slide_data(d):
     return {'site': d['site'], 'rotulo': d['rotulo'], 'titulo': d['titulo'], 'texto': d['texto'], 'cta': d['cta'],
-            'link': slide_url(d['link']), 'ext': d['link'].startswith('http') and 'sergiomissao.com.br' not in d['link'],
+            'link': slide_url(d['link']), 'ext': d['link'].startswith('http') and 'misson.com.br' not in d['link'],
             'imagem': slide_img(d), 'imagemAlt': d.get('imagemAlt', ''), 'ajuste': d.get('ajuste', 'cover'), 'rodape': d.get('rodape', '')}
 
 def slide_html(d, n, total, slot):
