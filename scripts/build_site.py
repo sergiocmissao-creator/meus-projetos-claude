@@ -783,7 +783,7 @@ def ad_card(a):
                   +'<span class="ad-cap"><span class="ad-brand">'+E(d.get('marca', a['marca']))+'</span><span class="ad-text">'+E(d['texto'])+'</span>'
                   '<span class="ad-cta">'+E(d['cta'])+' →</span>'+aviso+'</span></a>')
     pontos = ('<div class="ad-dots" hidden>'+''.join('<button type="button" aria-label="'+E(a['marca'])+': imagem '+str(i)+' de '+str(len(sl))+'"></button>' for i in range(1, len(sl)+1))+'</div>') if len(sl) > 1 else ''
-    return '<li class="ad-tile" id="ad-'+E(a['id'])+'">'+itens+pontos+'</li>'
+    return '<li class="ad-tile" id="ad-'+E(a['id'])+'" data-ms="'+str(int(a.get('segundos', 5)*1000))+'">'+itens+pontos+'</li>'
 
 def publicidade_html():
     ativos = [a for a in PUBLICIDADE['anuncios'] if a.get('ativo', True)]

@@ -2,7 +2,7 @@
 (() => {
   'use strict';
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  document.querySelectorAll('.ad-tile').forEach((tile, n) => {
+  document.querySelectorAll('.ad-tile').forEach(tile => {
     const slides = [...tile.querySelectorAll('.ad-slide')];
     const box = tile.querySelector('.ad-dots');
     if (slides.length < 2 || !box) return;
@@ -16,7 +16,7 @@
     };
     const stop = () => { clearInterval(timer); timer = null; };
     // Escolher um ponto encerra a troca automática daquele quadrado.
-    const start = () => { stop(); if (!reduce && !chosen && !hover && !focus && !document.hidden) timer = setInterval(() => show(i + 1), 5000 + n * 700); };
+    const start = () => { stop(); if (!reduce && !chosen && !hover && !focus && !document.hidden) timer = setInterval(() => show(i + 1), +tile.dataset.ms || 5000); };
     dots.forEach((d, k) => d.addEventListener('click', () => { chosen = true; show(k); stop(); }));
     tile.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { hover = true; stop(); } });
     tile.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { hover = false; start(); } });
