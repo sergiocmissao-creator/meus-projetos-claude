@@ -1,10 +1,10 @@
-// Quadrados de "Publicidade e parcerias": alternam os slides; param com mouse, foco, aba oculta ou movimento reduzido.
+// Quadrados de parceiros: alternam os slides; param com mouse, foco, aba oculta ou movimento reduzido.
 (() => {
   'use strict';
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  document.querySelectorAll('.ad-tile').forEach(tile => {
-    const slides = [...tile.querySelectorAll('.ad-slide')];
-    const box = tile.querySelector('.ad-dots');
+  document.querySelectorAll('.pc-tile').forEach(tile => {
+    const slides = [...tile.querySelectorAll('.pc-slide')];
+    const box = tile.querySelector('.pc-dots');
     if (slides.length < 2 || !box) return;
     const dots = [...box.children];
     let i = 0, timer = null, hover = false, focus = false, chosen = false;

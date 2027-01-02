@@ -1,6 +1,5 @@
 {
-  "_leia": "Seção 'Publicidade e parcerias' da home: um quadrado por anúncio, lado a lado também no celular. Cada anúncio tem 'slides' (até 3) que alternam; para pausar um anúncio, 'ativo': false. Campos do slide: imagem, imagemAlt, texto (curto, cabe num quadrado pequeno), cta, link, posicao (enquadramento). 'segundos' é o tempo de cada slide daquele quadrado. 'contatos' aparece abaixo dos quadrados. Usar só material oficial e aprovado de cada marca. Depois de editar: python3 scripts/build_site.py",
-  "titulo": "Publicidade e parcerias",
+  "_leia": "Quadrados de parceiros da home: um quadrado por anúncio, lado a lado também no celular. Cada anúncio tem 'slides' (até 3) que alternam; para pausar um anúncio, 'ativo': false. Campos do slide: imagem, imagemAlt, texto (curto, cabe num quadrado pequeno), cta, link, posicao (enquadramento). 'segundos' é o tempo de cada slide daquele quadrado. 'contatos' aparece abaixo dos quadrados. Usar só material oficial e aprovado de cada marca. Depois de editar: python3 scripts/build_site.py",
   "anuncios": [
     {
       "id": "trackia",
@@ -8,7 +7,7 @@
       "marca": "Trackia",
       "slides": [
         {
-          "imagem": "img/publicidade/tk-camera.webp",
+          "imagem": "img/parceiros/tk-camera.webp",
           "imagemAlt": "Câmera Trackia de vídeo telemetria",
           "texto": "Conheça a solução",
           "cta": "Fale conosco",
@@ -16,7 +15,7 @@
           "posicao": "38% 50%"
         },
         {
-          "imagem": "img/publicidade/tk-cabine.webp",
+          "imagem": "img/parceiros/tk-cabine.webp",
           "imagemAlt": "Imagem da cabine analisada pela inteligência artificial da Trackia",
           "texto": "Melhore a gestão da sua frota",
           "cta": "Fale conosco",
@@ -24,7 +23,7 @@
           "posicao": "72% 50%"
         },
         {
-          "imagem": "img/publicidade/tk-mapa.webp",
+          "imagem": "img/parceiros/tk-mapa.webp",
           "imagemAlt": "Tela da Trackia com o trajeto de um veículo no mapa",
           "texto": "Logística diferenciada",
           "cta": "Fale conosco",
@@ -40,7 +39,7 @@
       "marca": "Parceiros",
       "slides": [
         {
-          "imagem": "img/publicidade/mc-oficina.webp",
+          "imagem": "img/parceiros/mc-oficina.webp",
           "imagemAlt": "Oficina da MissãoCoop",
           "texto": "Qual é o próximo desafio da sua cooperativa?",
           "cta": "Conheça",
@@ -49,7 +48,7 @@
           "marca": "MissãoCoop"
         },
         {
-          "imagem": "img/publicidade/burnei-livro.jpg",
+          "imagem": "img/parceiros/burnei-livro.jpg",
           "imagemAlt": "O autor, sorrindo, segura o livro BURNEI! E agora?",
           "texto": "Burnout tem dois lados",
           "cta": "Conheça o livro",

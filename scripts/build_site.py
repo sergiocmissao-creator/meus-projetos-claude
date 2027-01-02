@@ -767,34 +767,34 @@ mosaic = ('<section class="mosaic" aria-label="Destaques"><div class="wrap">' + 
           '<script type="application/json" id="hs-pool">'+json.dumps(pool, ensure_ascii=False).replace('</','<\\/')+'</script></section>')
 
 # ---------------------------------------------------------------- publicidade e parcerias (jan/2027)
-# Fonte: sergiomissao-site/data/publicidade.json. Fica logo abaixo dos carrosséis, separada do conteúdo editorial.
-PUBLICIDADE = json.loads((OUT / 'data/publicidade.json').read_text())
+# Fonte: sergiomissao-site/data/parceiros.json. Fica logo abaixo dos carrosséis, separada do conteúdo editorial.
+PARCEIROS = json.loads((OUT / 'data/parceiros.json').read_text())
 
 def _externo(u):
     return ' target="_blank" rel="noopener"' if u.startswith('http') and 'misson.com.br' not in u else ''
 
-def ad_card(a):
+def parc_card(a):
     sl = a['slides'][:3]
     itens = ''
     for i, d in enumerate(sl):
         foto = ('<img src="/'+E(d['imagem'])+'" alt="'+E(d['imagemAlt'])+'" style="object-position:'+E(d.get('posicao', '50% 50%'))+'" loading="lazy" decoding="async">') if d['imagem'] else ''
         aviso = '<span class="sr-only"> (abre em nova aba)</span>' if _externo(d['link']) else ''
-        itens += ('<a class="ad-slide'+(' on' if not i else '')+('' if d['imagem'] else ' ad-solid')+'" href="'+E(d['link'])+'"'+_externo(d['link'])+'>'+foto
-                  +'<span class="ad-cap"><span class="ad-brand">'+E(d.get('marca', a['marca']))+'</span><span class="ad-text">'+E(d['texto'])+'</span>'
-                  '<span class="ad-cta">'+E(d['cta'])+' →</span>'+aviso+'</span></a>')
-    pontos = ('<div class="ad-dots" hidden>'+''.join('<button type="button" aria-label="'+E(a['marca'])+': imagem '+str(i)+' de '+str(len(sl))+'"></button>' for i in range(1, len(sl)+1))+'</div>') if len(sl) > 1 else ''
-    return '<li class="ad-tile" id="ad-'+E(a['id'])+'" data-ms="'+str(int(a.get('segundos', 5)*1000))+'">'+itens+pontos+'</li>'
+        itens += ('<a class="pc-slide'+(' on' if not i else '')+('' if d['imagem'] else ' pc-solid')+'" href="'+E(d['link'])+'"'+_externo(d['link'])+'>'+foto
+                  +'<span class="pc-cap"><span class="pc-brand">'+E(d.get('marca', a['marca']))+'</span><span class="pc-text">'+E(d['texto'])+'</span>'
+                  '<span class="pc-cta">'+E(d['cta'])+' →</span>'+aviso+'</span></a>')
+    pontos = ('<div class="pc-dots" hidden>'+''.join('<button type="button" aria-label="'+E(a['marca'])+': imagem '+str(i)+' de '+str(len(sl))+'"></button>' for i in range(1, len(sl)+1))+'</div>') if len(sl) > 1 else ''
+    return '<li class="pc-tile" id="pc-'+E(a['id'])+'" data-ms="'+str(int(a.get('segundos', 5)*1000))+'">'+itens+pontos+'</li>'
 
-def publicidade_html():
-    ativos = [a for a in PUBLICIDADE['anuncios'] if a.get('ativo', True)]
+def parceiros_html():
+    ativos = [a for a in PARCEIROS['anuncios'] if a.get('ativo', True)]
     if not ativos: return ''
     contatos = ''.join('<a href="'+E(x['link'])+'"'+_externo(x['link'])+'>'+E(x['rotulo'])+'</a>' for a in ativos for x in a.get('contatos', []))
-    return ('<section class="ads" id="publicidade" aria-labelledby="publicidade-titulo"><div class="wrap ads-wrap"><h2 id="publicidade-titulo">'
-            +E(PUBLICIDADE['titulo'])+'</h2><ul class="ads-grid">'+''.join(ad_card(a) for a in ativos)+'</ul>'
-            +('<p class="ads-contact"><span>Anuncie aqui:</span> '+contatos+'</p>' if contatos else '')+'</div></section>')
+    return ('<section class="parc" aria-label="Parceiros"><div class="wrap parc-wrap">'
+            '<ul class="parc-grid">'+''.join(parc_card(a) for a in ativos)+'</ul>'
+            +('<p class="parc-contact"><span>Anuncie aqui:</span> '+contatos+'</p>' if contatos else '')+'</div></section>')
 
 # ---------------------------------------------------------------- home
-body = mosaic + publicidade_html() + ('<div class="intro-strip"><div class="wrap">'
+body = mosaic + parceiros_html() + ('<div class="intro-strip"><div class="wrap">'
         '<p class="lead">De uma convenção de vendas a uma reunião de conselho, o trabalho começa pela conversa que precisa acontecer. Conheça as palestras, a mentoria executiva e os projetos de consultoria.</p>'
         '<div class="actions">'+link('/palestras/','Escolher uma palestra','button')+link('/contato/','Conversar sobre minha demanda','button secondary')+'</div>'
         '<p class="quick">'+link('/mentoria/','Mentoria →')+link('/consultoria/','Consultoria →')+'<a class="text-link" href="/sobre/#marca">Por que Misson? →</a></p></div></div>')
@@ -811,7 +811,7 @@ body += section('O Lado B da Liderança',articlecards(articles[:3])+'<p>'+link('
 body += section('Prepare-se para a conversa que decide','<p class="reading">Entrevistas, avaliação de desempenho e negociação têm algo em comum: alguém vai pesar o que você entrega. O método Decisor por um Dia ajuda a se preparar pensando como quem decide.</p><div class="actions">'+link('/decisor-por-um-dia/','Conhecer o método','button')+link('/decisor-por-um-dia/#entrevistas','Entrevistas','button secondary')+link('/decisor-por-um-dia/#avaliacao','Avaliação de desempenho','button secondary')+link('/decisor-por-um-dia/#negociacao','Negociação','button secondary')+'</div>','preparacao')
 body += '<section class="section" id="quem-voce-contrataria"><div class="wrap">'+serie_quem()+'</div></section>'
 body += section('Qual conversa sua organização precisa ter?','<p class="reading">Conte o objetivo, o público e o momento da equipe. A partir disso, o trabalho é alinhado.</p><div class="actions">'+cta('uma proposta para nossa organização','Conversar pelo WhatsApp')+link('/contato/#formulario','Escrever pelo formulário','button secondary')+'</div>','fale')
-page('','Estratégia e Desenvolvimento','Sérgio Missão: palestras, mentoria executiva e consultoria em liderança, comunicação, governança e cultura, para empresas.',body,extra_head='<script>document.documentElement.classList.add("js")</script><link rel="stylesheet" href="/assets/home.css"><link rel="stylesheet" href="/assets/publicidade.css"><script defer src="/assets/home.js"></script><script defer src="/assets/publicidade.js"></script>')
+page('','Estratégia e Desenvolvimento','Sérgio Missão: palestras, mentoria executiva e consultoria em liderança, comunicação, governança e cultura, para empresas.',body,extra_head='<script>document.documentElement.classList.add("js")</script><link rel="stylesheet" href="/assets/home.css"><link rel="stylesheet" href="/assets/parceiros.css"><script defer src="/assets/home.js"></script><script defer src="/assets/parceiros.js"></script>')
 
 # ---------------------------------------------------------------- /trackia
 # Textos dos materiais oficiais da Trackia, conforme a prévia R02 aprovada como referência (02/01/2027).
@@ -827,7 +827,7 @@ def tk_card(t, corpo):
     return '<article class="card"><h3>'+E(t)+'</h3>'+corpo+'</article>'
 
 def tk_img(nome, alt, eager=False):
-    return '<img src="/img/publicidade/'+nome+'.webp" alt="'+E(alt)+'" loading="'+('eager' if eager else 'lazy')+'" decoding="async">'
+    return '<img src="/img/parceiros/'+nome+'.webp" alt="'+E(alt)+'" loading="'+('eager' if eager else 'lazy')+'" decoding="async">'
 
 def tk_pilar(nome, alt, t, texto):
     return '<article class="card tk-pilar">'+tk_img(nome, alt)+'<div><h3>'+E(t)+'</h3><p>'+E(texto)+'</p></div></article>'
@@ -836,7 +836,7 @@ def tk_fig(nome, legenda):
     return '<figure>'+tk_img(nome, legenda)+'<figcaption>'+E(legenda)+'</figcaption></figure>'
 
 body = ('<section class="tk-hero"><div class="wrap">'+crumbs([('/','Início'),(None,'Trackia')])+'<div class="tk-grid"><div>'
-        '<img class="tk-logo" src="/img/publicidade/trackia-logo.webp" alt="Trackia. Safe travel, welcome home!">'
+        '<img class="tk-logo" src="/img/parceiros/trackia-logo.webp" alt="Trackia. Safe travel, welcome home!">'
         '<h1>Melhore a gestão da sua <span>frota</span></h1>'
         '<p class="lead tk-sub">Inteligência Artificial que transforma a gestão de frotas: uma solução completa de vídeo telemetria que eleva a segurança, maximiza a eficiência operacional e reduz custos.</p>'
         +tk_btns()+'</div><div class="tk-photo">'+tk_img('tk-camera','Câmera Trackia de vídeo telemetria',True)+'</div></div></div></section>')
@@ -860,8 +860,8 @@ body += section('Materiais oficiais e canais da Trackia','<div class="grid two">
         + tk_card('Materiais oficiais Trackia','<p>'+link('https://canva.link/trackiasolucoes','Apresentação completa ↗',ext=True)+'</p><p>'+link('https://canva.link/trackia-2026-folder','Folder 2026 ↗',ext=True)+'</p>')
         + tk_card('Canais oficiais da Trackia','<p>'+link('https://www.trackia.com.br/','www.trackia.com.br ↗',ext=True)+'</p><p>'+link('mailto:contato@trackia.com.br','contato@trackia.com.br')+'</p><p><a class="text-link" href="https://wa.me/5543988173218" target="_blank" rel="noopener">WhatsApp (43) 98817-3218</a></p>')+'</div>','materiais')
 page('trackia','Trackia','Melhore a gestão da sua frota: vídeo telemetria com inteligência artificial da Trackia. Fale conosco e conheça a solução.',body,
-     og='img/publicidade/trackia-arte.webp',og_alt='Inteligência Artificial que transforma a gestão de frotas',
-     extra_head='<link rel="stylesheet" href="/assets/publicidade.css">')
+     og='img/parceiros/trackia-arte.webp',og_alt='Inteligência Artificial que transforma a gestão de frotas',
+     extra_head='<link rel="stylesheet" href="/assets/parceiros.css">')
 
 # ---------------------------------------------------------------- arquivos de apoio
 # /reservar/ é editada à mão: o gerador só regrava o cabeçalho.
