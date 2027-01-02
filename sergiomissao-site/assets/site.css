@@ -348,3 +348,13 @@ figure.ilus figcaption{position:absolute;right:10px;bottom:10px;padding:3px 10px
 #reserva input[type=radio]{width:auto;min-height:0;margin:0 .4rem 0 0;vertical-align:middle}
 #reserva fieldset label{display:inline-block;margin-right:1.5rem}
 #metodos[hidden]{display:none}#aplicar-cupom{margin-top:8px;justify-self:start;align-self:flex-start}
+
+/* Misson */
+.site-header .brand{width:200px;flex:0 1 200px;min-width:0}
+.site-header .header-cta,#menu-button{flex-shrink:0}
+.site-footer{background:#001f42;--ink:#fff;--muted:#d2dfed;--line:#365271;--brand:#61e0d3;color:#fff}
+.site-footer a,.site-footer strong{color:#fff}
+.site-footer p{color:#d2dfed}
+.site-footer a:hover{color:#61e0d3}
+@media(max-width:600px){.site-header .brand{max-width:180px}.site-header .header-cta{padding-inline:8px}}
+@media(max-width:360px){.site-header .wrap{width:calc(100% - 18px)}.site-header .header-cta{font-size:12px;padding-inline:5px}}

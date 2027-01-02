@@ -157,14 +157,14 @@ def header_html(path=''):
     cur = current_section(path)
     menu = ''.join(f'<a href="/{slug}/"'+(' aria-current="page"' if cur==slug else '')+f'>{name}</a>' for slug,name in NAV)
     return (f'<a class="skip" href="#conteudo">Pular para o conteúdo</a><header class="site-header"><div class="wrap topbar">'
-            f'<a class="brand" href="/" aria-label="Misson, página inicial"><img class="logo" src="/logo-sm.png" alt="" width="70" height="38"><span>Misson<small>Estratégia e Desenvolvimento</small></span></a>'
+            f'<a class="brand" href="/" aria-label="Misson, página inicial"><img src="/MO-Misson-A1-Marinho.svg" alt="Misson — Propósito em ação" width="200" height="46" style="width:100%;height:auto;max-width:200px"></a>'
             f'<nav id="nav" aria-label="Principal">{menu}</nav>'
             f'<a class="button header-cta" href="/contato/">{CTA_LABEL}</a>'
             f'<button id="menu-button" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span class="mtxt">Menu </span><span aria-hidden="true">☰</span></button></div></header>')
 
 def footer_html():
     col = lambda title, items: '<div><strong>'+title+'</strong>'+''.join(f'<a href="{E(u)}"'+(' target="_blank" rel="noopener"' if u.startswith('http') and 'wa.me' not in u else '')+f'>{E(l)}</a>' for u,l in items)+'</div>'
-    return ('<footer class="site-footer"><div class="wrap footer-grid"><div><a class="brand" href="/">Misson</a><p>Palestras, mentoria e consultoria em liderança, comunicação, governança e cultura.</p><p>Para profissionais e empresas.</p></div>'
+    return ('<footer class="site-footer"><div class="wrap footer-grid"><div><a class="brand" href="/"><img src="/MO-Misson-A2-Branco-Turquesa.svg" alt="Misson — Propósito em ação" width="200" height="46" style="width:100%;max-width:200px;height:auto"></a><p>Palestras, mentoria e consultoria em liderança, comunicação, governança e cultura.</p><p>Para profissionais e empresas.</p></div>'
             + col('Serviços', [('/palestras/','Palestras'),('/mentoria/','Mentoria'),('/consultoria/','Consultoria'),('/treinamentos/','Treinamentos')])
             + col('Para quem contrata', [('/organizadores/','Para organizadores'),('/palestras/#fichas','Fichas das palestras'),('/contato/','Contato e propostas')])
             + col('Conteúdos', [('/conteudos/','Todos os conteúdos'),('/artigos/','O Lado B da Liderança'),('/posts/','Posts'),('/quem-voce-contrataria/','Quem você contrataria?'),('/decisor-por-um-dia/','Decisor por um Dia')])
@@ -178,9 +178,9 @@ def page(path, title, desc, body, og='foto-palco.jpg', theme='', noindex=False, 
         schema = {'@context':'https://schema.org','@type':'Person','name':'Sérgio Missão','jobTitle':'Estratégia e Desenvolvimento','url':BASE,'image':BASE+'/foto-palco.jpg','sameAs':['https://www.linkedin.com/in/missao','https://www.instagram.com/sergio.missao']}
     robots = '<meta name="robots" content="noindex">' if noindex else ''
     markup = (f'<!doctype html>\n<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
-              f'<title>{E(title)+' | ' if path else ''}Misson · Estratégia e Desenvolvimento</title><meta name="description" content="{E(desc)}">{robots}<link rel="canonical" href="{url}"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="icon" type="image/png" sizes="512x512" href="/favicon-512.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">'
-              f'<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="Misson · Estratégia e Desenvolvimento">'
-              f'<meta property="og:title" content="{E(title if path else 'Misson · Estratégia e Desenvolvimento')}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{url}">'
+              f'<title>{E(title)+' | ' if path else ''}Misson · Propósito em ação</title><meta name="description" content="{E(desc)}">{robots}<link rel="canonical" href="{url}"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="icon" type="image/png" sizes="512x512" href="/favicon-512.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">'
+              f'<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="Misson · Propósito em ação">'
+              f'<meta property="og:title" content="{E(title if path else 'Misson · Propósito em ação')}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{url}">'
               f'<meta property="og:image" content="{BASE}/{og}"><meta property="og:image:alt" content="{E(og_alt or title)}"><meta name="twitter:card" content="summary_large_image">'
               f'<link rel="preload" href="/assets/fonts/missao-regular.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/missao-bold.woff2" as="font" type="font/woff2" crossorigin>'
               f'<link rel="stylesheet" href="/assets/site.css"><script defer src="/assets/site.js"></script><script type="application/ld+json">{json.dumps(schema,ensure_ascii=False)}</script></head>'
@@ -496,7 +496,7 @@ QVC_SRC = (OUT/'data/quem-voce-contrataria.html').read_text(encoding='utf-8')
 QVC_HEAD = QVC_SRC.split('</head>')[0]
 QVC_CSS_EXTRA = '''
 .msg-choice{display:inline-flex;flex-wrap:wrap;gap:.8rem 1rem}.msg-choice>summary{list-style:none;cursor:pointer}.msg-choice>summary::-webkit-details-marker{display:none}.msg-choice[open]>summary{display:none}.msg-options{display:flex;flex-wrap:wrap;gap:.8rem 1rem}
-.qvc-top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}.qvc-nav{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}.qvc-nav a{text-decoration:none;font-size:.92rem;color:inherit;padding:6px 0}.qvc-nav a[aria-current]{text-decoration:underline;text-decoration-thickness:2px}.qvc-nav .qvc-cta{background:#A9512A;color:#fff;border-radius:32px;padding:8px 16px;font-weight:600}.qvc-crumb{display:block!important;font-size:.85rem;margin-top:8px}.qvc-crumb>*{display:inline}.qvc-crumb a{color:inherit}.qvc-foot{display:flex;flex-wrap:wrap;gap:8px 20px}
+.qvc-top .brand{width:180px;background:#F4F6F9;padding:4px 7px;border-radius:5px}.qvc-top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}.qvc-nav{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}.qvc-nav a{text-decoration:none;font-size:.92rem;color:inherit;padding:6px 0}.qvc-nav a[aria-current]{text-decoration:underline;text-decoration-thickness:2px}.qvc-nav .qvc-cta{background:#A9512A;color:#fff;border-radius:32px;padding:8px 16px;font-weight:600}.qvc-crumb{display:block!important;font-size:.85rem;margin-top:8px}.qvc-crumb>*{display:inline}.qvc-crumb a{color:inherit}.qvc-foot{display:flex;flex-wrap:wrap;gap:8px 20px}
 .qvc-section{padding-top:40px;padding-bottom:8px}
 .qvc-sub{color:var(--muted,#4F5B73);max-width:46rem;margin:.4rem 0 0}
 .qvc-paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px}
@@ -542,7 +542,7 @@ assert qvc_rounds, 'Nenhuma rodada encontrada'
 QVC_WA = wa_text('Olá! Vi a série Quem você contrataria? e gostaria de me preparar e simular uma entrevista com você.')
 
 def qvc_header(crumbs_html):
-    return ('<header class="header"><div class="wrap qvc-top"><a class="brand" href="/"><img class="logo" src="/logo-sm.png" alt="" width="59" height="32"><span>Misson</span><span class="tag">#Misson</span></a>'
+    return ('<header class="header"><div class="wrap qvc-top"><a class="brand" href="/"><img src="/MO-Misson-A1-Marinho.svg" alt="Misson — Propósito em ação" width="200" height="46" style="width:100%;height:auto;max-width:200px"></a>'
             '<nav class="qvc-nav" aria-label="Principal">' + ''.join(f'<a href="/{s}/"' + (' aria-current="page"' if s == 'conteudos' else '') + f'>{n}</a>' for s, n in NAV)
             + '<a class="qvc-cta" href="/contato/">' + E(CTA_LABEL) + '</a></nav></div><nav class="wrap qvc-crumb" aria-label="Você está em">' + crumbs_html + '</nav></header>')
 
@@ -568,7 +568,7 @@ def qvc_prepare(heading_tag='h2'):
 def qvc_doc(path, title, desc, og, main_html, crumbs_html, script=''):
     url = BASE + '/' + path + '/'
     head = QVC_HEAD
-    head = re.sub(r'<title>.*?</title>', '<title>' + E(title) + ' | Misson · Estratégia e Desenvolvimento</title>', head)
+    head = re.sub(r'<title>.*?</title>', '<title>' + E(title) + ' | Misson · Propósito em ação</title>', head)
     head = re.sub(r'(<meta name="description" content=")[^"]*', lambda m: m.group(1) + E(desc), head)
     head = re.sub(r'(<link rel="canonical" href=")[^"]*', lambda m: m.group(1) + url, head)
     head = re.sub(r'(<meta property="og:title" content=")[^"]*', lambda m: m.group(1) + E(title), head)
@@ -743,7 +743,7 @@ carousel = ('<section class="home-slider" aria-roledescription="carrossel" aria-
             '<script type="application/json" id="hs-pool">'+json.dumps(pool, ensure_ascii=False).replace('</','<\\/')+'</script></section>')
 
 # ---------------------------------------------------------------- home
-body = carousel + ('<section class="home-hero"><div class="wrap hero-grid"><div><h1>Misson <span>Estratégia e Desenvolvimento</span></h1>'
+body = carousel + ('<section class="home-hero"><div class="wrap hero-grid"><div><h1><img src="/MO-Misson-Assinatura.svg" alt="Misson. Propósito em ação" width="260" height="109" style="width:min(100%,260px);height:auto"></h1>'
         '<p class="lead">De uma convenção de vendas a uma reunião de conselho, o trabalho começa pela conversa que precisa acontecer. Conheça as palestras, a mentoria executiva e os projetos de consultoria.</p>'
         '<div class="actions">'+link('/palestras/','Escolher uma palestra','button')+link('/contato/','Conversar sobre minha demanda','button secondary')+'</div>'
         '<p class="quick">'+link('/mentoria/','Mentoria →')+link('/consultoria/','Consultoria →')+'<a class="text-link" href="/sobre/#marca">Por que Misson? →</a></p></div>'
@@ -768,7 +768,7 @@ old = OUT/'cooperativas/index.html'
 if old.exists(): old.unlink()
 write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>'+BASE+('/'+p+'/' if p else '/')+'</loc></url>' for p in pages)+'</urlset>\n')
 write('robots.txt','User-agent: *\nAllow: /\nDisallow: /data/\nSitemap: '+BASE+'/sitemap.xml\n')
-write('404.html','<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Página não encontrada | Misson · Estratégia e Desenvolvimento</title><meta name="robots" content="noindex"><link rel="stylesheet" href="/assets/site.css"></head><body><main class="wrap prose"><h1>Página não encontrada</h1><p>O endereço pode ter mudado. Continue pelos caminhos abaixo ou entre em contato.</p><p><a class="button" href="/">Página inicial</a> <a class="button secondary" href="/palestras/">Palestras</a> <a class="button secondary" href="/conteudos/">Conteúdos</a> <a class="text-link" href="/contato/">Contato</a></p></main></body></html>')
+write('404.html','<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Página não encontrada | Misson · Propósito em ação</title><meta name="robots" content="noindex"><link rel="stylesheet" href="/assets/site.css"></head><body><main class="wrap prose"><h1>Página não encontrada</h1><p>O endereço pode ter mudado. Continue pelos caminhos abaixo ou entre em contato.</p><p><a class="button" href="/">Página inicial</a> <a class="button secondary" href="/palestras/">Palestras</a> <a class="button secondary" href="/conteudos/">Conteúdos</a> <a class="text-link" href="/contato/">Contato</a></p></main></body></html>')
 MC_COOP = 'https://www.missaocoop.com.br/experiencias/do-associado-ao-conselho/'
 write('_redirects','https://sergiomissao.com.br/* https://misson.com.br/:splat 301!\nhttps://www.sergiomissao.com.br/* https://misson.com.br/:splat 301!\nhttp://sergiomissao.com.br/* https://misson.com.br/:splat 301!\nhttp://www.sergiomissao.com.br/* https://misson.com.br/:splat 301!\n'+'/index.html / 301\n'+''.join(f'{o} {MC_COOP} 301\n' for o in ['/cooperativas','/cooperativas/*','/cooperativismo','/cooperativismo/*','/palestras/a-experiencia-do-dono/','/palestra-dono'])+'/entrevistas /mentoria/#entrevistas 301\n/avaliacao /mentoria/#avaliacao 301\n/negociacao /mentoria/#negociacao 301\n/apresentacoes / 301\n/preparacao-entrevistas /mentoria/#entrevistas 301\n/palestra-burnout /palestras/burnout-sem-lados/ 301\n/palestra-desaprenda /palestras/desaprenda-a-liderar/ 301\n')
 for p in posts: p.pop('_id', None)
