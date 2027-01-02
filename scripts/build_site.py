@@ -157,19 +157,19 @@ def header_html(path=''):
     cur = current_section(path)
     menu = ''.join(f'<a href="/{slug}/"'+(' aria-current="page"' if cur==slug else '')+f'>{name}</a>' for slug,name in NAV)
     return (f'<a class="skip" href="#conteudo">Pular para o conteúdo</a><header class="site-header"><div class="wrap topbar">'
-            f'<a class="brand" href="/" aria-label="Missão, página inicial"><img class="logo" src="/logo-sm.png" alt="" width="70" height="38"><span>Missão<small>Estratégia e Desenvolvimento</small></span></a>'
+            f'<a class="brand" href="/" aria-label="Misson, página inicial"><img class="logo" src="/logo-sm.png" alt="" width="70" height="38"><span>Misson<small>Estratégia e Desenvolvimento</small></span></a>'
             f'<nav id="nav" aria-label="Principal">{menu}</nav>'
             f'<a class="button header-cta" href="/contato/">{CTA_LABEL}</a>'
             f'<button id="menu-button" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span class="mtxt">Menu </span><span aria-hidden="true">☰</span></button></div></header>')
 
 def footer_html():
     col = lambda title, items: '<div><strong>'+title+'</strong>'+''.join(f'<a href="{E(u)}"'+(' target="_blank" rel="noopener"' if u.startswith('http') and 'wa.me' not in u else '')+f'>{E(l)}</a>' for u,l in items)+'</div>'
-    return ('<footer class="site-footer"><div class="wrap footer-grid"><div><a class="brand" href="/">Sérgio Missão</a><p>Palestras, mentoria e consultoria em liderança, comunicação, governança e cultura.</p><p>Para profissionais e empresas.</p></div>'
+    return ('<footer class="site-footer"><div class="wrap footer-grid"><div><a class="brand" href="/">Misson</a><p>Palestras, mentoria e consultoria em liderança, comunicação, governança e cultura.</p><p>Para profissionais e empresas.</p></div>'
             + col('Serviços', [('/palestras/','Palestras'),('/mentoria/','Mentoria'),('/consultoria/','Consultoria'),('/treinamentos/','Treinamentos')])
             + col('Para quem contrata', [('/organizadores/','Para organizadores'),('/palestras/#fichas','Fichas das palestras'),('/contato/','Contato e propostas')])
             + col('Conteúdos', [('/conteudos/','Todos os conteúdos'),('/artigos/','O Lado B da Liderança'),('/posts/','Posts'),('/quem-voce-contrataria/','Quem você contrataria?'),('/decisor-por-um-dia/','Decisor por um Dia')])
             + col('Contato', [(wa('uma proposta'),'WhatsApp: +55 11 91088-0128'),('mailto:contato@sergiomissao.com.br','contato@sergiomissao.com.br'),('https://www.linkedin.com/in/missao','LinkedIn'),('https://www.instagram.com/sergio.missao','Instagram')])
-            + '</div><p class="wrap copyright">© <span id="ano">2026</span> Sérgio Missão · #NaMissão</p></footer>')
+            + '</div><p class="wrap copyright">© <span id="ano">2026</span> Sérgio Missão · Misson</p></footer>')
 
 def page(path, title, desc, body, og='foto-palco.jpg', theme='', noindex=False, og_alt=''):
     url = BASE + ('/'+path+'/' if path else '/')
@@ -178,9 +178,9 @@ def page(path, title, desc, body, og='foto-palco.jpg', theme='', noindex=False, 
         schema = {'@context':'https://schema.org','@type':'Person','name':'Sérgio Missão','jobTitle':'Estratégia e Desenvolvimento','url':BASE,'image':BASE+'/foto-palco.jpg','sameAs':['https://www.linkedin.com/in/missao','https://www.instagram.com/sergio.missao']}
     robots = '<meta name="robots" content="noindex">' if noindex else ''
     markup = (f'<!doctype html>\n<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
-              f'<title>{E(title)+' | ' if path else ''}Missão · Estratégia e Desenvolvimento</title><meta name="description" content="{E(desc)}">{robots}<link rel="canonical" href="{url}"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="icon" type="image/png" sizes="512x512" href="/favicon-512.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">'
-              f'<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="Missão · Estratégia e Desenvolvimento">'
-              f'<meta property="og:title" content="{E(title if path else 'Missão · Estratégia e Desenvolvimento')}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{url}">'
+              f'<title>{E(title)+' | ' if path else ''}Misson · Estratégia e Desenvolvimento</title><meta name="description" content="{E(desc)}">{robots}<link rel="canonical" href="{url}"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="icon" type="image/png" sizes="512x512" href="/favicon-512.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">'
+              f'<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="Misson · Estratégia e Desenvolvimento">'
+              f'<meta property="og:title" content="{E(title if path else 'Misson · Estratégia e Desenvolvimento')}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{url}">'
               f'<meta property="og:image" content="{BASE}/{og}"><meta property="og:image:alt" content="{E(og_alt or title)}"><meta name="twitter:card" content="summary_large_image">'
               f'<link rel="preload" href="/assets/fonts/missao-regular.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/missao-bold.woff2" as="font" type="font/woff2" crossorigin>'
               f'<link rel="stylesheet" href="/assets/site.css"><script defer src="/assets/site.js"></script><script type="application/ld+json">{json.dumps(schema,ensure_ascii=False)}</script></head>'
@@ -380,6 +380,7 @@ page('consultoria','Consultoria para empresas','Diagnóstico, acompanhamento e t
 # ---------------------------------------------------------------- sobre
 bio='Sérgio Missão é executivo, conselheiro, consultor e palestrante, com mais de duas décadas de atuação executiva. Tem trajetória em multinacionais e no cooperativismo de crédito, onde atuou, além de associado, como coordenador de núcleo, conselheiro e presidente de cooperativa. Trabalha com liderança, comunicação, governança e cultura para profissionais, empresas.'
 body = hero('Sobre','Experiência para conversar sobre o trabalho real.',bio,link('/contato/',CTA_LABEL,'button'),image('foto-retrato.jpg','Sérgio Missão, de blazer bege e camisa branca','portrait',True))
+body += '<section class="section" id="marca"><div class="wrap"><h2>Misson. Missão em ação.</h2><div class="reading"><p><strong>Misson</strong> nasceu do encontro entre <strong>Miss</strong>, as quatro primeiras letras do sobrenome de Sérgio Missão, e <strong>on</strong>, que em inglês significa “ligado”. Daí o jogo de palavras entre <em>Missão On</em> e <em>Mission On</em>.</p><p>Imagine uma empresa que diz valorizar a escuta. Na reunião de segunda-feira, alguém discorda do plano. O que o líder faz com essa opinião? É aí que a missão da empresa ganha vida.</p><p>Nas palestras, nas mentorias e na consultoria da Misson, trabalhamos com situações como essa para transformar prioridades em decisões e atitudes do dia a dia.</p></div></div></section>'
 body += section('Trajetória','<div class="grid two"><div><h3>Na gestão</h3><p>Carreira construída em multinacionais da indústria, como diretor e líder de equipes e projetos em logística, compras, suporte e serviços, programas, treinamento e relacionamento com clientes.</p></div><div><h3>No cooperativismo de crédito</h3><p>Percurso completo no cooperativismo de crédito: associado, coordenador e delegado de núcleo, presidente e conselheiro de cooperativa. Essa vivência conecta as perspectivas de quem é dono, de quem representa e de quem decide.</p>'+'</div></div>')
 body += section('Onde essa experiência faz diferença','<div class="grid three"><article class="card"><h3>Em eventos</h3><p>Palestras construídas a partir de situações vividas na gestão.</p>'+link('/palestras/','Palestras →')+'</article><article class="card"><h3>Na carreira de quem lidera</h3><p>A experiência de direção ajuda a preparar decisões, entrevistas e negociações.</p>'+link('/mentoria/','Mentoria →')+'</article><article class="card"><h3>Nas organizações</h3><p>Gestão em multinacional e governança em cooperativa como referência para diagnóstico e acompanhamento.</p>'+link('/consultoria/','Consultoria →')+'</article></div>')
 body += section('O Lado B da Liderança','<p class="reading">Na newsletter, Sérgio escreve sobre decisões, relações de trabalho e situações de liderança que nem sempre aparecem nas apresentações. Também é autor do livro '+livro_link()+'.</p>'+link('/artigos/','Ler artigos e edições da newsletter →'))
@@ -541,13 +542,13 @@ assert qvc_rounds, 'Nenhuma rodada encontrada'
 QVC_WA = wa_text('Olá! Vi a série Quem você contrataria? e gostaria de me preparar e simular uma entrevista com você.')
 
 def qvc_header(crumbs_html):
-    return ('<header class="header"><div class="wrap qvc-top"><a class="brand" href="/"><img class="logo" src="/logo-sm.png" alt="" width="59" height="32"><span>Missão</span><span class="tag">#NaMissão</span></a>'
+    return ('<header class="header"><div class="wrap qvc-top"><a class="brand" href="/"><img class="logo" src="/logo-sm.png" alt="" width="59" height="32"><span>Misson</span><span class="tag">#Misson</span></a>'
             '<nav class="qvc-nav" aria-label="Principal">' + ''.join(f'<a href="/{s}/"' + (' aria-current="page"' if s == 'conteudos' else '') + f'>{n}</a>' for s, n in NAV)
             + '<a class="qvc-cta" href="/contato/">' + E(CTA_LABEL) + '</a></nav></div><nav class="wrap qvc-crumb" aria-label="Você está em">' + crumbs_html + '</nav></header>')
 
 QVC_FOOTER = ('<footer class="footer"><div class="wrap"><p class="qvc-foot"><a href="/palestras/">Palestras</a><a href="/mentoria/">Mentoria</a><a href="/consultoria/">Consultoria</a><a href="/treinamentos/">Treinamentos</a><a href="/organizadores/">Para organizadores</a><a href="/contato/">Contato</a></p>'
               '<p><a href="' + E(wa('uma proposta')) + '">WhatsApp: +55 11 91088-0128</a> · <a href="mailto:contato@sergiomissao.com.br">contato@sergiomissao.com.br</a> · <a href="https://www.linkedin.com/in/missao" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://www.instagram.com/sergio.missao" target="_blank" rel="noopener">Instagram</a></p>'
-              '<p>© <span id="ano">2026</span> Sérgio Missão · #NaMissão</p></div></footer>')
+              '<p>© <span id="ano">2026</span> Sérgio Missão · Misson</p></div></footer>')
 
 def qvc_prepare(heading_tag='h2'):
     return ('<section class="bridge" aria-labelledby="ponte-t"><div class="wrap"><div class="bridge-box"><div>'
@@ -567,7 +568,7 @@ def qvc_prepare(heading_tag='h2'):
 def qvc_doc(path, title, desc, og, main_html, crumbs_html, script=''):
     url = BASE + '/' + path + '/'
     head = QVC_HEAD
-    head = re.sub(r'<title>.*?</title>', '<title>' + E(title) + ' | Missão · Estratégia e Desenvolvimento</title>', head)
+    head = re.sub(r'<title>.*?</title>', '<title>' + E(title) + ' | Misson · Estratégia e Desenvolvimento</title>', head)
     head = re.sub(r'(<meta name="description" content=")[^"]*', lambda m: m.group(1) + E(desc), head)
     head = re.sub(r'(<link rel="canonical" href=")[^"]*', lambda m: m.group(1) + url, head)
     head = re.sub(r'(<meta property="og:title" content=")[^"]*', lambda m: m.group(1) + E(title), head)
@@ -742,10 +743,10 @@ carousel = ('<section class="home-slider" aria-roledescription="carrossel" aria-
             '<script type="application/json" id="hs-pool">'+json.dumps(pool, ensure_ascii=False).replace('</','<\\/')+'</script></section>')
 
 # ---------------------------------------------------------------- home
-body = carousel + ('<section class="home-hero"><div class="wrap hero-grid"><div><h1>Missão <span>Estratégia e Desenvolvimento</span></h1>'
+body = carousel + ('<section class="home-hero"><div class="wrap hero-grid"><div><h1>Misson <span>Estratégia e Desenvolvimento</span></h1>'
         '<p class="lead">De uma convenção de vendas a uma reunião de conselho, o trabalho começa pela conversa que precisa acontecer. Conheça as palestras, a mentoria executiva e os projetos de consultoria.</p>'
         '<div class="actions">'+link('/palestras/','Escolher uma palestra','button')+link('/contato/','Conversar sobre minha demanda','button secondary')+'</div>'
-        '<p class="quick">'+link('/mentoria/','Mentoria →')+link('/consultoria/','Consultoria →')+'</p></div>'
+        '<p class="quick">'+link('/mentoria/','Mentoria →')+link('/consultoria/','Consultoria →')+'<a class="text-link" href="/sobre/#marca">Por que Misson? →</a></p></div>'
         +image('foto-palco.jpg','Sérgio Missão falando ao microfone para uma plateia','stage',True,'(max-width: 700px) 100vw, 45vw')+'</div></section>')
 sits = [('Estou montando a programação de um evento','Compare as palestras, abra a ficha e encaminhe ao comitê. Biografia e fotos estão prontas para divulgação.',[('/palestras/','Ver as palestras'),('/organizadores/','Material para organizadores')]),
         ('Preciso discutir uma decisão como líder','Mentoria executiva para quem assumiu mais responsabilidade, mudou de cargo ou tem uma conversa decisiva pela frente.',[('/mentoria/','Conhecer a mentoria'),('/mentoria/#entrevistas','Entrevistas, avaliação e negociação')]),
@@ -767,7 +768,7 @@ old = OUT/'cooperativas/index.html'
 if old.exists(): old.unlink()
 write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>'+BASE+('/'+p+'/' if p else '/')+'</loc></url>' for p in pages)+'</urlset>\n')
 write('robots.txt','User-agent: *\nAllow: /\nDisallow: /data/\nSitemap: '+BASE+'/sitemap.xml\n')
-write('404.html','<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Página não encontrada | Missão · Estratégia e Desenvolvimento</title><meta name="robots" content="noindex"><link rel="stylesheet" href="/assets/site.css"></head><body><main class="wrap prose"><h1>Página não encontrada</h1><p>O endereço pode ter mudado. Continue pelos caminhos abaixo ou entre em contato.</p><p><a class="button" href="/">Página inicial</a> <a class="button secondary" href="/palestras/">Palestras</a> <a class="button secondary" href="/conteudos/">Conteúdos</a> <a class="text-link" href="/contato/">Contato</a></p></main></body></html>')
+write('404.html','<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Página não encontrada | Misson · Estratégia e Desenvolvimento</title><meta name="robots" content="noindex"><link rel="stylesheet" href="/assets/site.css"></head><body><main class="wrap prose"><h1>Página não encontrada</h1><p>O endereço pode ter mudado. Continue pelos caminhos abaixo ou entre em contato.</p><p><a class="button" href="/">Página inicial</a> <a class="button secondary" href="/palestras/">Palestras</a> <a class="button secondary" href="/conteudos/">Conteúdos</a> <a class="text-link" href="/contato/">Contato</a></p></main></body></html>')
 MC_COOP = 'https://www.missaocoop.com.br/experiencias/do-associado-ao-conselho/'
 write('_redirects','https://sergiomissao.com.br/* https://misson.com.br/:splat 301!\nhttps://www.sergiomissao.com.br/* https://misson.com.br/:splat 301!\nhttp://sergiomissao.com.br/* https://misson.com.br/:splat 301!\nhttp://www.sergiomissao.com.br/* https://misson.com.br/:splat 301!\n'+'/index.html / 301\n'+''.join(f'{o} {MC_COOP} 301\n' for o in ['/cooperativas','/cooperativas/*','/cooperativismo','/cooperativismo/*','/palestras/a-experiencia-do-dono/','/palestra-dono'])+'/entrevistas /mentoria/#entrevistas 301\n/avaliacao /mentoria/#avaliacao 301\n/negociacao /mentoria/#negociacao 301\n/apresentacoes / 301\n/preparacao-entrevistas /mentoria/#entrevistas 301\n/palestra-burnout /palestras/burnout-sem-lados/ 301\n/palestra-desaprenda /palestras/desaprenda-a-liderar/ 301\n')
 for p in posts: p.pop('_id', None)
