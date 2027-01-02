@@ -774,22 +774,24 @@ def _externo(u):
     return ' target="_blank" rel="noopener"' if u.startswith('http') and 'misson.com.br' not in u else ''
 
 def ad_card(a):
-    media = ('<span class="ad-media" style="background:'+E(a.get('fundo', '#fff'))+'"><img src="/'+E(a['imagem'])+'" alt="'+E(a['imagemAlt'])+'" loading="lazy" decoding="async"></span>')
-    titulo = (('<img class="ad-logo" src="/'+E(a['logo'])+'" alt="'+E(a['titulo'])+'" loading="lazy" decoding="async">') if a.get('logo')
-              else '<span class="ad-title">'+E(a['titulo'])+'</span>')
-    if a.get('acoes'):  # vários destinos: o cartão não é link, para não aninhar links
-        botoes = ''.join('<a class="button'+(' secondary' if i else '')+'" href="'+E(x['link'])+'"'+_externo(x['link'])+'>'+E(x['rotulo'])+'</a>' for i, x in enumerate(a['acoes']))
-        return ('<li><div class="ad-card" id="ad-'+E(a['id'])+'">'+media+'<div class="ad-body">'+titulo
-                +'<span class="ad-call">'+E(a.get('chamada', ''))+'</span><div class="ad-actions">'+botoes+'</div></div></div></li>')
-    aviso = '<span class="sr-only"> (abre em nova aba)</span>' if _externo(a['link']) else ''
-    return ('<li><a class="ad-card" id="ad-'+E(a['id'])+'" href="'+E(a['link'])+'"'+_externo(a['link'])+'>'+media
-            +'<span class="ad-body">'+titulo+'<span class="button">'+E(a['cta'])+' →</span>'+aviso+'</span></a></li>')
+    sl = a['slides'][:3]
+    itens = ''
+    for i, d in enumerate(sl):
+        foto = ('<img src="/'+E(d['imagem'])+'" alt="'+E(d['imagemAlt'])+'" style="object-position:'+E(d.get('posicao', '50% 50%'))+'" loading="lazy" decoding="async">') if d['imagem'] else ''
+        aviso = '<span class="sr-only"> (abre em nova aba)</span>' if _externo(d['link']) else ''
+        itens += ('<a class="ad-slide'+(' on' if not i else '')+('' if d['imagem'] else ' ad-solid')+'" href="'+E(d['link'])+'"'+_externo(d['link'])+'>'+foto
+                  +'<span class="ad-cap"><span class="ad-brand">'+E(d.get('marca', a['marca']))+'</span><span class="ad-text">'+E(d['texto'])+'</span>'
+                  '<span class="ad-cta">'+E(d['cta'])+' →</span>'+aviso+'</span></a>')
+    pontos = ('<div class="ad-dots" hidden>'+''.join('<button type="button" aria-label="'+E(a['marca'])+': imagem '+str(i)+' de '+str(len(sl))+'"></button>' for i in range(1, len(sl)+1))+'</div>') if len(sl) > 1 else ''
+    return '<li class="ad-tile" id="ad-'+E(a['id'])+'">'+itens+pontos+'</li>'
 
 def publicidade_html():
     ativos = [a for a in PUBLICIDADE['anuncios'] if a.get('ativo', True)]
     if not ativos: return ''
-    return ('<section class="ads" id="publicidade" aria-labelledby="publicidade-titulo"><div class="wrap"><h2 id="publicidade-titulo">'
-            +E(PUBLICIDADE['titulo'])+'</h2><ul class="ads-grid">'+''.join(ad_card(a) for a in ativos)+'</ul></div></section>')
+    contatos = ''.join('<a href="'+E(x['link'])+'"'+_externo(x['link'])+'>'+E(x['rotulo'])+'</a>' for a in ativos for x in a.get('contatos', []))
+    return ('<section class="ads" id="publicidade" aria-labelledby="publicidade-titulo"><div class="wrap ads-wrap"><h2 id="publicidade-titulo">'
+            +E(PUBLICIDADE['titulo'])+'</h2><ul class="ads-grid">'+''.join(ad_card(a) for a in ativos)+'</ul>'
+            +('<p class="ads-contact"><span>Anuncie aqui:</span> '+contatos+'</p>' if contatos else '')+'</div></section>')
 
 # ---------------------------------------------------------------- home
 body = mosaic + publicidade_html() + ('<div class="intro-strip"><div class="wrap">'
@@ -809,7 +811,7 @@ body += section('O Lado B da Liderança',articlecards(articles[:3])+'<p>'+link('
 body += section('Prepare-se para a conversa que decide','<p class="reading">Entrevistas, avaliação de desempenho e negociação têm algo em comum: alguém vai pesar o que você entrega. O método Decisor por um Dia ajuda a se preparar pensando como quem decide.</p><div class="actions">'+link('/decisor-por-um-dia/','Conhecer o método','button')+link('/decisor-por-um-dia/#entrevistas','Entrevistas','button secondary')+link('/decisor-por-um-dia/#avaliacao','Avaliação de desempenho','button secondary')+link('/decisor-por-um-dia/#negociacao','Negociação','button secondary')+'</div>','preparacao')
 body += '<section class="section" id="quem-voce-contrataria"><div class="wrap">'+serie_quem()+'</div></section>'
 body += section('Qual conversa sua organização precisa ter?','<p class="reading">Conte o objetivo, o público e o momento da equipe. A partir disso, o trabalho é alinhado.</p><div class="actions">'+cta('uma proposta para nossa organização','Conversar pelo WhatsApp')+link('/contato/#formulario','Escrever pelo formulário','button secondary')+'</div>','fale')
-page('','Estratégia e Desenvolvimento','Sérgio Missão: palestras, mentoria executiva e consultoria em liderança, comunicação, governança e cultura, para empresas.',body,extra_head='<script>document.documentElement.classList.add("js")</script><link rel="stylesheet" href="/assets/home.css"><link rel="stylesheet" href="/assets/publicidade.css"><script defer src="/assets/home.js"></script>')
+page('','Estratégia e Desenvolvimento','Sérgio Missão: palestras, mentoria executiva e consultoria em liderança, comunicação, governança e cultura, para empresas.',body,extra_head='<script>document.documentElement.classList.add("js")</script><link rel="stylesheet" href="/assets/home.css"><link rel="stylesheet" href="/assets/publicidade.css"><script defer src="/assets/home.js"></script><script defer src="/assets/publicidade.js"></script>')
 
 # ---------------------------------------------------------------- /trackia
 # Textos dos materiais oficiais da Trackia, conforme a prévia R02 aprovada como referência (02/01/2027).
@@ -817,34 +819,47 @@ TK_WA = wa_text('Olá! Gostaria de agendar uma apresentação da Trackia.')
 TK_MAIL = ('mailto:contato@misson.com.br?subject=' + quote('Trackia | Agendamento de apresentação', safe='')
            + '&body=' + quote('Olá! Gostaria de agendar uma apresentação da Trackia.\r\n\r\nEmpresa:\r\nCidade/UF:\r\nTamanho aproximado da frota:\r\nTelefone:', safe=''))
 
-def tk_btns():
-    return ('<div class="tk-btns"><a class="button" href="'+E(TK_WA)+'" target="_blank" rel="noopener">Agende uma apresentação</a>'
+def tk_btns(rotulo='Fale conosco, conheça a solução'):
+    return ('<div class="tk-btns"><a class="button" href="'+E(TK_WA)+'" target="_blank" rel="noopener">'+E(rotulo)+'</a>'
             '<a class="button secondary" href="'+E(TK_MAIL)+'">Fale conosco por e-mail</a></div>')
 
 def tk_card(t, corpo):
     return '<article class="card"><h3>'+E(t)+'</h3>'+corpo+'</article>'
 
+def tk_img(nome, alt, eager=False):
+    return '<img src="/img/publicidade/'+nome+'.webp" alt="'+E(alt)+'" loading="'+('eager' if eager else 'lazy')+'" decoding="async">'
+
+def tk_pilar(nome, alt, t, texto):
+    return '<article class="card tk-pilar">'+tk_img(nome, alt)+'<div><h3>'+E(t)+'</h3><p>'+E(texto)+'</p></div></article>'
+
+def tk_fig(nome, legenda):
+    return '<figure>'+tk_img(nome, legenda)+'<figcaption>'+E(legenda)+'</figcaption></figure>'
+
 body = ('<section class="tk-hero"><div class="wrap">'+crumbs([('/','Início'),(None,'Trackia')])+'<div class="tk-grid"><div>'
-        '<h1>Inteligência Artificial que <span>transforma</span> a gestão de frotas</h1>'
-        '<p class="lead tk-sub">Uma solução completa de vídeo telemetria que eleva a segurança, maximiza a eficiência operacional e reduz custos.</p></div>'
-        '<div class="tk-side"><img class="tk-logo" src="/img/publicidade/trackia-logo.webp" alt="Trackia. Safe travel, welcome home!">'
-        '<h2>Agende uma apresentação</h2>'
-        '<a class="button" href="'+E(TK_WA)+'" target="_blank" rel="noopener">Fale conosco pelo WhatsApp</a>'
-        '<a class="button secondary" href="'+E(TK_MAIL)+'">Fale conosco por e-mail</a>'
-        '<p><strong>Atendimento comercial pelo MISSON</strong><br>(11) 91088-0128<br>contato@misson.com.br</p></div></div></div></section>')
-body += section('Os 3 pilares da Solução','<div class="grid three tk-pillars">'
-        + tk_card('Segurança','<p>Riscos, comportamentos inseguros, prevenção de roubos.</p>')
-        + tk_card('Eficiência','<p>Ociosidade, aproveitamento da frota, uso inteligente.</p>')
-        + tk_card('Consumo','<p>Condução econômica, desperdício, redução de custos.</p>')+'</div>','pilares')
-body += section('Hardware Trackia','<div class="grid two">'
-        + tk_card('Tudo em Um', ul(['GPS/GPRS 4G','Wi-Fi integrado','G-Sensor integrado','MDVR integrado']))
-        + tk_card('Identificando riscos e comportamentos inseguros', ul(['Fadiga','Distração','Uso de celular','Falta de cinto']))+'</div>','hardware')
-body += section('Prova de conceito','<p class="reading">Validação tecnológica em campo. Consulte as condições com a equipe comercial.</p>'+tk_btns(),'prova-de-conceito')
-body += section('Fale conosco','<p>Atendimento comercial pelo MISSON: WhatsApp (11) 91088-0128 · contato@misson.com.br</p>'+tk_btns(),'contato-trackia','tk-dark')
+        '<img class="tk-logo" src="/img/publicidade/trackia-logo.webp" alt="Trackia. Safe travel, welcome home!">'
+        '<h1>Melhore a gestão da sua <span>frota</span></h1>'
+        '<p class="lead tk-sub">Inteligência Artificial que transforma a gestão de frotas: uma solução completa de vídeo telemetria que eleva a segurança, maximiza a eficiência operacional e reduz custos.</p>'
+        +tk_btns()+'</div><div class="tk-photo">'+tk_img('tk-camera','Câmera Trackia de vídeo telemetria',True)+'</div></div></div></section>')
+body += ('<section class="tk-numbers" aria-label="Números divulgados pela Trackia"><div class="wrap"><ul>'
+         + ''.join('<li><strong>'+n+'</strong><span>'+E(t)+'</span></li>' for n, t in [('60%','redução de sinistros'),('45%','aumento de eficiência'),('15%','economia em combustível'),('2,5 mi+','veículos monitorados no mundo')])
+         + '</ul><p>Números divulgados pela Trackia em trackia.com.br.</p></div></section>')
+body += section('Três pilares que protegem sua operação','<div class="grid three">'
+        + tk_pilar('tk-cabine','Câmera na cabine identificando o motorista','Segurança','Identifica riscos em tempo real: fadiga, distração, uso de celular e falta de cinto. Ajuda na prevenção de roubos.')
+        + tk_pilar('tk-jornada','Painel de jornada e quilometragem','Eficiência','Controle da jornada, paradas, rotas e cercas virtuais. Menos ociosidade e melhor aproveitamento da frota.')
+        + tk_pilar('tk-consumo','Painel de eficiência por veículo','Consumo','Condução econômica: menos desperdício e desgaste, com análise por motorista e por veículo.')+'</div>','pilares')
+body += ('<section class="tk-band" id="logistica"><div class="wrap"><h2>Tenha uma logística diferenciada</h2><p>Sua operação na tela: onde está cada veículo, o que aconteceu na rota e onde agir.</p><div class="tk-gallery">'
+         + tk_fig('tk-rastreamento','Rastreamento da frota') + tk_fig('tk-mapa','Monitoramento em tempo real')
+         + tk_fig('tk-painel','Painel de inteligência e segurança') + tk_fig('tk-acidente','Investigação de acidentes')
+         + '</div>'+tk_btns('Agende uma apresentação')+'</div></section>')
+body += section('Tudo em um dispositivo','<div class="tk-split">'+tk_img('tk-tudo-em-um','Vários equipamentos separados comparados à câmera única da Trackia')
+        + '<div><p class="lead">Câmera All-in-One com inteligência artificial embarcada, no lugar de vários equipamentos.</p>'
+        + ul(['GPS/GPRS 4G','Wi-Fi integrado','G-Sensor integrado','MDVR integrado','Instalação em 30 minutos'])+'</div></div>','hardware')
+body += section('Prova de conceito','<p class="reading">Veja a tecnologia funcionando na sua operação antes de decidir. Consulte as condições com a equipe comercial.</p>'+tk_btns('Solicitar prova de conceito'),'prova-de-conceito')
+body += section('Fale conosco, conheça a solução','<p>Atendimento comercial pelo MISSON: WhatsApp (11) 91088-0128 · contato@misson.com.br</p>'+tk_btns('Falar pelo WhatsApp'),'contato-trackia','tk-dark')
 body += section('Materiais oficiais e canais da Trackia','<div class="grid two">'
         + tk_card('Materiais oficiais Trackia','<p>'+link('https://canva.link/trackiasolucoes','Apresentação completa ↗',ext=True)+'</p><p>'+link('https://canva.link/trackia-2026-folder','Folder 2026 ↗',ext=True)+'</p>')
         + tk_card('Canais oficiais da Trackia','<p>'+link('https://www.trackia.com.br/','www.trackia.com.br ↗',ext=True)+'</p><p>'+link('mailto:contato@trackia.com.br','contato@trackia.com.br')+'</p><p><a class="text-link" href="https://wa.me/5543988173218" target="_blank" rel="noopener">WhatsApp (43) 98817-3218</a></p>')+'</div>','materiais')
-page('trackia','Trackia','Inteligência Artificial que transforma a gestão de frotas. Agende uma apresentação da Trackia com o atendimento comercial pelo MISSON.',body,
+page('trackia','Trackia','Melhore a gestão da sua frota: vídeo telemetria com inteligência artificial da Trackia. Fale conosco e conheça a solução.',body,
      og='img/publicidade/trackia-arte.webp',og_alt='Inteligência Artificial que transforma a gestão de frotas',
      extra_head='<link rel="stylesheet" href="/assets/publicidade.css">')
 
