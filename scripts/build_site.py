@@ -153,13 +153,15 @@ def current_section(path):
     if top in CONTEUDO_PATHS: return 'conteudos'
     return top
 
+HEADER_ASSETS = '<meta name="theme-color" content="#001F42"><link rel="stylesheet" href="/assets/header.css"><script defer src="/assets/header.js"></script>'
+
 def header_html(path=''):
     cur = current_section(path)
     menu = ''.join(f'<a href="/{slug}/"'+(' aria-current="page"' if cur==slug else '')+f'>{name}</a>' for slug,name in NAV)
     return (f'<a class="skip" href="#conteudo">Pular para o conteúdo</a><header class="site-header"><div class="wrap topbar">'
-            f'<a class="brand" href="/" aria-label="Misson, página inicial"><img src="/MO-Misson-A1-Marinho.svg" alt="Misson — Propósito em ação" width="200" height="46" style="width:100%;height:auto;max-width:200px"></a>'
-            f'<nav id="nav" aria-label="Principal">{menu}</nav>'
-            f'<a class="button header-cta" href="/contato/">{CTA_LABEL}</a>'
+            f'<a class="brand" href="/" aria-label="Misson, página inicial"><img src="/MO-Misson-A2-Branco-Turquesa.svg" alt="Misson — Propósito em ação" width="208" height="48"></a>'
+            f'<nav id="nav" aria-label="Principal">{menu}<a class="nav-cta" href="/contato/">{CTA_LABEL}</a></nav>'
+            f'<a class="header-cta" href="/contato/">{CTA_LABEL}</a>'
             f'<button id="menu-button" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span class="mtxt">Menu </span><span aria-hidden="true">☰</span></button></div></header>')
 
 def footer_html():
@@ -171,7 +173,7 @@ def footer_html():
             + col('Contato', [(wa('uma proposta'),'WhatsApp: +55 11 91088-0128'),('mailto:contato@sergiomissao.com.br','contato@sergiomissao.com.br'),('https://www.linkedin.com/in/missao','LinkedIn'),('https://www.instagram.com/sergio.missao','Instagram')])
             + '</div><p class="wrap copyright">© <span id="ano">2026</span> Sérgio Missão · Misson</p></footer>')
 
-def page(path, title, desc, body, og='foto-palco.jpg', theme='', noindex=False, og_alt=''):
+def page(path, title, desc, body, og='foto-palco.jpg', theme='', noindex=False, og_alt='', extra_head=''):
     url = BASE + ('/'+path+'/' if path else '/')
     schema = {'@context':'https://schema.org','@type':'WebPage','name':title,'description':desc,'url':url,'inLanguage':'pt-BR'}
     if not path:
@@ -183,7 +185,7 @@ def page(path, title, desc, body, og='foto-palco.jpg', theme='', noindex=False, 
               f'<meta property="og:title" content="{E(title if path else 'Misson · Propósito em ação')}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{url}">'
               f'<meta property="og:image" content="{BASE}/{og}"><meta property="og:image:alt" content="{E(og_alt or title)}"><meta name="twitter:card" content="summary_large_image">'
               f'<link rel="preload" href="/assets/fonts/missao-regular.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/missao-bold.woff2" as="font" type="font/woff2" crossorigin>'
-              f'<link rel="stylesheet" href="/assets/site.css"><script defer src="/assets/site.js"></script><script type="application/ld+json">{json.dumps(schema,ensure_ascii=False)}</script></head>'
+              f'<link rel="stylesheet" href="/assets/site.css">{HEADER_ASSETS}{extra_head}<script defer src="/assets/site.js"></script><script type="application/ld+json">{json.dumps(schema,ensure_ascii=False)}</script></head>'
               f'<body{(" class=\"theme-"+theme+"\"") if theme else ""}>\n{header_html(path)}\n<main id="conteudo">{body}</main>{footer_html()}</body></html>')
     write((path+'/' if path else '')+'index.html', markup)
     if noindex: noindex_pages.add(path)
@@ -496,7 +498,9 @@ QVC_SRC = (OUT/'data/quem-voce-contrataria.html').read_text(encoding='utf-8')
 QVC_HEAD = QVC_SRC.split('</head>')[0]
 QVC_CSS_EXTRA = '''
 .msg-choice{display:inline-flex;flex-wrap:wrap;gap:.8rem 1rem}.msg-choice>summary{list-style:none;cursor:pointer}.msg-choice>summary::-webkit-details-marker{display:none}.msg-choice[open]>summary{display:none}.msg-options{display:flex;flex-wrap:wrap;gap:.8rem 1rem}
-.qvc-top .brand{width:180px;background:#F4F6F9;padding:4px 7px;border-radius:5px}.qvc-top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}.qvc-nav{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}.qvc-nav a{text-decoration:none;font-size:.92rem;color:inherit;padding:6px 0}.qvc-nav a[aria-current]{text-decoration:underline;text-decoration-thickness:2px}.qvc-nav .qvc-cta{background:#A9512A;color:#fff;border-radius:32px;padding:8px 16px;font-weight:600}.qvc-crumb{display:block!important;font-size:.85rem;margin-top:8px}.qvc-crumb>*{display:inline}.qvc-crumb a{color:inherit}.qvc-foot{display:flex;flex-wrap:wrap;gap:8px 20px}
+html{scroll-padding-top:96px}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--paper:#F4F6F9;--ink:#001F42;--muted:#4F5B73;--brand:#001F42;--btn-bg:#001F42;--panel:#001F42;--amber:#00A99D;--amber-ink:#00756D;--focus:#00857C}}
+.qvc-crumb{display:block!important;font-size:.85rem;margin-top:8px}.qvc-crumb>*{display:inline}.qvc-crumb a{color:inherit}.qvc-foot{display:flex;flex-wrap:wrap;gap:8px 20px}
 .qvc-section{padding-top:40px;padding-bottom:8px}
 .qvc-sub{color:var(--muted,#4F5B73);max-width:46rem;margin:.4rem 0 0}
 .qvc-paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px}
@@ -512,7 +516,7 @@ QVC_CSS_EXTRA = '''
 .qvc-feature:hover,.qvc-feature:focus-visible{border-color:currentColor}
 .qvc-feature img{width:100%;max-width:460px;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:14px}
 .qvc-feature h2{margin:.3rem 0 .6rem}
-.qvc-novo{display:inline-block;background:#A9512A;color:#fff;font-weight:700;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;border-radius:20px;padding:4px 12px;margin-right:8px}
+.qvc-novo{display:inline-block;background:#61E0D3;color:#001F42;font-weight:700;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;border-radius:20px;padding:4px 12px;margin-right:8px}
 .qvc-more{font-weight:700;text-decoration:underline}
 .qvc-grid{list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .qvc-grid li{margin:0}.qvc-grid a{display:block;border-radius:12px;overflow:hidden;border:2px solid transparent}
@@ -523,7 +527,6 @@ QVC_CSS_EXTRA = '''
 .qvc-pager{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:8px 0 32px}
 .qvc-pager a{font-weight:600}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-@media(max-width:700px){.header{position:static}.qvc-top{gap:10px}.qvc-nav{flex-wrap:nowrap;overflow-x:auto;width:100%;gap:18px;padding-bottom:6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.qvc-nav::-webkit-scrollbar{display:none}.qvc-nav a{white-space:nowrap;flex:none}.qvc-nav{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent);padding-right:28px}}
 @media(max-width:700px){.qvc-feature{grid-template-columns:1fr;gap:16px;padding:8px}.qvc-grid{gap:10px}}
 @media(prefers-reduced-motion:reduce){.qvc-grid img{transition:none}}
 '''
@@ -542,9 +545,8 @@ assert qvc_rounds, 'Nenhuma rodada encontrada'
 QVC_WA = wa_text('Olá! Vi a série Quem você contrataria? e gostaria de me preparar e simular uma entrevista com você.')
 
 def qvc_header(crumbs_html):
-    return ('<header class="header"><div class="wrap qvc-top"><a class="brand" href="/"><img src="/MO-Misson-A1-Marinho.svg" alt="Misson — Propósito em ação" width="200" height="46" style="width:100%;height:auto;max-width:200px"></a>'
-            '<nav class="qvc-nav" aria-label="Principal">' + ''.join(f'<a href="/{s}/"' + (' aria-current="page"' if s == 'conteudos' else '') + f'>{n}</a>' for s, n in NAV)
-            + '<a class="qvc-cta" href="/contato/">' + E(CTA_LABEL) + '</a></nav></div><nav class="wrap qvc-crumb" aria-label="Você está em">' + crumbs_html + '</nav></header>')
+    return (header_html('quem-voce-contrataria').split('</a>', 1)[1]  # o link "Pular para o conteúdo" já está no documento
+            + '<nav class="wrap qvc-crumb" aria-label="Você está em">' + crumbs_html + '</nav>')
 
 QVC_FOOTER = ('<footer class="footer"><div class="wrap"><p class="qvc-foot"><a href="/palestras/">Palestras</a><a href="/mentoria/">Mentoria</a><a href="/consultoria/">Consultoria</a><a href="/treinamentos/">Treinamentos</a><a href="/organizadores/">Para organizadores</a><a href="/contato/">Contato</a></p>'
               '<p><a href="' + E(wa('uma proposta')) + '">WhatsApp: +55 11 91088-0128</a> · <a href="mailto:contato@sergiomissao.com.br">contato@sergiomissao.com.br</a> · <a href="https://www.linkedin.com/in/missao" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://www.instagram.com/sergio.missao" target="_blank" rel="noopener">Instagram</a></p>'
@@ -576,7 +578,7 @@ def qvc_doc(path, title, desc, og, main_html, crumbs_html, script=''):
     head = re.sub(r'(<meta property="og:url" content=")[^"]*', lambda m: m.group(1) + url, head)
     head = re.sub(r'(<meta property="og:image" content=")[^"]*', lambda m: m.group(1) + BASE + og, head)
     head = head.replace('href="../', 'href="/')
-    doc = (head + '<style>' + QVC_CSS_EXTRA + '</style></head><body><a class="skip" href="#conteudo">Pular para o conteúdo</a>\n'
+    doc = (head + '<style>' + QVC_CSS_EXTRA + '</style>' + HEADER_ASSETS + '</head><body><a class="skip" href="#conteudo">Pular para o conteúdo</a>\n'
            + qvc_header(crumbs_html) + '\n<main id="conteudo">' + main_html + '</main>\n' + QVC_FOOTER
            + '<script>document.getElementById("ano").textContent=new Date().getFullYear();' + script + '</script></body></html>')
     write(path + '/index.html', doc)
@@ -665,10 +667,8 @@ body += section('Por onde começar',quick,'formatos')
 body += section('Todos os conteúdos',filters+'<ul class="c-list" id="lista">'+''.join(item_html(i) for i in dated+undated)+'</ul>','todos')
 page('conteudos','Conteúdos','Artigos, posts, a série Quem você contrataria? e o método Decisor por um Dia, com busca por tema e formato.',body,og='img/series/o-lado-b-da-lideranca.jpg')
 
-# ---------------------------------------------------------------- carrossel da home (dez/2026)
-# 7 slides, sem dois do mesmo site lado a lado (decisão de 24/12/2026; o 7º entrou em 30/12/2026): 1 livro (Burnei) · 2 Lado B mais
-# recente (automático) · 3 Legado Coop (MissãoCoop, até 14/05/2027) · 4 mentoria (produto de misson.com.br)
-# · 5 sorteio do Burnei · 6 sorteio da MissãoCoop · 7 preparação para entrevistas (imagem da última rodada de Quem você contrataria?). Os sorteios trocam a cada volta. Fonte dos slides 2 a 7: sergiomissao-site/data/destaques.json.
+# ---------------------------------------------------------------- destaque e carrosséis da home (jan/2027)
+# Destaque institucional fixo (2/3) + dois carrosséis independentes (1/3). Fonte: sergiomissao-site/data/destaques.json.
 DESTAQUES = json.loads((OUT / 'data/destaques.json').read_text())
 SITE_NOME = {'sergiomissao':'misson.com.br','burnei':'burnei.com.br','missaocoop':'missaocoop.com.br'}
 UTM = 'utm_source=misson.com.br&utm_medium=carrossel-home&utm_campaign=destaques'
@@ -690,16 +690,32 @@ def slide_data(d):
             'link': slide_url(d['link']), 'ext': d['link'].startswith('http') and 'misson.com.br' not in d['link'],
             'imagem': slide_img(d), 'imagemAlt': d.get('imagemAlt', ''), 'ajuste': d.get('ajuste', 'cover'), 'rodape': d.get('rodape', '')}
 
-def slide_html(d, n, total, slot):
+def car_slide(d, on=False, pool_site='', eager=False):
+    """Cartão inteiro clicável: imagem, categoria e título curto."""
+    cls = 'car-slide' + (' on' if on else '') + ('' if d['imagem'] else ' car-mark') + (' car-contain' if d['imagem'] and d['ajuste'] == 'contain' else '')
     ext = ' target="_blank" rel="noopener"' if d['ext'] else ''
-    img = ('<span class="hs-media hs-'+E(d['ajuste'])+'"><img src="'+E(d['imagem'])+'" alt="'+E(d['imagemAlt'])+'" loading="'+('eager' if n == 1 else 'lazy')+'" decoding="async"'+(' fetchpriority="high"' if n == 1 else '')+'></span>') if d['imagem'] else '<span class="hs-media hs-mark" aria-hidden="true">'+E(SITE_NOME[d['site']])+'</span>'
-    return ('<div class="hs-slide hs-'+E(d['site'])+('' if d['imagem'] else ' hs-noimg')+'" role="group" aria-roledescription="slide" aria-label="'+str(n)+' de '+str(total)+'" data-slot="'+slot+'"'+(' data-site="'+E(d['site'])+'"' if slot.startswith('aleatorio') else '')+('' if n == 1 else ' aria-hidden="true"')+'>'
-            '<a class="hs-link" href="'+E(d['link'])+'"'+ext+(' tabindex="-1"' if n != 1 else '')+'>'
-            '<img class="hs-logo" src="/img/logos/'+('sergiomissao-claro' if slot == 'produto' else E(d['site']))+'.png" alt="" width="52" height="52" decoding="async">'
-            '<span class="hs-text"><span class="hs-rotulo">'+E(d['rotulo'])+'</span>'
-            '<span class="hs-titulo">'+E(d['titulo'])+'</span><span class="hs-desc">'+E(d['texto'])+'</span>'
-            '<span class="hs-cta">'+E(d['cta'])+(' <span class="sr-only">(abre em nova aba)</span>' if d['ext'] else '')+' <span aria-hidden="true">→</span></span>'
-            +('<span class="hs-rodape">'+E(d['rodape'])+'</span>' if d.get('rodape') else '')+'</span>'+img+'</a></div>')
+    media = ('<span class="car-media"><img src="'+E(d['imagem'])+'" alt="'+E(d['imagemAlt'])+'" loading="'+('eager' if eager else 'lazy')+'" decoding="async"></span>'
+             if d['imagem'] else '<span class="car-media" aria-hidden="true">'+E(SITE_NOME[d['site']])+'</span>')
+    logo = '<img class="car-logo" src="/img/logos/'+E(d['site'])+'.png" alt="" width="40" height="40" loading="lazy">' if d['site'] != 'sergiomissao' else ''
+    return ('<div class="'+cls+'" data-site="'+E(d['site'])+'"'+(' data-pool="'+pool_site+'"' if pool_site else '')+'>'
+            '<a class="car-link" href="'+E(d['link'])+'"'+ext+'>'+logo+media
+            +'<span class="car-cap"><span class="car-cat">'+E(d['rotulo'])+'</span><span class="car-title">'+E(d['titulo'])+'</span>'
+            '<span class="sr-only">'+(' (abre em nova aba)' if d['ext'] else '')+'</span></span></a></div>')
+
+def carousel(id_, name, label, ms, slides):
+    """slides: [(item, site do sorteio ou '')]"""
+    return ('<section class="car" id="'+id_+'" data-ms="'+str(ms)+'" aria-roledescription="carrossel" aria-label="'+E(label)+'">'
+            '<h2 class="car-name">'+E(name)+'</h2>'
+            + ''.join(car_slide(d, on=i == 0, pool_site=p) for i, (d, p) in enumerate(slides)) +
+            '<div class="car-controls" hidden><div class="car-dots" role="group" aria-label="Escolher item: '+E(label)+'">'
+            + ''.join('<button type="button" class="car-dot" aria-label="Item '+str(i)+' de '+str(len(slides))+'"'+(' aria-current="true"' if i == 1 else '')+'></button>' for i in range(1, len(slides)+1)) +
+            '</div><button type="button" class="car-pause" aria-label="Pausar a troca automática">❚❚</button></div></section>')
+
+def feature_html(p):
+    titulo = ''.join('<span>'+E(x)+'</span> ' for x in p['titulo']).strip()
+    return ('<article class="feature"><div class="feature-photo"><img src="/'+E(p['imagem'])+'" alt="'+E(p['imagemAlt'])+'" width="1536" height="1024" style="--pos:'+E(p.get('posicao','50% 18%'))+'" loading="eager" decoding="async" fetchpriority="high"></div>'
+            '<div class="feature-body"><p class="feature-id">'+E(p['identificacao'])+'</p><h1>'+titulo+'</h1><p class="feature-desc">'+E(p['texto'])+'</p>'
+            +link(p['link'], p['cta']+' →', 'button')+'</div></article>')
 
 ladob = sorted([a for a in articles if a.get('tipo') == 'O Lado B da Liderança'], key=lambda a: a['data'], reverse=True)[0]
 slide1 = {'site':'sergiomissao','rotulo':'O Lado B da Liderança · Nova edição · '+datebr(ladob['data']),'titulo':ladob['titulo'],'texto':ladob['resumo'],
@@ -715,39 +731,46 @@ pool.append({'site':'sergiomissao','rotulo':'Série Quem você contrataria? · R
              'texto':(r['hook']+' ' if r['hook'] else '')+'Escolha o seu candidato e defenda a escolha.','cta':'Ver os candidatos',
              'link':'/quem-voce-contrataria/'+r['slug']+'/','imagem':r['img'].lstrip('/'),'imagemAlt':r['alt'],'ajuste':'contain'})
 mc_principal = dict(DESTAQUES['missaocoop'])
-pool = [slide_data(p) for p in [mc_principal] + pool if p['site'] in ('burnei', 'missaocoop')]
+pool = [slide_data(p) for p in pool if p['site'] in ('burnei', 'missaocoop')]  # o destaque principal já tem cartão fixo
 from datetime import date as _date
 def _sem_js(site):                                             # sem JavaScript: alterna o item a cada publicação do site
     itens = [p for p in pool if p['site'] == site]
     return itens[_date.today().toordinal() % len(itens)]
+
+# Carrossel 1 (5 s): conteúdos. Newsletter e artigos saem do editorial.json; a série, da última rodada.
+slide1['rotulo'] = 'Newsletter O Lado B da Liderança · ' + datebr(ladob['data'])
+conteudos = [(slide_data(slide1), '')]
+for a in sorted([a for a in articles if a is not ladob], key=lambda a: a['data'], reverse=True)[:2]:
+    conteudos.append((slide_data({'site':'sergiomissao','rotulo':'Artigo recente · '+datebr(a['data']),'titulo':a['titulo'],'texto':a['resumo'],'cta':'Ler',
+        'link':'/artigos/'+a['slug']+'/','imagem':a.get('imagem') or 'img/series/o-lado-b-da-lideranca.jpg','imagemAlt':a.get('imagemAlt',''),'ajuste':'contain'}), ''))
+conteudos.append((slide_data({'site':'sergiomissao','rotulo':'Quem você contrataria? · Rodada '+f"{r['num']:02d}",'titulo':'Vaga: '+r['cargo'],'texto':'','cta':'Ver os candidatos',
+    'link':'/quem-voce-contrataria/'+r['slug']+'/','imagem':r['img'].lstrip('/'),'imagemAlt':r['alt'],'ajuste':'contain'}), ''))
+conteudos.append((_sem_js('burnei'), 'burnei'))
+conteudos.append((slide_data({'site':'sergiomissao','rotulo':'Post · '+datebr(ultimo_post['data']),'titulo':ultimo_post['titulo'],'texto':'','cta':'Ler o post',
+    'link':'/posts/#'+ultimo_post['_id'],'imagem':ultimo_post.get('imagem') or 'img/series/o-lado-b-da-lideranca.jpg','imagemAlt':ultimo_post.get('imagemAlt',''),'ajuste':'contain'}), ''))
+
+# Carrossel 2 (7 s): soluções e projetos. Textos e links em data/destaques.json.
+def fixo(chave): return (slide_data(DESTAQUES[chave]), '')
+solucoes = [fixo('burnei'), fixo('palestra'), fixo('mentoria'), fixo('produto'),
+    (slide_data({'site':'sergiomissao','rotulo':'Quem você contrataria? · Preparação','titulo':'Vai entrevistar ou ser entrevistado?','texto':'','cta':'Agendar um horário',
+        'link':'/agendar/','imagem':r['img'].lstrip('/'),'imagemAlt':r['alt'],'ajuste':'contain'}), ''),
+    fixo('consultoria')]
 legado = DESTAQUES.get('legado')
-slides = [(slide_data(DESTAQUES['burnei']),'burnei'),(slide_data(slide1),'ladob')]
 if legado and _date.today().isoformat() <= legado.get('ate', '9999-12-31'):
-    slides.append((slide_data(legado),'legado'))
-else:
-    slides.append((_sem_js('missaocoop'),'aleatorio-missaocoop-2'))
-slides += [(slide_data(DESTAQUES['produto']),'produto'),(_sem_js('burnei'),'aleatorio-burnei'),(_sem_js('missaocoop'),'aleatorio-missaocoop')]
-# 7 · preparação para entrevistas (30/12/2026): texto fixo; a imagem é sempre a arte da rodada mais recente de Quem você contrataria?
-slides.append((slide_data({'site':'sergiomissao','rotulo':'Quem você contrataria? · Rodada '+f"{r['num']:02d}",'titulo':'Vai entrevistar ou ser entrevistado?',
-    'texto':'Prepare-se para a conversa que decide. Agende um horário.','cta':'Agendar um horário','link':'/agendar/',
-    'imagem':r['img'].lstrip('/'),'imagemAlt':r['alt'],'ajuste':'contain'}),'entrevista'))
-carousel = ('<section class="home-slider" aria-roledescription="carrossel" aria-label="Destaques"><div class="wrap">'
-            '<div class="hs-viewport"><div class="hs-track" id="hs-track" aria-live="off">'
-            + ''.join(slide_html(d, i, len(slides), slot) for i, (d, slot) in enumerate(slides, 1)) +
-            '</div></div><div class="hs-controls" hidden>'
-            '<button type="button" class="hs-btn hs-prev" aria-label="Destaque anterior">‹</button>'
-            '<div class="hs-dots" role="group" aria-label="Escolher destaque">'
-            + ''.join('<button type="button" class="hs-dot" aria-label="Destaque '+str(i)+': '+E(d['titulo'])+'"'+(' aria-current="true"' if i == 1 else '')+'></button>' for i, (d, _s) in enumerate(slides, 1)) +
-            '</div><button type="button" class="hs-btn hs-next" aria-label="Próximo destaque">›</button>'
-            '<button type="button" class="hs-btn hs-pause" aria-label="Pausar a troca automática" aria-pressed="false">❚❚</button></div></div>'
-            '<script type="application/json" id="hs-pool">'+json.dumps(pool, ensure_ascii=False).replace('</','<\\/')+'</script></section>')
+    solucoes.append(fixo('legado'))
+solucoes.append((slide_data(mc_principal), ''))
+solucoes.append((_sem_js('missaocoop'), 'missaocoop'))
+
+mosaic = ('<section class="mosaic" aria-label="Destaques"><div class="wrap">' + feature_html(DESTAQUES['principal'])
+          + '<div class="side-col">' + carousel('car-conteudos','Conteúdos','Conteúdos',5000,conteudos)
+          + carousel('car-solucoes','Soluções e projetos','Soluções e projetos',7000,solucoes) + '</div></div>'
+          '<script type="application/json" id="hs-pool">'+json.dumps(pool, ensure_ascii=False).replace('</','<\\/')+'</script></section>')
 
 # ---------------------------------------------------------------- home
-body = carousel + ('<section class="home-hero"><div class="wrap hero-grid"><div><h1><img src="/MO-Misson-Assinatura.svg" alt="Misson. Propósito em ação" width="260" height="109" style="width:min(100%,260px);height:auto"></h1>'
+body = mosaic + ('<div class="intro-strip"><div class="wrap">'
         '<p class="lead">De uma convenção de vendas a uma reunião de conselho, o trabalho começa pela conversa que precisa acontecer. Conheça as palestras, a mentoria executiva e os projetos de consultoria.</p>'
         '<div class="actions">'+link('/palestras/','Escolher uma palestra','button')+link('/contato/','Conversar sobre minha demanda','button secondary')+'</div>'
-        '<p class="quick">'+link('/mentoria/','Mentoria →')+link('/consultoria/','Consultoria →')+'<a class="text-link" href="/sobre/#marca">Por que Misson? →</a></p></div>'
-        +image('foto-palco.jpg','Sérgio Missão falando ao microfone para uma plateia','stage',True,'(max-width: 700px) 100vw, 45vw')+'</div></section>')
+        '<p class="quick">'+link('/mentoria/','Mentoria →')+link('/consultoria/','Consultoria →')+'<a class="text-link" href="/sobre/#marca">Por que Misson? →</a></p></div></div>')
 sits = [('Estou montando a programação de um evento','Compare as palestras, abra a ficha e encaminhe ao comitê. Biografia e fotos estão prontas para divulgação.',[('/palestras/','Ver as palestras'),('/organizadores/','Material para organizadores')]),
         ('Preciso discutir uma decisão como líder','Mentoria executiva para quem assumiu mais responsabilidade, mudou de cargo ou tem uma conversa decisiva pela frente.',[('/mentoria/','Conhecer a mentoria'),('/mentoria/#entrevistas','Entrevistas, avaliação e negociação')]),
         ('Minha equipe enfrenta um problema que se repete','Consultoria com diagnóstico e acompanhamento quando a questão está entre pessoas e áreas, não em uma pessoa só.',[('/consultoria/','Conhecer a consultoria'),('/consultoria/#diagnostico','Como funciona o diagnóstico')])]
@@ -761,14 +784,20 @@ body += section('O Lado B da Liderança',articlecards(articles[:3])+'<p>'+link('
 body += section('Prepare-se para a conversa que decide','<p class="reading">Entrevistas, avaliação de desempenho e negociação têm algo em comum: alguém vai pesar o que você entrega. O método Decisor por um Dia ajuda a se preparar pensando como quem decide.</p><div class="actions">'+link('/decisor-por-um-dia/','Conhecer o método','button')+link('/decisor-por-um-dia/#entrevistas','Entrevistas','button secondary')+link('/decisor-por-um-dia/#avaliacao','Avaliação de desempenho','button secondary')+link('/decisor-por-um-dia/#negociacao','Negociação','button secondary')+'</div>','preparacao')
 body += '<section class="section" id="quem-voce-contrataria"><div class="wrap">'+serie_quem()+'</div></section>'
 body += section('Qual conversa sua organização precisa ter?','<p class="reading">Conte o objetivo, o público e o momento da equipe. A partir disso, o trabalho é alinhado.</p><div class="actions">'+cta('uma proposta para nossa organização','Conversar pelo WhatsApp')+link('/contato/#formulario','Escrever pelo formulário','button secondary')+'</div>','fale')
-page('','Estratégia e Desenvolvimento','Sérgio Missão: palestras, mentoria executiva e consultoria em liderança, comunicação, governança e cultura, para empresas.',body)
+page('','Estratégia e Desenvolvimento','Sérgio Missão: palestras, mentoria executiva e consultoria em liderança, comunicação, governança e cultura, para empresas.',body,extra_head='<script>document.documentElement.classList.add("js")</script><link rel="stylesheet" href="/assets/home.css"><script defer src="/assets/home.js"></script>')
 
 # ---------------------------------------------------------------- arquivos de apoio
+# /reservar/ é editada à mão: o gerador só regrava o cabeçalho.
+reserva = (OUT/'reservar/index.html').read_text(encoding='utf-8')
+reserva = re.sub(r'<header class="site-header">.*?</header>', lambda m: header_html('reservar').split('</a>',1)[1], reserva, flags=re.S)
+if '/assets/header.css' not in reserva:
+    reserva = reserva.replace('<link rel="stylesheet" href="/reservar/reservar.css">', '<link rel="stylesheet" href="/reservar/reservar.css">'+HEADER_ASSETS)
+write('reservar/index.html', reserva)
 old = OUT/'cooperativas/index.html'
 if old.exists(): old.unlink()
 write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>'+BASE+('/'+p+'/' if p else '/')+'</loc></url>' for p in pages)+'</urlset>\n')
 write('robots.txt','User-agent: *\nAllow: /\nDisallow: /data/\nSitemap: '+BASE+'/sitemap.xml\n')
-write('404.html','<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Página não encontrada | Misson · Propósito em ação</title><meta name="robots" content="noindex"><link rel="stylesheet" href="/assets/site.css"></head><body><main class="wrap prose"><h1>Página não encontrada</h1><p>O endereço pode ter mudado. Continue pelos caminhos abaixo ou entre em contato.</p><p><a class="button" href="/">Página inicial</a> <a class="button secondary" href="/palestras/">Palestras</a> <a class="button secondary" href="/conteudos/">Conteúdos</a> <a class="text-link" href="/contato/">Contato</a></p></main></body></html>')
+write('404.html','<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Página não encontrada | Misson · Propósito em ação</title><meta name="robots" content="noindex"><link rel="stylesheet" href="/assets/site.css">'+HEADER_ASSETS+'</head><body>'+header_html('404')+'<main id="conteudo" class="wrap prose"><h1>Página não encontrada</h1><p>O endereço pode ter mudado. Continue pelos caminhos abaixo ou entre em contato.</p><p><a class="button" href="/">Página inicial</a> <a class="button secondary" href="/palestras/">Palestras</a> <a class="button secondary" href="/conteudos/">Conteúdos</a> <a class="text-link" href="/contato/">Contato</a></p></main></body></html>')
 MC_COOP = 'https://www.missaocoop.com.br/experiencias/do-associado-ao-conselho/'
 write('_redirects','https://sergiomissao.com.br/* https://misson.com.br/:splat 301!\nhttps://www.sergiomissao.com.br/* https://misson.com.br/:splat 301!\nhttp://sergiomissao.com.br/* https://misson.com.br/:splat 301!\nhttp://www.sergiomissao.com.br/* https://misson.com.br/:splat 301!\n'+'/index.html / 301\n'+''.join(f'{o} {MC_COOP} 301\n' for o in ['/cooperativas','/cooperativas/*','/cooperativismo','/cooperativismo/*','/palestras/a-experiencia-do-dono/','/palestra-dono'])+'/entrevistas /mentoria/#entrevistas 301\n/avaliacao /mentoria/#avaliacao 301\n/negociacao /mentoria/#negociacao 301\n/apresentacoes / 301\n/preparacao-entrevistas /mentoria/#entrevistas 301\n/palestra-burnout /palestras/burnout-sem-lados/ 301\n/palestra-desaprenda /palestras/desaprenda-a-liderar/ 301\n')
 for p in posts: p.pop('_id', None)

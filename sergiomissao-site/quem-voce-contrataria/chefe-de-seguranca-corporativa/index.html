@@ -131,7 +131,9 @@ a{color:inherit}
 </style>
 <style>
 .msg-choice{display:inline-flex;flex-wrap:wrap;gap:.8rem 1rem}.msg-choice>summary{list-style:none;cursor:pointer}.msg-choice>summary::-webkit-details-marker{display:none}.msg-choice[open]>summary{display:none}.msg-options{display:flex;flex-wrap:wrap;gap:.8rem 1rem}
-.qvc-top .brand{width:180px;background:#F4F6F9;padding:4px 7px;border-radius:5px}.qvc-top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}.qvc-nav{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}.qvc-nav a{text-decoration:none;font-size:.92rem;color:inherit;padding:6px 0}.qvc-nav a[aria-current]{text-decoration:underline;text-decoration-thickness:2px}.qvc-nav .qvc-cta{background:#A9512A;color:#fff;border-radius:32px;padding:8px 16px;font-weight:600}.qvc-crumb{display:block!important;font-size:.85rem;margin-top:8px}.qvc-crumb>*{display:inline}.qvc-crumb a{color:inherit}.qvc-foot{display:flex;flex-wrap:wrap;gap:8px 20px}
+html{scroll-padding-top:96px}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--paper:#F4F6F9;--ink:#001F42;--muted:#4F5B73;--brand:#001F42;--btn-bg:#001F42;--panel:#001F42;--amber:#00A99D;--amber-ink:#00756D;--focus:#00857C}}
+.qvc-crumb{display:block!important;font-size:.85rem;margin-top:8px}.qvc-crumb>*{display:inline}.qvc-crumb a{color:inherit}.qvc-foot{display:flex;flex-wrap:wrap;gap:8px 20px}
 .qvc-section{padding-top:40px;padding-bottom:8px}
 .qvc-sub{color:var(--muted,#4F5B73);max-width:46rem;margin:.4rem 0 0}
 .qvc-paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px}
@@ -147,7 +149,7 @@ a{color:inherit}
 .qvc-feature:hover,.qvc-feature:focus-visible{border-color:currentColor}
 .qvc-feature img{width:100%;max-width:460px;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:14px}
 .qvc-feature h2{margin:.3rem 0 .6rem}
-.qvc-novo{display:inline-block;background:#A9512A;color:#fff;font-weight:700;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;border-radius:20px;padding:4px 12px;margin-right:8px}
+.qvc-novo{display:inline-block;background:#61E0D3;color:#001F42;font-weight:700;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;border-radius:20px;padding:4px 12px;margin-right:8px}
 .qvc-more{font-weight:700;text-decoration:underline}
 .qvc-grid{list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .qvc-grid li{margin:0}.qvc-grid a{display:block;border-radius:12px;overflow:hidden;border:2px solid transparent}
@@ -158,11 +160,10 @@ a{color:inherit}
 .qvc-pager{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:8px 0 32px}
 .qvc-pager a{font-weight:600}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-@media(max-width:700px){.header{position:static}.qvc-top{gap:10px}.qvc-nav{flex-wrap:nowrap;overflow-x:auto;width:100%;gap:18px;padding-bottom:6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.qvc-nav::-webkit-scrollbar{display:none}.qvc-nav a{white-space:nowrap;flex:none}.qvc-nav{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent);padding-right:28px}}
 @media(max-width:700px){.qvc-feature{grid-template-columns:1fr;gap:16px;padding:8px}.qvc-grid{gap:10px}}
 @media(prefers-reduced-motion:reduce){.qvc-grid img{transition:none}}
-</style></head><body><a class="skip" href="#conteudo">Pular para o conteúdo</a>
-<header class="header"><div class="wrap qvc-top"><a class="brand" href="/"><img src="/MO-Misson-A1-Marinho.svg" alt="Misson — Propósito em ação" width="200" height="46" style="width:100%;height:auto;max-width:200px"></a><nav class="qvc-nav" aria-label="Principal"><a href="/palestras/">Palestras</a><a href="/mentoria/">Mentoria</a><a href="/consultoria/">Consultoria</a><a href="/conteudos/" aria-current="page">Conteúdos</a><a href="/sobre/">Sobre</a><a class="qvc-cta" href="/contato/">Fale conosco</a></nav></div><nav class="wrap qvc-crumb" aria-label="Você está em"><a href="/conteudos/">Conteúdos</a> › <a href="/quem-voce-contrataria/">Quem você contrataria?</a> › <span aria-current="page">Rodada 06</span></nav></header>
+</style><meta name="theme-color" content="#001F42"><link rel="stylesheet" href="/assets/header.css"><script defer src="/assets/header.js"></script></head><body><a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="site-header"><div class="wrap topbar"><a class="brand" href="/" aria-label="Misson, página inicial"><img src="/MO-Misson-A2-Branco-Turquesa.svg" alt="Misson — Propósito em ação" width="208" height="48"></a><nav id="nav" aria-label="Principal"><a href="/palestras/">Palestras</a><a href="/mentoria/">Mentoria</a><a href="/consultoria/">Consultoria</a><a href="/conteudos/" aria-current="page">Conteúdos</a><a href="/sobre/">Sobre</a><a class="nav-cta" href="/contato/">Fale conosco</a></nav><a class="header-cta" href="/contato/">Fale conosco</a><button id="menu-button" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span class="mtxt">Menu </span><span aria-hidden="true">☰</span></button></div></header><nav class="wrap qvc-crumb" aria-label="Você está em"><a href="/conteudos/">Conteúdos</a> › <a href="/quem-voce-contrataria/">Quem você contrataria?</a> › <span aria-current="page">Rodada 06</span></nav>
 <main id="conteudo"><div class="wrap rounds qvc-section"><article class="round" id="chefe-de-seguranca-corporativa" aria-labelledby="r6-t">
       <div class="round-top">
         <a class="round-art" href="/quem-voce-contrataria/img/chefe-de-seguranca-corporativa.jpg" target="_blank" rel="noopener" aria-label="Ampliar a arte do post"><img src="/quem-voce-contrataria/img/chefe-de-seguranca-corporativa.jpg" alt="Arte do post: James Bond, Ethan Hunt e Jason Bourne sentados lado a lado, vaga de Chefe de Segurança Corporativa" width="900" height="900" loading="lazy" decoding="async"></a>

@@ -46,25 +46,15 @@ Alternativa aprovada em 25/11/2026: navegação por serviço (Palestras, Mentori
 
 Integrar o agendamento ao Calendário do Google Workspace e definir como receber pagamentos, principalmente para Mentorias, Avaliação de Desempenho e Preparação de Entrevistas. Links definitivos, valores e meio de pagamento serão definidos nessa etapa. Até lá, os botões "Agendar" continuam levando à agenda atual (`calendar.app.google/P4hFoDGgfbcVtn9u8`), e o fluxo Quem você contrataria? → AGENDAR ENTREVISTA → Como funciona a simulação foi mantido.
 
-## Carrossel de destaques da página inicial (21/12/2026)
+## Identidade e página inicial (02/01/2027)
 
-Regra (decisão de 24/12/2026): a home de sergiomissao.com.br abre com um carrossel de 7 slides em volta contínua (do 7 segue para o 1), sem dois do mesmo site lado a lado (o 7º entrou em 30/12/2026). Cada slide mostra só o logo do site no topo (sem o nome do site escrito) e leva à página do respectivo site:
-
-1. Livro BURNEI! E agora? à venda (`destaques.json` → `burnei`): campanha fixa "Burnout tem dois lados", foto do autor com o livro, rodapé burnei.com.br.
-2. Edição mais recente de O Lado B da Liderança: automática, sai do `editorial.json`.
-3. Legado Coop 2027 (`legado`, logo MissãoCoop) até 14/05/2027 (campo `ate`); depois disso o slide vira um sorteio da MissãoCoop. Link para legadocoop.com.br até a página missaocoop.com.br/legado-coop/ ir ao ar.
-4. Mentoria (`produto`): sessão individual de 50 min, link /agendar/, foto `img/destaques/mentoria-conversa.jpg` (sem foto do Sergio e sem o livro BURNEI!: no sergiomissao.com.br o burnei só aparece em marketing específico, decisão de 30/12/2026). Fundo branco com contorno azul e título azul.
-5. Sorteio do Burnei: um item do site `burnei` em `aleatorio`, trocado a cada volta.
-6. Sorteio da MissãoCoop: um item do site `missaocoop` em `aleatorio` (inclui o destaque principal `missaocoop`), trocado a cada volta.
-7. Preparação para entrevistas (automático, no gerador): "Vai entrevistar ou ser entrevistado?" / "Prepare-se para a conversa que decide. Agende um horário.", botão "Agendar um horário" (/agendar/). O texto é fixo; só a imagem muda, sempre a arte da rodada mais recente de Quem você contrataria? (decisão de 30/12/2026).
-
-Nenhum slide mostra valores. Slides de fundo claro sempre com contorno azul e texto em azul.
-
-- Fonte: `sergiomissao-site/data/destaques.json`. Para trocar um destaque, editar o item e rodar `python3 scripts/build_site.py`.
-- Links externos levam UTM (`utm_source=sergiomissao.com.br&utm_medium=carrossel-home&utm_campaign=destaques`) para medir os cliques no Burnei e na MissãoCoop.
-- As imagens da MissãoCoop vêm do próprio missaocoop.com.br; se não carregarem, o slide mostra o nome do site no lugar.
-- Troca automática a cada 5 s, sempre para a frente (do último slide segue direto para o primeiro, sem rebobinar), parada ao passar o mouse, com foco, com a aba oculta ou pelo botão de pausa; com "reduzir movimento" ligado, não troca sozinho.
-- Cada slide mostra, no canto superior direito, o selo do site de origem, todos no mesmo tamanho: `img/logos/sergiomissao.png` (montanhas brancas sobre azul; no slide de produto, `sergiomissao-claro.png`, azul sobre branco), `img/logos/burnei.png` e `img/logos/missaocoop.png` (decisão de 21/12/2026).
+- Paleta: azul-marinho #001F42 (principal), turquesa #00A99D, turquesa claro #61E0D3, branco, fundo #F4F6F9, texto secundário #4F5B73. Texto turquesa sobre fundo claro usa #00756D, por contraste.
+- Cabeçalho único em todas as páginas: `assets/header.css` e `assets/header.js`, HTML em `header_html()` no gerador (inclui a série, a página 404 e o cabeçalho de `/reservar/`).
+- Home: destaque institucional fixo (2/3) e dois carrosséis independentes (1/3): "Conteúdos" (5 s) e "Soluções e projetos" (7 s). Estilos em `assets/home.css`, comportamento em `assets/home.js`.
+- Fonte: `sergiomissao-site/data/destaques.json`. Campanha estratégica: trocar o item `principal` e rodar `python3 scripts/build_site.py`.
+- Newsletter, artigos recentes, última rodada de Quem você contrataria? e último post entram automaticamente.
+- Links externos levam UTM (`utm_source=misson.com.br&utm_medium=carrossel-home&utm_campaign=destaques`). Nenhum cartão mostra valores.
+- Pausa por botão, mouse, foco e aba oculta; com "reduzir movimento", começam parados.
 
 ## Grades equilibradas (24/12/2026)
 

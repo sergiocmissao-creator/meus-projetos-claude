@@ -1,0 +1,75 @@
+/* Página inicial (jan/2027): destaque institucional (2/3) e dois carrosséis independentes (1/3). */
+.mosaic{padding:24px 0 8px}
+.mosaic .wrap{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px;align-items:stretch}
+.feature{display:flex;flex-direction:column;border-radius:12px;overflow:hidden;background:#001F42;color:#fff;min-width:0}
+.feature-photo{position:relative;flex:1 1 auto;min-height:360px}
+.feature-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 18%)}
+.feature-body{padding:28px 36px 34px}
+.feature-id{margin:0 0 10px;color:#61E0D3;font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.feature h1{margin:0 0 14px;max-width:none;color:#fff;font-size:clamp(1.9rem,3.2vw,2.75rem);line-height:1.08}
+.feature h1 span{display:block}
+.feature-desc{margin:0 0 22px;max-width:60ch;color:#DCE6F2}
+.feature .button{background:#61E0D3;border-color:#61E0D3;color:#001F42}
+.feature .button:hover{background:#fff;border-color:#fff}
+.side-col{display:grid;grid-template-rows:1fr 1fr;gap:16px;min-width:0}
+
+.car{position:relative;display:grid;grid-template-columns:minmax(0,1fr);min-height:340px;border-radius:12px;overflow:hidden;background:#001F42;color:#fff;min-width:0;touch-action:pan-y}
+.car-slide{grid-area:1/1;position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-width:0;visibility:hidden;opacity:0;transition:opacity .4s,visibility .4s}
+.car-slide.on{visibility:visible;opacity:1}
+.car-link{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;text-decoration:none;background:#001F42}
+.car-link:focus-visible{outline:3px solid #61E0D3;outline-offset:-5px;border-radius:12px}
+.car-media{position:absolute;inset:0;overflow:hidden}
+.car-media img{width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+.car-cap{position:relative;display:flex;flex-direction:column;gap:5px;padding:64px 18px 56px;background:linear-gradient(180deg,rgba(0,31,66,0),rgba(0,31,66,.9) 40%,#001F42 88%)}
+.car-cat{color:#61E0D3;font-size:.72rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;line-height:1.35}
+.car-title{font-size:1.24rem;font-weight:700;line-height:1.18;color:#fff;text-wrap:balance;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.car-link:hover .car-title{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.2em}
+/* artes e capas com texto: aparecem inteiras acima da legenda */
+.car-contain .car-media{position:relative;inset:auto;flex:1 1 0;min-height:0;margin-top:48px}
+.car-contain .car-media img{position:absolute;inset:0;object-fit:contain}
+.car-contain .car-cap{padding-top:12px;background:none}
+/* sem imagem: cor da marca de origem */
+.car-mark .car-media{display:flex;align-items:center;justify-content:center;padding:0 24px 110px;font-weight:700;font-size:1.6rem;color:rgba(255,255,255,.9)}
+.car-slide[data-site="burnei"] .car-link{background:#1B1A18}
+.car-slide[data-site="burnei"].car-mark .car-media{color:#FF8A57;background:#1B1A18}
+.car-slide[data-site="burnei"] .car-cap{background:linear-gradient(180deg,rgba(27,26,24,0),rgba(27,26,24,.9) 40%,#1B1A18 88%)}
+.car-slide[data-site="missaocoop"] .car-link,.car-slide[data-site="missaocoop"].car-mark .car-media{background:#102B53}
+.car-slide[data-site="missaocoop"].car-mark .car-media{color:#F2B632}
+.car-slide.car-contain .car-cap{background:none}
+.car-logo{position:absolute;top:12px;right:12px;z-index:2;width:40px;height:40px;border-radius:8px;object-fit:cover;border:1.5px solid rgba(255,255,255,.7)}
+.car-name{position:absolute;top:12px;left:12px;z-index:2;margin:0;padding:5px 10px;border-radius:6px;background:rgba(0,31,66,.88);color:#fff;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;line-height:1.3}
+.car-controls{position:absolute;left:8px;right:8px;bottom:4px;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:4px}
+.car-controls[hidden]{display:none}
+.car-dots{display:flex;flex-wrap:wrap;min-width:0}
+.car-dot{position:relative;width:24px;height:44px;padding:0;border:0;background:none;cursor:pointer}
+.car-dot::after{content:"";position:absolute;left:5px;right:5px;top:50%;height:4px;margin-top:-2px;border-radius:4px;background:rgba(255,255,255,.45)}
+.car-dot[aria-current="true"]::after{left:2px;right:2px;background:#61E0D3}
+.car-pause{flex:none;width:44px;height:44px;border:0;border-radius:6px;background:none;color:#fff;font-size:.8rem;cursor:pointer}
+.car-pause:hover{color:#61E0D3}
+.car-controls button:focus-visible{outline:2px solid #61E0D3;outline-offset:-4px}
+/* sem JavaScript: os cartões ficam todos visíveis, um após o outro */
+html:not(.js) .car{display:block}
+html:not(.js) .car-slide{visibility:visible;opacity:1;min-height:320px}
+
+.intro-strip{padding:28px 0 40px}
+.intro-strip .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px 40px;align-items:center}
+.intro-strip .lead{margin:0;max-width:62ch}
+.intro-strip .actions{margin:0}
+.intro-strip .quick{grid-column:1/-1;margin:0}
+
+@media(max-width:980px){
+  .mosaic .wrap{grid-template-columns:minmax(0,1fr)}
+  .side-col{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto}
+  .intro-strip .wrap{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:600px){
+  .mosaic{padding-top:12px}
+  .mosaic .wrap{width:calc(100% - 28px)}
+  .feature-photo{flex:none;min-height:0;aspect-ratio:4/3}
+  .feature-body{padding:22px 20px 26px}
+  .feature h1{font-size:clamp(1.65rem,8vw,2rem)}
+  .feature .button{width:100%}
+  .side-col{grid-template-columns:minmax(0,1fr)}
+  .car{min-height:360px}
+}
+@media(prefers-reduced-motion:reduce){.car-slide{transition:none}}

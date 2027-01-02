@@ -1,26 +1,72 @@
 {
-  "_leia": "Carrossel da página inicial: 6 slides em volta contínua (troca a cada 5 s), 2 de cada site, cada um com o logo do site no topo (sem o nome do site escrito) e link para a página do respectivo site. Ordem (decisão do Sergio de 24/12/2026): 1 'burnei' (campanha fixa do livro à venda; só troque se o Sergio pedir) · 2 Lado B mais recente (automático, sai do editorial.json) · 3 'legado' (Legado Coop 2027, logo MissãoCoop; fica até 14/05/2027, campo 'ate'; quando a página missaocoop.com.br/legado-coop/ estiver no ar, troque o link para ela) · 4 'produto' (mentoria: sessão individual, link /agendar/, sem foto do Sergio) · 5 sorteio do burnei (itens 'burnei' de 'aleatorio', trocado a cada volta) · 6 sorteio da MissãoCoop (itens 'missaocoop' de 'aleatorio'). O item 'missaocoop' guarda o destaque principal do missaocoop.com.br e entra no sorteio do slide 6. Slides de fundo claro têm contorno azul e título em azul. Nunca mostrar valores (preços de consultoria, mentoria, sessões ou palestras) nos slides. Campos: rotulo, titulo, texto, cta, link, imagem (caminho do site ou URL completa), imagemAlt, ajuste ('cover' ou 'contain'), rodape (opcional), ate (opcional, AAAA-MM-DD: depois dessa data o slide sai). Sem imagem, o slide usa o layout só de texto.",
+  "_leia": "Página inicial (jan/2027). 'principal' = destaque institucional fixo (coluna de 2/3); para uma campanha, troque os campos e depois volte ao institucional. Carrossel 'Conteúdos' (5 s): newsletter e artigos recentes (editorial.json), Quem você contrataria? (última rodada), sorteio do Burnei ('aleatorio' com site burnei) e último post. Carrossel 'Soluções e projetos' (7 s): 'burnei' (livro), 'palestra', 'mentoria', 'produto' (conversa decisiva), preparação para entrevistas (gerador), 'consultoria', 'legado' (até o campo 'ate'), 'missaocoop' e sorteio da MissãoCoop ('aleatorio' com site missaocoop). Campos: rotulo, titulo, texto, cta, link, imagem (caminho do site ou URL), imagemAlt, ajuste ('cover' para foto, 'contain' para arte com texto). Nunca mostrar valores.",
+  "principal": {
+    "identificacao": "Misson · Propósito em ação",
+    "titulo": [
+      "Estratégia que orienta.",
+      "Liderança que transforma."
+    ],
+    "texto": "Palestras, mentoria executiva e consultoria para líderes e organizações que precisam tomar decisões, desenvolver pessoas e transformar estratégia em ação.",
+    "cta": "Conheça nossas soluções",
+    "link": "#servicos",
+    "imagem": "foto-palco.jpg",
+    "imagemAlt": "Sérgio Missão falando ao microfone para uma plateia",
+    "posicao": "50% 18%"
+  },
   "burnei": {
     "site": "burnei",
-    "rotulo": "Livro já à venda · Palestra Burnout Sem Lados",
+    "rotulo": "Livro BURNEI! E agora? · Já à venda",
     "titulo": "Burnout tem dois lados. Este livro conta os dois.",
     "texto": "BURNEI! E agora? já está à venda. O relato de quem viveu o burnout e de quem viu outros viverem, do lado da empresa e do lado de quem trabalha, sem acusar nem absolver ninguém.",
     "cta": "Conheça o livro e assista à palestra",
     "link": "https://burnei.com.br/",
     "imagem": "img/destaques/burnei-livro-dois-lados.jpg",
     "imagemAlt": "O autor, sorrindo, segura o livro BURNEI! E agora?",
-    "ajuste": "cover",
+    "ajuste": "contain",
     "rodape": "burnei.com.br"
+  },
+  "palestra": {
+    "site": "sergiomissao",
+    "rotulo": "Palestra",
+    "titulo": "Burnout Sem Lados",
+    "texto": "Empresa e empregado na mesma conversa sobre pressão, limites e responsabilidade.",
+    "cta": "Ver a palestra",
+    "link": "/palestras/burnout-sem-lados/",
+    "imagem": "img/palestras/burnout-sem-lados.jpg",
+    "imagemAlt": "Burnout Sem Lados: um palito de fósforo queimando nas duas pontas",
+    "ajuste": "contain"
+  },
+  "mentoria": {
+    "site": "sergiomissao",
+    "rotulo": "Mentoria executiva",
+    "titulo": "Para quem assumiu mais responsabilidade",
+    "texto": "Mentoria executiva a partir da situação real de cada pessoa.",
+    "cta": "Conhecer a mentoria",
+    "link": "/mentoria/",
+    "imagem": "foto-retrato.jpg",
+    "imagemAlt": "Retrato de Sérgio Missão",
+    "ajuste": "cover"
   },
   "produto": {
     "site": "sergiomissao",
-    "rotulo": "Mentoria e preparação · Agenda aberta",
+    "rotulo": "Preparação para conversas decisivas",
     "titulo": "Tem uma conversa decisiva pela frente?",
     "texto": "Entrevista, avaliação de desempenho, negociação ou uma decisão difícil como líder. Sessão individual de 50 minutos, on-line, a partir da sua situação real. Se você seguir, a primeira sessão vira desconto.",
     "cta": "Escolher meu horário",
     "link": "/agendar/",
     "imagem": "img/destaques/mentoria-conversa.jpg",
     "imagemAlt": "Duas pessoas conversam à mesa de um café",
+    "ajuste": "cover"
+  },
+  "consultoria": {
+    "site": "sergiomissao",
+    "rotulo": "Consultoria · Imagem ilustrativa",
+    "titulo": "Quando o problema se repete na equipe",
+    "texto": "Consultoria com diagnóstico e acompanhamento.",
+    "cta": "Conhecer a consultoria",
+    "link": "/consultoria/",
+    "imagem": "images/cooperativismo/coop-roda-conversa-800.jpg",
+    "imagemAlt": "Grupo conversando em roda",
     "ajuste": "cover"
   },
   "legado": {
@@ -32,7 +78,7 @@
     "link": "https://legadocoop.com.br/",
     "imagem": "img/destaques/legado-coop.jpg",
     "imagemAlt": "Logo do Legado Coop e a data: 12 a 14 de maio de 2027, Nova Petrópolis/RS",
-    "ajuste": "cover",
+    "ajuste": "contain",
     "ate": "2027-05-14"
   },
   "missaocoop": {
