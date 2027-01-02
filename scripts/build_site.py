@@ -170,8 +170,8 @@ def footer_html():
             + col('Serviços', [('/palestras/','Palestras'),('/mentoria/','Mentoria'),('/consultoria/','Consultoria'),('/treinamentos/','Treinamentos')])
             + col('Para quem contrata', [('/organizadores/','Para organizadores'),('/palestras/#fichas','Fichas das palestras'),('/contato/','Contato e propostas')])
             + col('Conteúdos', [('/conteudos/','Todos os conteúdos'),('/artigos/','O Lado B da Liderança'),('/posts/','Posts'),('/quem-voce-contrataria/','Quem você contrataria?'),('/decisor-por-um-dia/','Decisor por um Dia')])
-            + col('Contato', [(wa('uma proposta'),'WhatsApp: +55 11 91088-0128'),('mailto:contato@sergiomissao.com.br','contato@sergiomissao.com.br'),('https://www.linkedin.com/in/missao','LinkedIn'),('https://www.instagram.com/sergio.missao','Instagram')])
-            + '</div><p class="wrap copyright">© <span id="ano">2026</span> Sérgio Missão · Misson</p></footer>')
+            + col('Contato', [(wa('uma proposta'),'WhatsApp: +55 11 91088-0128'),('mailto:contato@misson.com.br','contato@misson.com.br'),('https://www.linkedin.com/in/missao','LinkedIn'),('https://www.instagram.com/sergio.missao','Instagram')])
+            + '</div><p class="wrap copyright">© <span id="ano">2026</span> Misson</p></footer>')
 
 def page(path, title, desc, body, og='foto-palco.jpg', theme='', noindex=False, og_alt='', extra_head=''):
     url = BASE + ('/'+path+'/' if path else '/')
@@ -549,8 +549,8 @@ def qvc_header(crumbs_html):
             + '<nav class="wrap qvc-crumb" aria-label="Você está em">' + crumbs_html + '</nav>')
 
 QVC_FOOTER = ('<footer class="footer"><div class="wrap"><p class="qvc-foot"><a href="/palestras/">Palestras</a><a href="/mentoria/">Mentoria</a><a href="/consultoria/">Consultoria</a><a href="/treinamentos/">Treinamentos</a><a href="/organizadores/">Para organizadores</a><a href="/contato/">Contato</a></p>'
-              '<p><a href="' + E(wa('uma proposta')) + '">WhatsApp: +55 11 91088-0128</a> · <a href="mailto:contato@sergiomissao.com.br">contato@sergiomissao.com.br</a> · <a href="https://www.linkedin.com/in/missao" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://www.instagram.com/sergio.missao" target="_blank" rel="noopener">Instagram</a></p>'
-              '<p>© <span id="ano">2026</span> Sérgio Missão · Misson</p></div></footer>')
+              '<p><a href="' + E(wa('uma proposta')) + '">WhatsApp: +55 11 91088-0128</a> · <a href="mailto:contato@misson.com.br">contato@misson.com.br</a> · <a href="https://www.linkedin.com/in/missao" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://www.instagram.com/sergio.missao" target="_blank" rel="noopener">Instagram</a></p>'
+              '<p>© <span id="ano">2026</span> Misson</p></div></footer>')
 
 def qvc_prepare(heading_tag='h2'):
     return ('<section class="bridge" aria-labelledby="ponte-t"><div class="wrap"><div class="bridge-box"><div>'
